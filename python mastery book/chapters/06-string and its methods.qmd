@@ -1,0 +1,1755 @@
+---
+
+number-sections: true
+subtitle: From Basic to Advanced
+title: Python Strings
+---
+
+# Strings in Python
+
+## What is a String?
+
+A **string** is a sequence of characters enclosed in quotation marks.
+Python supports single quotes (`' '`), double quotes (`" "`), and triple
+quotes (three single quotes or three double quotes).
+
+Strings are used to store and work with textual data.
+
+**Important correction:** A string can span multiple lines when written
+with triple quotes. A normal single-quoted or double-quoted string
+cannot contain an unescaped line break.
+
+### Key Characteristics of Strings
+
+1.  **Ordered:** Characters maintain their original order.
+2.  **Immutable:** A string cannot be changed directly after it is
+    created.
+3.  **Indexed:** Every character has an index.
+4.  **Iterable:** You can visit each character using a loop.
+5.  **Unicode-supported:** Strings can contain English, Hindi, emojis,
+    and many other characters.
+6.  **Sequence type:** Strings support indexing, slicing, and sequence
+    operations.
+
+## 1. Types and Forms of String Creation
+
+These are different ways to write string literals, not different Python
+string data types. In each case, the resulting type is `str`.
+
+### 1.1 Single-Quoted String
+
+A string enclosed in single quotation marks.
+
+``` python
+a = 'Aditya'
+print(a)
+print(type(a))
+```
+
+**Output:**
+
+``` text
+Aditya
+<class 'str'>
+```
+
+### 1.2 Double-Quoted String
+
+A string enclosed in double quotation marks.
+
+``` python
+a = "Aditya"
+print(a)
+print(type(a))
+```
+
+**Output:**
+
+``` text
+Aditya
+<class 'str'>
+```
+
+### 1.3 Triple-Quoted String
+
+Triple quotes allow a string to span multiple lines. Both triple-single
+quotes and triple-double quotes work.
+
+``` python
+a = """Aditya is learning
+Python programming."""
+print(a)
+```
+
+**Output:**
+
+``` text
+Aditya is learning
+Python programming.
+```
+
+### 1.4 Empty String
+
+An empty string contains zero characters.
+
+``` python
+a = ""
+print(a)
+print(len(a))
+print(type(a))
+```
+
+**Output:**
+
+``` text
+
+0
+<class 'str'>
+```
+
+## 2. String Indexing
+
+**Indexing** accesses one character at a particular position in a
+string.
+
+-   Positive indexing starts at `0` from the left.
+-   Negative indexing starts at `-1` from the right.
+-   Indexing accesses one character; it does not exclude the final
+    character.
+
+``` python
+a = "aditya"
+
+print(a[0])
+print(a[1])
+print(a[2])
+print(a[-1])
+```
+
+**Output:**
+
+``` text
+a
+d
+i
+a
+```
+
+## 3. String Iteration (Looping)
+
+Strings are **iterable**, so a `for` loop can visit each character in
+order.
+
+``` python
+b = "sakshi"
+
+for character in b:
+    print(character)
+```
+
+**Output:**
+
+``` text
+s
+a
+k
+s
+h
+i
+```
+
+## 4. String Slicing
+
+**Slicing** extracts a part of a string.
+
+**Syntax:**
+
+``` python
+string[start:stop:step]
+```
+
+  Parameter   Meaning
+  ----------- -----------------------------------------
+  `start`     Index where the slice begins; included.
+  `stop`      Index where the slice ends; excluded.
+  `step`      Distance between selected positions.
+
+``` python
+b = "happy"
+
+print(b[0:3])
+print(b[1:4])
+print(b[:])
+print(b[::-1])
+```
+
+**Output:**
+
+``` text
+hap
+app
+happy
+yppah
+```
+
+### Negative Indexing and Slicing
+
+Negative indexes count backward from the end of a string. A negative
+slice endpoint is still excluded.
+
+``` python
+b = "pritam"
+
+print(b[-1])
+print(b[2:-1])
+print(b[2:-5])
+```
+
+**Output:**
+
+``` text
+m
+ita
+```
+
+**Remember:** `b[2:-5]` is empty here because the slice's start position
+is after its stop position in the forward direction.
+
+## 5. Length of a String --- `len()`
+
+The built-in `len()` function returns the number of characters in a
+string. The first index is `0`, but length is a count of the total
+number of characters.
+
+``` python
+b = "lucky"
+print(len(b))
+```
+
+**Output:**
+
+``` text
+5
+```
+
+## 6. String Operators
+
+  --------------------------------------------------------------------------
+  Operator                Purpose                 Example
+  ----------------------- ----------------------- --------------------------
+  `+`                     Concatenation: joins    `"Py" + "thon"`
+                          strings.                
+
+  `*`                     Repetition: repeats a   `"ha" * 3`
+                          string.                 
+
+  `in`                    Checks whether a        `"Py" in "Python"`
+                          substring exists.       
+
+  `not in`                Checks whether a        `"Java" not in "Python"`
+                          substring does not      
+                          exist.                  
+
+  `==`                    Checks whether two      `"a" == "a"`
+                          strings are equal.      
+
+  `!=`                    Checks whether two      `"a" != "b"`
+                          strings differ.         
+  --------------------------------------------------------------------------
+
+### 6.1 Concatenation (`+`)
+
+``` python
+a = "Hello"
+b = "Python"
+print(a + " " + b)
+```
+
+**Output:**
+
+``` text
+Hello Python
+```
+
+### 6.2 Repetition (`*`)
+
+``` python
+a = "coding"
+b = a * 3
+print(b)
+```
+
+**Output:**
+
+``` text
+codingcodingcoding
+```
+
+### 6.3 Membership (`in` and `not in`)
+
+Membership operators check whether a substring is present in another
+string. They return `True` or `False`.
+
+``` python
+a = "Aditya is a coder"
+
+print("Aditya" in a)
+print("Java" not in a)
+print("Python" in a)
+```
+
+**Output:**
+
+``` text
+True
+True
+False
+```
+
+## 7. String Methods
+
+A **string method** is an operation called on a string using dot
+notation, such as `text.upper()`. String methods do not modify the
+original string because strings are immutable; methods that transform
+text return a new string.
+
+### 7.1 Case-Conversion Methods
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `upper()`                           Converts cased letters to
+                                      uppercase.
+
+  `lower()`                           Converts cased letters to
+                                      lowercase.
+
+  `casefold()`                        Converts text for Unicode-aware
+                                      caseless comparison.
+
+  `capitalize()`                      Makes the first character uppercase
+                                      and the remaining cased characters
+                                      lowercase.
+
+  `title()`                           Converts the beginning of each word
+                                      to uppercase.
+
+  `swapcase()`                        Changes uppercase letters to
+                                      lowercase and lowercase letters to
+                                      uppercase.
+  -----------------------------------------------------------------------
+
+#### `upper()`
+
+Converts letters to uppercase.
+
+``` python
+a = "Aditya"
+print(a.upper())
+```
+
+**Output:**
+
+``` text
+ADITYA
+```
+
+#### `lower()`
+
+Converts letters to lowercase.
+
+``` python
+a = "ADITYA"
+print(a.lower())
+```
+
+**Output:**
+
+``` text
+aditya
+```
+
+#### `casefold()`
+
+Creates a form suitable for caseless comparison. It handles some Unicode
+case conversions more extensively than `lower()`.
+
+``` python
+a = "Straße"
+print(a.casefold())
+```
+
+**Output:**
+
+``` text
+strasse
+```
+
+#### `capitalize()`
+
+Makes the first character uppercase and the remaining cased characters
+lowercase.
+
+``` python
+a = "aDITYA IS LEARNING PYTHON"
+print(a.capitalize())
+```
+
+**Output:**
+
+``` text
+Aditya is learning python
+```
+
+#### `title()`
+
+Capitalizes the beginning of each word according to Python's title-case
+rules.
+
+``` python
+a = "aditya is learning python"
+print(a.title())
+```
+
+**Output:**
+
+``` text
+Aditya Is Learning Python
+```
+
+#### `swapcase()`
+
+Swaps uppercase and lowercase letters.
+
+``` python
+a = "AdItYa"
+print(a.swapcase())
+```
+
+**Output:**
+
+``` text
+aDiTyA
+```
+
+### 7.2 Whitespace and Character-Removal Methods
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `strip()`                           Removes specified characters from
+                                      both ends; removes whitespace by
+                                      default.
+
+  `lstrip()`                          Removes specified characters from
+                                      the left end.
+
+  `rstrip()`                          Removes specified characters from
+                                      the right end.
+  -----------------------------------------------------------------------
+
+#### `strip()`
+
+``` python
+a = "   Python   "
+print(a.strip())
+```
+
+**Output:**
+
+``` text
+Python
+```
+
+#### `lstrip()`
+
+``` python
+a = "   Python   "
+print(a.lstrip())
+```
+
+**Output:**
+
+``` text
+Python   
+```
+
+#### `rstrip()`
+
+``` python
+a = "   Python   "
+print(a.rstrip())
+```
+
+**Output:**
+
+``` text
+   Python
+```
+
+**Note:** When a character argument is supplied, these methods remove
+any matching characters from the ends, not an exact substring.
+
+### 7.3 Replacing and Translation Methods
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `replace(old, new[, count])`        Returns a copy with occurrences of
+                                      `old` replaced by `new`.
+
+  `maketrans()`                       Creates a translation table for use
+                                      with `translate()`.
+
+  `translate(table)`                  Translates characters using a
+                                      translation table.
+  -----------------------------------------------------------------------
+
+#### `replace()`
+
+``` python
+a = "I like Java"
+print(a.replace("Java", "Python"))
+```
+
+**Output:**
+
+``` text
+I like Python
+```
+
+#### `maketrans()` and `translate()`
+
+`str.maketrans()` creates a translation table. `translate()` applies
+that table.
+
+``` python
+table = str.maketrans("aeiou", "12345")
+a = "aditya"
+print(a.translate(table))
+```
+
+**Output:**
+
+``` text
+1d2ty1
+```
+
+### 7.4 Splitting, Joining, and Partitioning Methods
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `split(sep=None, maxsplit=-1)`      Splits a string into a list, using
+                                      whitespace by default.
+
+  `rsplit(sep=None, maxsplit=-1)`     Splits from the right.
+
+  `splitlines()`                      Splits at line boundaries.
+
+  `join(iterable)`                    Joins strings from an iterable
+                                      using the string as separator.
+
+  `partition(sep)`                    Splits into three parts at the
+                                      first separator.
+
+  `rpartition(sep)`                   Splits into three parts at the last
+                                      separator.
+  -----------------------------------------------------------------------
+
+#### `split()`
+
+``` python
+a = "Python Java Rust"
+print(a.split())
+```
+
+**Output:**
+
+``` text
+['Python', 'Java', 'Rust']
+```
+
+#### `rsplit()`
+
+``` python
+a = "one-two-three"
+print(a.rsplit("-", 1))
+```
+
+**Output:**
+
+``` text
+['one-two', 'three']
+```
+
+#### `splitlines()`
+
+``` python
+a = "Python\nJava\nRust"
+print(a.splitlines())
+```
+
+**Output:**
+
+``` text
+['Python', 'Java', 'Rust']
+```
+
+#### `join()`
+
+``` python
+languages = ["Python", "Java", "Rust"]
+print(" | ".join(languages))
+```
+
+**Output:**
+
+``` text
+Python | Java | Rust
+```
+
+#### `partition()`
+
+``` python
+a = "user@gmail.com"
+print(a.partition("@"))
+```
+
+**Output:**
+
+``` text
+('user', '@', 'gmail.com')
+```
+
+#### `rpartition()`
+
+``` python
+a = "one-two-three"
+print(a.rpartition("-"))
+```
+
+**Output:**
+
+``` text
+('one-two', '-', 'three')
+```
+
+### 7.5 Searching Methods
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `find(sub[, start[, end]])`         Returns the first matching index,
+                                      or `-1` if not found.
+
+  `rfind(sub[, start[, end]])`        Returns the last matching index, or
+                                      `-1` if not found.
+
+  `index(sub[, start[, end]])`        Returns the first matching index;
+                                      raises `ValueError` if not found.
+
+  `rindex(sub[, start[, end]])`       Returns the last matching index;
+                                      raises `ValueError` if not found.
+
+  `count(sub[, start[, end]])`        Counts non-overlapping occurrences.
+
+  `startswith(prefix)`                Checks whether a string starts with
+                                      a prefix.
+
+  `endswith(suffix)`                  Checks whether a string ends with a
+                                      suffix.
+  -----------------------------------------------------------------------
+
+#### `find()`
+
+``` python
+a = "Python programming"
+print(a.find("program"))
+print(a.find("Java"))
+```
+
+**Output:**
+
+``` text
+7
+-1
+```
+
+#### `rfind()`
+
+``` python
+a = "one apple, one banana"
+print(a.rfind("one"))
+```
+
+**Output:**
+
+``` text
+11
+```
+
+#### `index()`
+
+``` python
+a = "Python programming"
+print(a.index("program"))
+```
+
+**Output:**
+
+``` text
+7
+```
+
+#### `rindex()`
+
+``` python
+a = "one apple, one banana"
+print(a.rindex("one"))
+```
+
+**Output:**
+
+``` text
+11
+```
+
+#### `count()`
+
+``` python
+a = "banana"
+print(a.count("a"))
+```
+
+**Output:**
+
+``` text
+3
+```
+
+#### `startswith()`
+
+``` python
+a = "Python programming"
+print(a.startswith("Python"))
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `endswith()`
+
+``` python
+a = "Python programming"
+print(a.endswith("programming"))
+```
+
+**Output:**
+
+``` text
+True
+```
+
+**Important difference:** `find()` and `rfind()` return `-1` when no
+match is found. `index()` and `rindex()` raise `ValueError`.
+
+### 7.6 String-Testing Methods
+
+These methods return Boolean values: `True` or `False`.
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `isalnum()`                         True if all characters are letters
+                                      or numbers and the string is not
+                                      empty.
+
+  `isalpha()`                         True if all characters are
+                                      alphabetic and the string is not
+                                      empty.
+
+  `isascii()`                         True if all characters are ASCII;
+                                      an empty string also returns True.
+
+  `isdecimal()`                       True if all characters are decimal
+                                      characters and the string is not
+                                      empty.
+
+  `isdigit()`                         True if all characters are digits
+                                      and the string is not empty.
+
+  `isnumeric()`                       True if all characters are numeric
+                                      and the string is not empty.
+
+  `islower()`                         True if there is at least one cased
+                                      character and all cased characters
+                                      are lowercase.
+
+  `isupper()`                         True if there is at least one cased
+                                      character and all cased characters
+                                      are uppercase.
+
+  `istitle()`                         True if the string follows
+                                      title-case rules.
+
+  `isspace()`                         True if all characters are
+                                      whitespace and the string is not
+                                      empty.
+
+  `isidentifier()`                    True if the string is a valid
+                                      Python identifier.
+
+  `isprintable()`                     True if all characters are
+                                      printable; an empty string also
+                                      returns True.
+  -----------------------------------------------------------------------
+
+#### `isalnum()`
+
+``` python
+a = "Python123"
+print(a.isalnum())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isalpha()`
+
+``` python
+a = "Python"
+print(a.isalpha())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isascii()`
+
+``` python
+a = "Python"
+print(a.isascii())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isdecimal()`
+
+``` python
+a = "12345"
+print(a.isdecimal())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isdigit()`
+
+``` python
+a = "²"
+print(a.isdigit())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isnumeric()`
+
+``` python
+a = "½"
+print(a.isnumeric())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `islower()`
+
+``` python
+a = "python"
+print(a.islower())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isupper()`
+
+``` python
+a = "PYTHON"
+print(a.isupper())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `istitle()`
+
+``` python
+a = "Python Programming"
+print(a.istitle())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isspace()`
+
+``` python
+a = "   \t"
+print(a.isspace())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isidentifier()`
+
+``` python
+a = "my_variable"
+print(a.isidentifier())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+#### `isprintable()`
+
+``` python
+a = "Hello!"
+print(a.isprintable())
+```
+
+**Output:**
+
+``` text
+True
+```
+
+**Important difference between numeric tests:**
+
+  Method          Example   Result
+  --------------- --------- --------
+  `isdecimal()`   `"123"`   `True`
+  `isdigit()`     `"²"`     `True`
+  `isnumeric()`   `"½"`     `True`
+
+`isnumeric()` accepts the broadest range of numeric characters.
+`isdigit()` accepts digit characters, including some superscript digits.
+`isdecimal()` is narrower.
+
+### 7.7 Formatting and Alignment Methods
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `format()`                          Replaces placeholders with supplied
+                                      values.
+
+  `format_map()`                      Formats placeholders using a
+                                      mapping, such as a dictionary.
+
+  `center(width[, fillchar])`         Centers a string in a field of the
+                                      given width.
+
+  `ljust(width[, fillchar])`          Left-aligns a string in a field of
+                                      the given width.
+
+  `rjust(width[, fillchar])`          Right-aligns a string in a field of
+                                      the given width.
+
+  `zfill(width)`                      Pads the left side with zeros,
+                                      placing them after a sign if
+                                      present.
+  -----------------------------------------------------------------------
+
+#### `format()`
+
+``` python
+name = "Aditya"
+print("Hello, {}".format(name))
+```
+
+**Output:**
+
+``` text
+Hello, Aditya
+```
+
+#### `format_map()`
+
+``` python
+data = {"name": "Aditya"}
+print("Hello, {name}".format_map(data))
+```
+
+**Output:**
+
+``` text
+Hello, Aditya
+```
+
+#### `center()`
+
+``` python
+a = "Python"
+print(a.center(12, "-"))
+```
+
+**Output:**
+
+``` text
+---Python---
+```
+
+#### `ljust()`
+
+``` python
+a = "Python"
+print(a.ljust(10, "-"))
+```
+
+**Output:**
+
+``` text
+Python----
+```
+
+#### `rjust()`
+
+``` python
+a = "Python"
+print(a.rjust(10, "-"))
+```
+
+**Output:**
+
+``` text
+----Python
+```
+
+#### `zfill()`
+
+Adds zeros at the beginning until the string reaches the requested
+width. For signed numbers represented as strings, zeros are placed after
+the sign.
+
+``` python
+a = "42"
+b = "-50"
+
+print(a.zfill(5))
+print(b.zfill(5))
+```
+
+**Output:**
+
+``` text
+00042
+-0050
+```
+
+**Note:** `zfill()` works on strings. Convert an integer with `str()`
+first, for example `str(42).zfill(5)`.
+
+### 7.8 Tab Expansion Method
+
+  -----------------------------------------------------------------------
+  Method                              Description
+  ----------------------------------- -----------------------------------
+  `expandtabs(tabsize=8)`             Replaces tab characters (`\t`) with
+                                      spaces using the specified tab
+                                      stops.
+
+  -----------------------------------------------------------------------
+
+#### `expandtabs()`
+
+``` python
+a = "Python\tJava"
+print(a.expandtabs(4))
+```
+
+**Output:**
+
+``` text
+Python  Java
+```
+
+## 8. Built-in Functions That Work with Strings
+
+These are built-in functions, not string methods.
+
+  -----------------------------------------------------------------------------
+  Function                Description             Example
+  ----------------------- ----------------------- -----------------------------
+  `type()`                Returns the object's    `type("Python")`
+                          type.                   
+
+  `len()`                 Returns the number of   `len("Python")`
+                          characters.             
+
+  `max()`                 Returns the character   `max("Python")`
+                          with the greatest code  
+                          point.                  
+
+  `min()`                 Returns the character   `min("Python")`
+                          with the smallest code  
+                          point.                  
+
+  `sorted()`              Returns a sorted list   `sorted("Python")`
+                          of characters.          
+
+  `reversed()`            Returns a reverse       `list(reversed("Python"))`
+                          iterator.               
+
+  `enumerate()`           Produces                `list(enumerate("Python"))`
+                          index-character pairs.  
+
+  `ord()`                 Returns a character's   `ord("A")`
+                          Unicode code point.     
+
+  `chr()`                 Returns the character   `chr(65)`
+                          for a Unicode code      
+                          point.                  
+
+  `str()`                 Converts an object to a `str(123)`
+                          string representation.  
+  -----------------------------------------------------------------------------
+
+### `type()`
+
+``` python
+a = "Python"
+print(type(a))
+```
+
+**Output:**
+
+``` text
+<class 'str'>
+```
+
+### `ord()`
+
+Returns the Unicode code point of a single character.
+
+``` python
+print(ord("A"))
+print(ord("😋"))
+```
+
+**Output:**
+
+``` text
+65
+128553
+```
+
+### `chr()`
+
+Converts a Unicode code point into a character.
+
+``` python
+print(chr(65))
+print(chr(128522))
+```
+
+**Output:**
+
+``` text
+A
+😊
+```
+
+### `sorted()`
+
+``` python
+a = "python"
+print(sorted(a))
+```
+
+**Output:**
+
+``` text
+['h', 'n', 'o', 'p', 't', 'y']
+```
+
+### `enumerate()`
+
+``` python
+a = "cat"
+print(list(enumerate(a)))
+```
+
+**Output:**
+
+``` text
+[(0, 'c'), (1, 'a'), (2, 't')]
+```
+
+## 9. Unicode in Python Strings
+
+Python 3 strings support Unicode. This means strings can contain
+characters from many writing systems, symbols, and emojis.
+
+``` python
+english = "Hello"
+hindi = "नमस्ते"
+emoji = "😊"
+symbol = "₹"
+
+print(english)
+print(hindi)
+print(emoji)
+print(symbol)
+```
+
+**Output:**
+
+``` text
+Hello
+नमस्ते
+😊
+₹
+```
+
+**Important:** A Python string's `len()` counts Unicode code points, not
+necessarily the number of user-perceived characters. Some visible
+characters are made from multiple code points.
+
+## 10. Escape Sequences
+
+Escape sequences represent special characters inside string literals.
+
+  Escape sequence   Meaning
+  ----------------- ---------------------------------------------------
+  `\n`              New line
+  `\t`              Horizontal tab
+  `\\`              Backslash
+  `\'`              Single quote
+  `\"`              Double quote
+  `\r`              Carriage return
+  `\b`              Backspace
+  `\f`              Form feed
+  `\v`              Vertical tab
+  `\a`              Alert
+  `\xhh`            Character from a hexadecimal value
+  `\uXXXX`          Unicode code point using four hexadecimal digits
+  `\UXXXXXXXX`      Unicode code point using eight hexadecimal digits
+
+``` python
+print("Hello\nWorld")
+print("Hello\tPython")
+print("C:\\Users\\Aditya")
+print("\u0041")
+```
+
+**Output:**
+
+``` text
+Hello
+World
+Hello    Python
+C:\Users\Aditya
+A
+```
+
+## 11. Raw Strings
+
+A raw string is created by prefixing a string literal with `r` or `R`.
+It is useful when backslashes should generally be treated literally,
+such as in Windows paths and regular expressions.
+
+``` python
+path = r"C:\new_folder\test"
+print(path)
+```
+
+**Output:**
+
+``` text
+C:\new_folder\test
+```
+
+## 12. F-Strings
+
+F-strings allow expressions and variables to be embedded directly inside
+string literals. Prefix the string with `f` or `F`.
+
+### Basic F-String
+
+``` python
+name = "Aditya"
+age = 17
+
+print(f"My name is {name} and I am {age} years old.")
+```
+
+**Output:**
+
+``` text
+My name is Aditya and I am 17 years old.
+```
+
+### Expressions in F-Strings
+
+``` python
+a = 10
+b = 20
+print(f"Sum = {a + b}")
+```
+
+**Output:**
+
+``` text
+Sum = 30
+```
+
+### Number Formatting
+
+``` python
+price = 1234.5678
+print(f"{price:.2f}")
+print(f"{price:,.2f}")
+```
+
+**Output:**
+
+``` text
+1234.57
+1,234.57
+```
+
+### Debug F-Strings
+
+``` python
+x = 100
+print(f"{x=}")
+```
+
+**Output:**
+
+``` text
+x=100
+```
+
+## 13. Advanced String Concepts
+
+### 13.1 Immutability
+
+Strings cannot be modified in place. Create a new string when you need a
+changed value.
+
+``` python
+a = "Python"
+# a[0] = "J"  # TypeError: strings do not support item assignment
+
+a = "J" + a[1:]
+print(a)
+```
+
+**Output:**
+
+``` text
+Jython
+```
+
+### 13.2 String Comparison
+
+Strings are compared lexicographically using Unicode code points.
+
+``` python
+print("apple" == "apple")
+print("apple" != "banana")
+print("A" < "a")
+```
+
+**Output:**
+
+``` text
+True
+True
+True
+```
+
+### 13.3 Unicode Normalization
+
+Some visually identical text can have different Unicode representations.
+The `unicodedata` module provides normalization forms such as NFC, NFD,
+NFKC, and NFKD.
+
+``` python
+import unicodedata
+
+text = "café"
+normalized = unicodedata.normalize("NFC", text)
+
+print(normalized)
+```
+
+**Output:**
+
+``` text
+café
+```
+
+### 13.4 String Interning
+
+String interning can allow identical strings to share an interned
+object. Python automatically interns some strings; `sys.intern()` can
+request interning explicitly.
+
+``` python
+import sys
+
+a = sys.intern("Python")
+b = sys.intern("Python")
+
+print(a is b)
+print(a == b)
+```
+
+**Output:**
+
+``` text
+True
+True
+```
+
+**Important:** Use `==` to compare string values. Do not use `is` for
+ordinary string equality.
+
+### 13.5 Regular Expressions
+
+The `re` module supports advanced pattern matching and text processing.
+It is a separate module, not a string method.
+
+  Function           Description
+  ------------------ -------------------------------------------------
+  `re.search()`      Finds the first match anywhere in the string.
+  `re.match()`       Checks for a match at the beginning.
+  `re.fullmatch()`   Checks whether the entire string matches.
+  `re.findall()`     Returns all non-overlapping matches.
+  `re.finditer()`    Returns an iterator of match objects.
+  `re.sub()`         Replaces matching text.
+  `re.split()`       Splits using a regular-expression pattern.
+  `re.compile()`     Compiles a reusable regular-expression pattern.
+
+``` python
+import re
+
+text = "Order 123 and order 456"
+numbers = re.findall(r"\d+", text)
+
+print(numbers)
+```
+
+**Output:**
+
+``` text
+['123', '456']
+```
+
+## 14. Summary
+
+-   A **string** is an immutable sequence of Unicode characters.
+-   Strings can be created with single, double, or triple quotation
+    marks.
+-   **Indexing** accesses individual characters; positive indexes start
+    at `0`, and negative indexes start at `-1`.
+-   **Slicing** extracts part of a string using `start:stop:step`; the
+    stop position is excluded.
+-   Strings are **iterable**, so they can be processed using loops.
+-   `len()` returns the number of Unicode code points in a string.
+-   **String operators** include concatenation (`+`), repetition (`*`),
+    membership (`in`, `not in`), and comparisons.
+-   **Case methods** include `upper()`, `lower()`, `casefold()`,
+    `capitalize()`, `title()`, and `swapcase()`.
+-   **Whitespace methods** include `strip()`, `lstrip()`, and
+    `rstrip()`.
+-   **Searching methods** include `find()`, `rfind()`, `index()`,
+    `rindex()`, and `count()`.
+-   **Splitting and joining methods** include `split()`, `rsplit()`,
+    `splitlines()`, and `join()`.
+-   **Testing methods** return Boolean values, such as `isalpha()`,
+    `isdigit()`, `isalnum()`, and `isspace()`.
+-   **Formatting methods** include `format()`, `format_map()`,
+    `center()`, `ljust()`, `rjust()`, and `zfill()`.
+-   Built-in functions such as `ord()`, `chr()`, `len()`, and `type()`
+    also work with strings.
+-   **F-strings**, raw strings, Unicode normalization, and regular
+    expressions are useful advanced topics.
+-   Since strings are **immutable**, methods that change text return a
+    new string rather than modifying the original.
+
+## 15. Multiple-Choice Questions (MCQs)
+
+Choose the correct option for each question. The answer key is provided
+after the questions.
+
+### Question 1
+
+Which data type is used to represent strings in Python?
+
+A. `int`\
+B. `str`\
+C. `float`\
+D. `bool`
+
+### Question 2
+
+Which of the following creates a multiline string literal?
+
+A. `'Hello\nWorld'` only\
+B. `"Hello World"`\
+C. `"""Hello World"""`\
+D. `123`
+
+### Question 3
+
+What is the first index of a Python string?
+
+A. `-1`\
+B. `1`\
+C. `0`\
+D. `2`
+
+### Question 4
+
+What is the output of `"Python"[1:4]`?
+
+A. `Pyt`\
+B. `yth`\
+C. `tho`\
+D. `ytho`
+
+### Question 5
+
+Which statement about Python strings is correct?
+
+A. Strings are mutable.\
+B. Strings are immutable.\
+C. Strings cannot be indexed.\
+D. Strings cannot contain Unicode.
+
+### Question 6
+
+Which method converts a string to uppercase?
+
+A. `lower()`\
+B. `title()`\
+C. `upper()`\
+D. `capitalize()`
+
+### Question 7
+
+What does `"Python".find("z")` return?
+
+A. `0`\
+B. `None`\
+C. `-1`\
+D. `ValueError`
+
+### Question 8
+
+Which method raises `ValueError` when the requested substring is
+missing?
+
+A. `find()`\
+B. `index()`\
+C. `count()`\
+D. `startswith()`
+
+### Question 9
+
+What is the output of `"42".zfill(5)`?
+
+A. `42000`\
+B. `00042`\
+C. `0042`\
+D. `42`
+
+### Question 10
+
+Which method joins an iterable of strings using a separator?
+
+A. `split()`\
+B. `replace()`\
+C. `join()`\
+D. `partition()`
+
+### Question 11
+
+What does `"Python123".isalnum()` return?
+
+A. `True`\
+B. `False`\
+C. `None`\
+D. Error
+
+### Question 12
+
+Which built-in function returns the Unicode code point of a character?
+
+A. `chr()`\
+B. `ord()`\
+C. `ascii()`\
+D. `type()`
+
+### Question 13
+
+Which method is designed for Unicode-aware caseless comparison?
+
+A. `title()`\
+B. `swapcase()`\
+C. `casefold()`\
+D. `capitalize()`
+
+### Question 14
+
+What is the output of `"ha" * 3`?
+
+A. `ha3`\
+B. `hahaha`\
+C. `ha ha ha`\
+D. Error
+
+### Question 15
+
+Which module provides regular-expression operations?
+
+A. `math`\
+B. `os`\
+C. `re`\
+D. `sys`
+
+### MCQ Answer Key
+
+  Question   Correct option   Answer
+  ---------- ---------------- ----------------------
+  1          B                `str`
+  2          C                Triple-quoted string
+  3          C                `0`
+  4          B                `yth`
+  5          B                Immutable
+  6          C                `upper()`
+  7          C                `-1`
+  8          B                `index()`
+  9          B                `00042`
+  10         C                `join()`
+  11         A                `True`
+  12         B                `ord()`
+  13         C                `casefold()`
+  14         B                `hahaha`
+  15         C                `re`
+
+## 16. Practice Questions
+
+Try to solve these questions yourself before checking your code in
+Python.
+
+### Beginner Level
+
+1.  Create a string containing your name and print its type.
+2.  Create a string using single quotes, double quotes, and triple
+    quotes.
+3.  Create an empty string and print its length.
+4.  Print the first, third, and last characters of `"Programming"`.
+5.  Print the first five characters of `"Python Programming"` using
+    slicing.
+6.  Reverse `"Python"` using slicing.
+7.  Print every character of `"Aditya"` using a `for` loop.
+8.  Find the length of `"Learn Python"`.
+9.  Join `"Hello"` and `"World"` using concatenation.
+10. Repeat `"Coding "` five times using the repetition operator.
+
+### Intermediate Level
+
+11. Convert `"hello PYTHON"` into uppercase and lowercase.
+12. Convert `"python programming"` into title case.
+13. Remove extra spaces from `"   Learn Python   "`.
+14. Replace `"Java"` with `"Python"` in `"I love Java"`.
+15. Count how many times `"a"` appears in `"banana"`.
+16. Check whether `"Python"` starts with `"Py"`.
+17. Split `"Python Java Rust"` into a list.
+18. Join `["HTML", "CSS", "Python"]` using `" - "` as a separator.
+19. Check whether `"Python123"` contains only alphanumeric characters.
+20. Use `zfill()` to convert `"25"` into a string of width 6.
+
+### Advanced Level
+
+21. Explain the difference between `lower()` and `casefold()` with an
+    example.
+22. Create a translation table that replaces vowels with numbers.
+23. Extract all digits from `"Order 123, Item 456"` using
+    `re.findall()`.
+24. Check whether two strings are equal without considering letter case.
+25. Use `enumerate()` to print the index and character of `"Python"`.
+26. Use `ord()` and `chr()` to convert between a character and its
+    Unicode code point.
+27. Explain why `text[0] = "A"` raises an error.
+28. Create a program that counts the frequency of every character in a
+    string.
+29. Create a program that checks whether a word is a palindrome.
+30. Create a program that counts vowels, consonants, digits, spaces, and
+    special characters in a string.
+
+### Mini Projects
+
+1.  **Word Counter:** Count words, characters, and spaces in a sentence.
+2.  **Palindrome Checker:** Check whether a word reads the same forward
+    and backward.
+3.  **Text Case Converter:** Convert text into uppercase, lowercase, and
+    title case.
+4.  **Character Frequency Counter:** Count the frequency of each
+    character.
+5.  **Text Analyzer:** Count vowels, consonants, digits, spaces, and
+    special characters.
+6.  **Word Frequency Counter:** Count how often each word appears in a
+    paragraph.
+7.  **Text Cleaner:** Remove extra spaces and unwanted characters from
+    text.
+8.  **File Text Searcher:** Search for a word in a text file.
+
+------------------------------------------------------------------------
+
+**End of Chapter --- Python Strings**

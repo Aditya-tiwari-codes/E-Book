@@ -1,0 +1,75 @@
+---
+title: ""
+format:
+  pdf:
+    toc: false
+    number-sections: false
+    geometry:
+      - top=20mm
+      - bottom=20mm
+      - left=20mm
+      - right=20mm
+---
+
+<div style="text-align: center; margin-top: 100px; margin-bottom: 80px;">
+
+# PYTHON MASTERY
+
+### VOLUME 1
+
+## Python Basics — Beginner to Advanced
+
+*Learn • Understand • Practise • Build*
+
+</div>
+
+
+
+# TABLE OF CONTENTS
+
+## INTRODUCTION
+
+1. Introduction of Book
+2. Introduction of Python
+3. Use of Python
+
+
+
+## PYTHON BASICS
+
+1. Procedural Programming
+2. Module and PIP
+3. First Programme
+4. Variables and Data Types
+5. Typecasting
+6. User Input
+7. String and Its Methods
+8. If-Else Condition
+9. Match Case
+10. Loop
+11. Break and Continue
+12. Function and Argument
+13. List and Its Methods
+14. Tuple and Its Methods
+15. F-String
+16. Docstring
+17. Recursion
+18. Set and Its Methods
+19. Dictionary and Its Methods
+20. For Loop with Else
+21. Exception Handling
+22. Finally Keyword
+23. Raising Custom Error
+24. Short-Hand If-Else Statement
+25. Enumerate
+26. Virtual Environment
+27. How Import Works in Python
+28. If __name__ == "__main__"
+29. OS
+30. File I/O
+31. Local vs Global Variable
+32. seek(), tell() and Other Functions
+33. Lambda
+34. Map, Filter and Reduce in Python
+35. is vs == Function
+36. PEP 8

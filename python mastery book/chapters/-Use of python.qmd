@@ -1,0 +1,9 @@
+\newpage
+
+<div style="width: 100%; height: 100vh; display: flex; justify-content: center; align-items: center; page-break-after: always;">
+
+![](../images/tree.png){width=100%}
+
+</div>
+
+\newpage

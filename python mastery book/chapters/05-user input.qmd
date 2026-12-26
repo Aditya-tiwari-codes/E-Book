@@ -1,0 +1,1215 @@
+---
+title: "Python Input Function"
+subtitle: "Taking User Input — Basic to Advanced"
+
+---
+
+
+# Introduction to the Input Function
+
+The `input()` function is a built-in Python function used to accept data from the user through the keyboard during program execution.
+
+It allows programs to interact with users by receiving information such as names, numbers, choices, and other values.
+
+## Syntax of `input()`
+
+```python
+input(prompt)
+```
+
+| Parameter | Description |
+|---|---|
+| `input()` | Accepts input from the user. |
+| `prompt` | An optional message displayed before accepting input. |
+
+### Example
+
+```python
+name = input("Enter your name: ")
+
+print("Welcome", name)
+```
+
+**Output:**
+
+```text
+Enter your name: Alex
+Welcome Alex
+```
+
+Here:
+- `input()` asks the user to enter information.
+- `"Enter your name: "` is the prompt message.
+- `name` stores the entered value.
+- `print()` displays the result.
+
+## Important Rule of `input()`
+
+The `input()` function always returns a **string (`str`)**, no matter which type of value the user enters.
+
+For example:
+
+```python
+age = input("Enter your age: ")
+
+print(age)
+print(type(age))
+```
+
+**Input:**
+
+```text
+Enter your age: 17
+```
+
+**Output:**
+
+```text
+17
+<class 'str'>
+```
+
+Even though the user entered a number, Python stores it as a string.
+
+Since `input()` returns a string, we need to use **type casting** when we want to convert the entered value into another data type, such as `int`, `float`, or `bool`.
+
+### Example: Type Casting with `input()`
+
+```python
+age = int(input("Enter your age: "))
+price = float(input("Enter product price: "))
+
+print("Age:", age)
+print("Price:", price)
+
+print(type(age))
+print(type(price))
+```
+
+**Output:**
+
+```text
+Enter your age: 17
+Enter product price: 99.50
+
+Age: 17
+Price: 99.5
+
+<class 'int'>
+<class 'float'>
+```
+
+---
+
+# Methods of Taking Input
+
+There are several ways to accept input from users in Python.
+
+## 1. Single Input in a Single Line
+
+This is the simplest method, where you take input from the user and store it in a single variable.
+
+### Example
+
+```python
+name = input("Enter your name: ")
+
+print("Your name is:", name)
+```
+
+**Output:**
+
+```text
+Enter your name: Alex
+Your name is: Alex
+```
+
+Here, the entered value is stored in the `name` variable.
+
+You can also take different inputs using separate statements.
+
+```python
+name = input("Enter your name: ")
+age = input("Enter your age: ")
+city = input("Enter your city: ")
+
+print(name)
+print(age)
+print(city)
+```
+
+---
+
+## 2. Multiple Inputs in a Single Line
+
+This method allows you to take multiple inputs from the user in one line and store them in different variables.
+
+It reduces the number of input statements required in a program.
+
+To achieve this, we use the **`split()` method**.
+
+### What is `split()`?
+
+The `split()` method is a built-in string method that divides a string into smaller parts and returns those parts in the form of a list.
+
+In simple words, it separates the entered values using a specified separator.
+
+### Syntax
+
+```python
+string.split(separator, maxsplit)
+```
+
+| Parameter | Description |
+|---|---|
+| `separator` | Specifies where the string should be divided. By default, it uses whitespace. |
+| `maxsplit` | Specifies the maximum number of splits. By default, there is no fixed limit. |
+
+### Example: Without `split()`
+
+```python
+data = input("Enter your details: ")
+
+print(data)
+```
+
+**Input:**
+
+```text
+Enter your details: Alex 17 Python
+```
+
+**Output:**
+
+```text
+Alex 17 Python
+```
+
+Here, the entire input is stored as one string.
+
+### Example: With `split()`
+
+```python
+data = input("Enter your details: ").split()
+
+print(data)
+```
+
+**Input:**
+
+```text
+Enter your details: Alex 17 Python
+```
+
+**Output:**
+
+```text
+['Alex', '17', 'Python']
+```
+
+Now, `split()` separates the values and returns a list.
+
+### Storing Multiple Inputs in Different Variables
+
+```python
+name, age, skill = input("Enter name, age and skill: ").split()
+
+print("Name:", name)
+print("Age:", age)
+print("Skill:", skill)
+```
+
+**Input:**
+
+```text
+Enter name, age and skill: Alex 17 Python
+```
+
+**Output:**
+
+```text
+Name: Alex
+Age: 17
+Skill: Python
+```
+
+**How does it work?**
+
+1. `input()` accepts the complete line from the user.
+2. `split()` separates the entered values into a list.
+3. Python unpacks the list values into the respective variables.
+
+**Important:** The number of values entered must match the number of variables when using unpacking.
+
+### Using a Custom Separator
+
+By default, `split()` separates values using whitespace. You can also specify another separator.
+
+**Example: Comma Separator**
+
+```python
+name, age, city = input("Enter details separated by commas: ").split(",")
+
+print(name)
+print(age)
+print(city)
+```
+
+**Input:**
+
+```text
+Enter details separated by commas: Alex,17,New York
+```
+
+**Output:**
+
+```text
+Alex
+17
+New York
+```
+
+### Understanding `maxsplit`
+
+The `maxsplit` parameter controls how many times the string is divided.
+
+```python
+data = "Alex Emma James Michael"
+
+result = data.split(" ", 2)
+
+print(result)
+```
+
+**Output:**
+
+```text
+['Alex', 'Emma', 'James Michael']
+```
+
+Here, `2` means that the string is divided a maximum of two times.
+
+---
+
+## 3. Map and Split Method
+
+This method allows you to take multiple inputs from the user and convert them into a required data type using the `map()` function.
+
+It is especially useful when taking multiple numeric values.
+
+### What is `map()`?
+
+The `map()` function is a built-in Python function that applies a specified function to every item in an iterable.
+
+In simple words, it converts or processes each item using the function you provide.
+
+### Syntax
+
+```python
+map(function, iterable)
+```
+
+| Parameter | Description |
+|---|---|
+| `function` | The function that will be applied to every item. |
+| `iterable` | The collection of values that the function will process. |
+
+### Understanding `map()` with an Example
+
+Suppose you have a list containing numbers in string form.
+
+```python
+numbers = ["10", "20", "30"]
+
+result = map(int, numbers)
+
+print(list(result))
+```
+
+**Output:**
+
+```text
+[10, 20, 30]
+```
+
+Here:
+- `numbers` contains three strings.
+- `map()` applies `int()` to every item.
+- `list()` converts the map object into a list so that its values can be displayed.
+
+The conversion happens like this:
+
+| Original Value | Function Applied | Converted Value |
+|---|---|---|
+| `"10"` | `int()` | `10` |
+| `"20"` | `int()` | `20` |
+| `"30"` | `int()` | `30` |
+
+### Combining `map()` and `split()`
+
+You can combine both functions to accept multiple values and convert them into integers.
+
+```python
+numbers = map(int, input("Enter numbers: ").split())
+
+print(list(numbers))
+```
+
+**Input:**
+
+```text
+Enter numbers: 10 20 30 40
+```
+
+**Output:**
+
+```text
+[10, 20, 30, 40]
+```
+
+### How Does It Work?
+
+Consider this statement:
+
+```python
+numbers = map(int, input("Enter numbers: ").split())
+```
+
+It works in the following order:
+
+1. `input()` accepts values from the user as a string.
+2. `split()` separates the string into individual values.
+3. `map()` applies `int()` to every separated value.
+4. The result is a map object, which can be converted into a list or unpacked.
+
+### Using `map()` with Different Data Types
+
+**Integer Conversion:**
+
+```python
+numbers = list(map(int, input("Enter integers: ").split()))
+
+print(numbers)
+```
+
+**Input:**
+
+```text
+10 20 30
+```
+
+**Output:**
+
+```text
+[10, 20, 30]
+```
+
+**Float Conversion:**
+
+```python
+prices = list(map(float, input("Enter prices: ").split()))
+
+print(prices)
+```
+
+**Input:**
+
+```text
+10.5 20.5 30.5
+```
+
+**Output:**
+
+```text
+[10.5, 20.5, 30.5]
+```
+
+**String Conversion:**
+
+```python
+names = list(map(str, input("Enter names: ").split()))
+
+print(names)
+```
+
+**Input:**
+
+```text
+Alex Emma James
+```
+
+**Output:**
+
+```text
+['Alex', 'Emma', 'James']
+```
+
+Note: `split()` already returns strings, so using `map(str, ...)` here is unnecessary. It is included only to demonstrate how `map()` works with `str()`.
+
+### Taking Multiple Values into Different Variables Using `map()`
+
+```python
+a, b, c = map(int, input("Enter three numbers: ").split())
+
+print("Sum:", a + b + c)
+```
+
+**Input:**
+
+```text
+Enter three numbers: 10 20 30
+```
+
+**Output:**
+
+```text
+Sum: 60
+```
+
+**Important Points:**
+
+- `map()` returns a map object, not a list.
+- Use `list()` to convert its results into a list.
+- `map()` processes values when they are requested.
+- The number of values must match the number of variables when unpacking.
+- If a value cannot be converted, such as `"Hello"` with `int()`, a `ValueError` occurs.
+
+---
+
+## 4. List Input
+
+This method allows you to take multiple values from the user and store them directly in list form.
+
+It uses the `split()` method to separate the entered values.
+
+### Example
+
+```python
+a = input("Enter information about you: ").split()
+
+print(a)
+print(type(a))
+```
+
+**Input:**
+
+```text
+Enter information about you: Alex 17 Python USA
+```
+
+**Output:**
+
+```text
+['Alex', '17', 'Python', 'USA']
+<class 'list'>
+```
+
+Here, `split()` separates the entered values and returns a list of strings.
+
+### Taking Integer List Input
+
+If you want to store numbers as integers instead of strings, combine `list()`, `map()`, and `split()`.
+
+```python
+numbers = list(map(int, input("Enter numbers: ").split()))
+
+print(numbers)
+print(type(numbers))
+```
+
+**Input:**
+
+```text
+Enter numbers: 10 20 30 40
+```
+
+**Output:**
+
+```text
+[10, 20, 30, 40]
+<class 'list'>
+```
+
+### Taking List Input Using a Loop
+
+```python
+numbers = []
+
+for i in range(5):
+    value = int(input(f"Enter number {i + 1}: "))
+    numbers.append(value)
+
+print(numbers)
+```
+
+**Output:**
+
+```text
+Enter number 1: 10
+Enter number 2: 20
+Enter number 3: 30
+Enter number 4: 40
+Enter number 5: 50
+
+[10, 20, 30, 40, 50]
+```
+
+---
+
+## 5. Advanced Input Technique
+
+You can use logical operators with `input()` to provide default values when the user does not enter anything.
+
+### Using the `or` Operator
+
+The `or` operator returns the first truthy value.
+
+If the user presses Enter without entering anything, `input()` returns an empty string (`""`), which is considered falsy.
+
+Therefore, Python selects the second value.
+
+**Example:**
+
+```python
+name = input("Enter your name: ") or "Guest"
+
+print("Welcome", name)
+```
+
+**Output 1: When the User Enters a Name**
+
+```text
+Enter your name: Alex
+Welcome Alex
+```
+
+**Output 2: When the User Presses Enter Without Entering Anything**
+
+```text
+Enter your name:
+Welcome Guest
+```
+
+Here:
+- If the user enters a name, that name is stored.
+- If the user enters nothing, `"Guest"` is stored.
+
+### Using `or` with Multiple Default Values
+
+```python
+name = input("Enter your name: ") or "Guest"
+city = input("Enter your city: ") or "Unknown"
+
+print("Name:", name)
+print("City:", city)
+```
+
+This technique is useful when optional information is not provided by the user.
+
+**Note:** An input containing only spaces is not an empty string. Use `strip()` if you also want to treat whitespace-only input as empty.
+
+```python
+name = input("Enter your name: ").strip() or "Guest"
+
+print("Welcome", name)
+```
+
+---
+
+## 6. Input with String Methods
+
+Python provides several string methods that can be used directly after the `input()` function to clean or modify the entered data.
+
+| Method | Use |
+|---|---|
+| `strip()` | Removes whitespace from both ends of the input. |
+| `lstrip()` | Removes whitespace from the left side. |
+| `rstrip()` | Removes whitespace from the right side. |
+| `lower()` | Converts all letters into lowercase. |
+| `upper()` | Converts all letters into uppercase. |
+| `title()` | Converts the first letter of each word into uppercase. |
+| `capitalize()` | Converts the first character into uppercase and the remaining characters into lowercase. |
+| `replace()` | Replaces a specified part of a string with another value. |
+
+**Correction:** `eval()` is a built-in function, not a string method. It evaluates a Python expression and should not be used with untrusted user input.
+
+### A. `strip()`
+
+Removes whitespace from both the beginning and end of a string.
+
+```python
+name = input("Enter your name: ").strip()
+
+print(name)
+```
+
+**Input:**
+
+```text
+   Alex
+```
+
+**Output:**
+
+```text
+Alex
+```
+
+### B. `lstrip()`
+
+Removes whitespace from the left side of a string.
+
+```python
+name = input("Enter your name: ").lstrip()
+
+print(name)
+```
+
+**Input:**
+
+```text
+   Alex
+```
+
+**Output:**
+
+```text
+Alex
+```
+
+### C. `rstrip()`
+
+Removes whitespace from the right side of a string.
+
+```python
+name = input("Enter your name: ").rstrip()
+
+print(name)
+```
+
+**Input:**
+
+```text
+Alex   
+```
+
+**Output:**
+
+```text
+Alex
+```
+
+### D. `lower()`
+
+Converts all letters into lowercase.
+
+```python
+name = input("Enter your name: ").lower()
+
+print(name)
+```
+
+**Input:**
+
+```text
+ALEX
+```
+
+**Output:**
+
+```text
+alex
+```
+
+### E. `upper()`
+
+Converts all letters into uppercase.
+
+```python
+name = input("Enter your name: ").upper()
+
+print(name)
+```
+
+**Input:**
+
+```text
+alex
+```
+
+**Output:**
+
+```text
+ALEX
+```
+
+### F. `title()`
+
+Converts the first letter of each word into uppercase.
+
+```python
+name = input("Enter your full name: ").title()
+
+print(name)
+```
+
+**Input:**
+
+```text
+alex john smith
+```
+
+**Output:**
+
+```text
+Alex John Smith
+```
+
+### G. `capitalize()`
+
+Converts the first character of the string into uppercase and the remaining characters into lowercase.
+
+```python
+name = input("Enter your name: ").capitalize()
+
+print(name)
+```
+
+**Input:**
+
+```text
+aLEX
+```
+
+**Output:**
+
+```text
+Alex
+```
+
+### H. `replace()`
+
+Replaces a specified part of a string with another value.
+
+```python
+text = input("Enter your favourite language: ")
+
+result = text.replace("Python", "Java")
+
+print(result)
+```
+
+**Input:**
+
+```text
+Enter your favourite language: Python
+```
+
+**Output:**
+
+```text
+Java
+```
+
+---
+
+## 7. Common Mistakes While Using `input()`
+
+There are some common mistakes beginners make while using the `input()` function.
+
+| Mistake | Explanation |
+|---|---|
+| Forgetting type casting | `input()` returns a string, so numeric calculations may not work as expected. |
+| Using `int()` with decimal text | `int("10.5")` raises a `ValueError`. Use `float()` instead. |
+| Incorrect use of `split()` | The number of unpacked variables must match the number of values. |
+| Using `bool()` for text validation | `bool("False")` returns `True` because the string is not empty. |
+| Forgetting `strip()` | Unwanted spaces may affect string comparisons. |
+| Not handling invalid input | Invalid values can cause runtime errors during conversion. |
+| Forgetting `list()` with `map()` | `map()` returns a map object, not a list. |
+
+### Example 1: Forgetting Type Casting
+
+**Incorrect:**
+
+```python
+a = input("Enter first number: ")
+b = input("Enter second number: ")
+
+print(a + b)
+```
+
+**Input:**
+
+```text
+10
+20
+```
+
+**Output:**
+
+```text
+1020
+```
+
+**Correct:**
+
+```python
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+print(a + b)
+```
+
+**Output:**
+
+```text
+30
+```
+
+### Example 2: Incorrect Use of `int()`
+
+**Incorrect:**
+
+```python
+number = int(input("Enter a decimal number: "))
+```
+
+Entering `10.5` causes a `ValueError`.
+
+**Correct:**
+
+```python
+number = float(input("Enter a decimal number: "))
+
+print(number)
+```
+
+### Example 3: Incorrect Number of Values with `split()`
+
+**Incorrect:**
+
+```python
+a, b, c = input("Enter three values: ").split()
+```
+
+If the user enters only two values, Python raises a `ValueError` because the number of values does not match the number of variables.
+
+### Example 4: Using `bool()` for Text Validation
+
+```python
+answer = input("Enter False: ")
+
+print(bool(answer))
+```
+
+Even if the user enters `False`, the output is `True`.
+
+This happens because `"False"` is a non-empty string.
+
+### Example 5: Forgetting `strip()`
+
+```python
+password = input("Enter your choice: ")
+
+if password == "yes":
+    print("Accepted")
+else:
+    print("Not accepted")
+```
+
+If the user enters `yes ` with an extra space, the comparison fails.
+
+**Correct:**
+
+```python
+answer = input("Enter your choice: ").strip().lower()
+
+if answer == "yes":
+    print("Accepted")
+else:
+    print("Not accepted")
+```
+
+---
+
+## 8. Input Validation Using Exception Handling
+
+Sometimes users enter invalid data, such as text instead of a number.
+
+Python may raise a `ValueError` during type conversion.
+
+You can use `try` and `except` to handle such errors.
+
+### Example
+
+```python
+try:
+    age = int(input("Enter your age: "))
+    print("Your age is:", age)
+
+except ValueError:
+    print("Please enter a valid integer.")
+```
+
+**Output:**
+
+```text
+Enter your age: Hello
+Please enter a valid integer.
+```
+
+### Repeated Input Until a Valid Value Is Entered
+
+```python
+while True:
+    try:
+        age = int(input("Enter your age: "))
+
+        if age <= 0:
+            print("Age must be positive.")
+            continue
+
+        break
+
+    except ValueError:
+        print("Invalid input! Please enter an integer.")
+
+print("Your age is:", age)
+```
+If you have an trouble in try-except , please wait for some lesson and then you will be okay with try except.
+
+If you have an trouble in any topic, which is the part of future lesson, don't worry only remeber why that topic exists in coding and once you master that topic in future lesson, comback on this lesson and learn about the confidently.
+
+This program keeps asking the user until a valid positive integer is entered.
+
+---
+
+## 9. Practical Projects Using `input()`
+
+### Project 1: Simple Calculator
+
+**Requirements:**
+- Take two numbers from the user.
+- Ask the user to select an operation.
+- Perform addition, subtraction, multiplication, or division.
+- Display the result.
+
+```python
+number1 = float(input("Enter first number: "))
+number2 = float(input("Enter second number: "))
+
+operator = input("Choose (+, -, *, /): ").strip()
+
+if operator == "+":
+    print("Result:", number1 + number2)
+
+elif operator == "-":
+    print("Result:", number1 - number2)
+
+elif operator == "*":
+    print("Result:", number1 * number2)
+
+elif operator == "/":
+    if number2 != 0:
+        print("Result:", number1 / number2)
+    else:
+        print("Cannot divide by zero.")
+
+else:
+    print("Invalid operator.")
+```
+If you have an trouble in if-else , please wait for some lesson and then you will be okay with try except.
+
+### Project 2: Student Information System
+
+**Requirements:**
+- Take the student's name, age, and city.
+- Take marks in three subjects.
+- Calculate total and average marks.
+- Display all information.
+
+```python
+name = input("Enter student name: ").strip().title()
+age = int(input("Enter age: "))
+city = input("Enter city: ").strip().title()
+
+maths = float(input("Enter Maths marks: "))
+physics = float(input("Enter Physics marks: "))
+chemistry = float(input("Enter Chemistry marks: "))
+
+total = maths + physics + chemistry
+average = total / 3
+
+print("\n--- Student Report ---")
+print("Name:", name)
+print("Age:", age)
+print("City:", city)
+print("Total Marks:", total)
+print("Average Marks:", average)
+```
+
+### Project 3: Number Analyzer
+
+**Requirements:**
+- Take multiple numbers in one line.
+- Convert them into integers using `map()`.
+- Store the values in a list.
+- Calculate the sum, minimum, maximum, and average.
+
+```python
+numbers = list(map(int, input("Enter numbers separated by spaces: ").split()))
+
+total = sum(numbers)
+minimum = min(numbers)
+maximum = max(numbers)
+average = total / len(numbers)
+
+print("Numbers:", numbers)
+print("Sum:", total)
+print("Minimum:", minimum)
+print("Maximum:", maximum)
+print("Average:", average)
+```
+
+**Input:**
+
+```text
+Enter numbers separated by spaces: 10 20 30 40 50
+```
+
+**Output:**
+
+```text
+Numbers: [10, 20, 30, 40, 50]
+Sum: 150
+Minimum: 10
+Maximum: 50
+Average: 30.0
+```
+
+---
+
+## 10. Chapter Summary
+
+- `input()` is a built-in Python function used to accept information from users.
+- The syntax is `input(prompt)`.
+- `input()` always returns a string.
+- Type casting is required when numeric input is needed.
+- `split()` separates a string into multiple parts and returns a list.
+- `map()` applies a function to every item in an iterable.
+- `map()` and `split()` can be combined to take multiple inputs of a required data type.
+- `list()` can convert a map object into a list.
+- String methods such as `strip()`, `lower()`, and `upper()` help clean and modify user input.
+- The `or` operator can provide default values.
+- `try` and `except` help handle invalid user input.
+
+---
+
+## 11. Practice Questions (MCQs)
+
+**Q1. What is the main purpose of the `input()` function?**
+
+A. Display output  
+B. Accept user input  
+C. Create a function  
+D. Delete data  
+
+**Q2. What data type does `input()` return by default?**
+
+A. Integer  
+B. Float  
+C. String  
+D. Boolean  
+
+**Q3. Which method separates a string into multiple parts?**
+
+A. `join()`  
+B. `append()`  
+C. `split()`  
+D. `insert()`  
+
+**Q4. What does the `map()` function do?**
+
+A. Deletes values  
+B. Applies a function to every item in an iterable  
+C. Creates a variable  
+D. Prints a list  
+
+**Q5. What does `split()` return?**
+
+A. Integer  
+B. Tuple  
+C. List of strings  
+D. Dictionary  
+
+**Q6. What is the output of `bool("False")`?**
+
+A. `False`  
+B. `True`  
+C. `None`  
+D. Error  
+
+**Q7. Which method removes whitespace from both ends of a string?**
+
+A. `lower()`  
+B. `strip()`  
+C. `split()`  
+D. `upper()`  
+
+**Q8. What does `list(map(int, ["10", "20"]))` return?**
+
+A. `["10", "20"]`  
+B. `[10, 20]`  
+C. `(10, 20)`  
+D. Error  
+
+**Q9. What happens when the user presses Enter without entering anything in `input() or "Guest"`?**
+
+A. An error occurs  
+B. An empty list is returned  
+C. `"Guest"` is selected  
+D. `None` is returned  
+
+**Q10. Which method converts all letters into lowercase?**
+
+A. `upper()`  
+B. `title()`  
+C. `lower()`  
+D. `capitalize()`  
+
+### Answer Key
+
+| Question | Answer |
+|---|---|
+| 1 | B |
+| 2 | C |
+| 3 | C |
+| 4 | B |
+| 5 | C |
+| 6 | B |
+| 7 | B |
+| 8 | B |
+| 9 | C |
+| 10 | C |
+
+---
+
+## 12. Practical Tasks
+
+Try to solve these tasks without looking at the solutions first.
+
+1. **Personal Information:** Take the user's name, age, country, and favourite programming language as input and display them.
+
+2. **Even or Odd:** Take an integer as input and check whether it is even or odd.
+
+3. **Average Calculator:** Take five numbers in one line using `map()` and `split()`, then calculate their average.
+
+4. **Multiplication Table:** Take a number as input and print its multiplication table from 1 to 10.
+
+5. **Default Username:** Take a username as input. If the user enters nothing, store `"Guest"` as the default value.
+
+6. **Shopping List:** Take five product names in one line, convert them into a list using `split()`, and display each product using a loop.
+
+7. **Input Validation:** Create a program that repeatedly asks the user for an integer until a valid integer is entered.
+
+8. **Number Analyzer:** Take multiple numbers in one line and display their sum, minimum, maximum, and average.

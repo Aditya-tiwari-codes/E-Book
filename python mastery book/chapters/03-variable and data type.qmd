@@ -1,0 +1,1327 @@
+---
+title: "Python Variables, Data Types and Operators"
+subtitle: "Understanding How Python Stores and Processes Data"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-copy: true
+    theme: cosmo
+
+
+
+---
+# Introduction
+
+In this chapter, we will learn how Python stores information, identifies different types of data, and performs operations on them.
+
+Topics covered in this chapter:
+
+- Variables
+- Variable Naming Rules
+- Types of Variable Assignment
+- Data Types
+- Python Operators
+- Mutable and Immutable Objects
+
+# 1. Variables
+
+## What is a Variable?
+
+A variable is a name that refers to a value stored in memory.
+
+You can think of a variable as a container that holds information, such as a name, age, price, or calculation result.
+
+We can use variables to store data and perform different operations on that data.
+
+### Example
+
+```python
+name = "Alex"
+age = 17
+price = 99.99
+
+print(name)
+print(age)
+print(price)
+```
+
+**Output:**
+
+```text
+Alex
+17
+99.99
+```
+
+### Understanding the Code
+
+| Code | Explanation |
+|---|---|
+| `name` | Variable name |
+| `=` | Assignment operator |
+| `"Alex"` | Value assigned to the variable |
+| `age` | Another variable |
+| `17` | Integer value |
+
+In Python, the `=` symbol is used to assign a value to a variable.
+
+### Performing Operations on Variables
+
+You can perform different operations using variables.
+
+```python
+first_number = 20
+second_number = 10
+
+addition = first_number + second_number
+subtraction = first_number - second_number
+multiplication = first_number * second_number
+
+print("Addition:", addition)
+print("Subtraction:", subtraction)
+print("Multiplication:", multiplication)
+```
+
+**Output:**
+
+```text
+Addition: 30
+Subtraction: 10
+Multiplication: 200
+```
+
+## Rules for Creating Variables
+
+Python has specific rules for naming variables. Following these rules helps you write clean and professional code.
+
+### Basic Variable Naming Rules
+
+| Rule | Valid Example | Invalid Example |
+|---|---|---|
+| Must start with a letter or underscore. | `name`, `_age` | `1name` |
+| Can contain letters, numbers, and underscores. | `user_name1` | `user-name` |
+| Cannot start with a number. | `age1` | `1age` |
+| Cannot contain spaces. | `first_name` | `first name` |
+| Cannot use Python keywords. | `student` | `class`, `if`, `for` |
+| Variable names are case-sensitive. | `age`, `Age` | They are not the same variable. |
+
+### Professional Variable Naming Practices
+
+Apart from the basic rules, follow these practices to make your code easier to understand and maintain.
+
+| Practice | Recommended | Avoid |
+|---|---|---|
+| Use meaningful names. | `student_age` | `x` |
+| Use lowercase letters for normal variables. | `total_price` | `TOTALPRICE` |
+| Separate multiple words with underscores. | `first_name` | `firstname` |
+| Avoid unnecessary abbreviations. | `customer_name` | `cust_nm` |
+| Keep names reasonably short and clear. | `total_marks` | `this_is_the_total_marks_of_student` |
+| Avoid using built-in function names. | `student_list` | `list`, `sum`, `str` |
+| Use uppercase for constants by convention. | `MAX_SIZE` | `maxsize` |
+
+**Note:** Python allows many different naming styles, but `snake_case` is the recommended convention for normal variable and function names.
+
+### Example of Professional Variable Naming
+
+```python
+# Recommended naming style
+student_name = "Emma"
+student_age = 18
+total_marks = 450
+
+# Display student information
+print(student_name)
+print(student_age)
+print(total_marks)
+```
+
+**Output:**
+
+```text
+Emma
+18
+450
+```
+
+## Different Ways to Assign Variables
+
+Python provides several ways to assign values to variables.
+
+### 1. Single Assignment
+
+Single assignment means assigning a value to one variable.
+
+**Example:**
+
+```python
+name = "Alex"
+age = 17
+marks = 95
+
+print(name)
+print(age)
+print(marks)
+```
+
+**Output:**
+
+```text
+Alex
+17
+95
+```
+
+### 2. Multiple Assignment
+
+Multiple assignment allows you to assign different values to multiple variables in a single statement.
+
+It can reduce the number of lines required to assign values.
+
+**Example:**
+
+```python
+name, friend, city = "Alex", "Emma", "New York"
+
+print(name)
+print(friend)
+print(city)
+```
+
+**Output:**
+
+```text
+Alex
+Emma
+New York
+```
+
+The number of variables and values must match.
+
+### 3. Same Value Assignment
+
+You can assign the same value to multiple variables in one statement.
+
+**Example:**
+
+```python
+a = b = c = 500
+
+print(a)
+print(b)
+print(c)
+```
+
+**Output:**
+
+```text
+500
+500
+500
+```
+
+All three variables refer to the same assigned integer value.
+
+This is useful when multiple variables need the same initial value. However, use clear variable names to avoid confusion.
+
+### 4. Unpacking
+
+Unpacking means assigning individual values from a collection to multiple variables.
+
+It is commonly used with lists and tuples.
+
+**Example:**
+
+```python
+numbers = [10, 20, 30, 40]
+
+a, b, c, d = numbers
+
+print(a)
+print(b)
+print(c)
+print(d)
+```
+
+**Output:**
+
+```text
+10
+20
+30
+40
+```
+
+The number of variables must match the number of values being unpacked.
+
+You can also unpack a tuple:
+
+```python
+student = ("Alex", 17, "USA")
+
+name, age, country = student
+
+print(name)
+print(age)
+print(country)
+```
+
+**Output:**
+
+```text
+Alex
+17
+USA
+```
+
+### 5. Swapping Variables
+
+Swapping means exchanging the values of two variables.
+
+Python allows you to swap variables without creating a temporary variable.
+
+**Example:**
+
+```python
+a = 22
+b = 23
+
+a, b = b, a
+
+print("a =", a)
+print("b =", b)
+```
+
+**Output:**
+
+```text
+a = 23
+b = 22
+```
+
+Python evaluates the right-hand side first and then assigns the values to the variables on the left-hand side.
+
+# 2. Data Types
+
+## What is a Data Type?
+
+A data type specifies the kind of value a variable refers to.
+
+Python uses data types to determine what operations can be performed on a value.
+
+For example:
+
+- Numbers can be used in mathematical calculations.
+- Strings can store text.
+- Lists can store multiple values.
+- Dictionaries can store key-value pairs.
+- Boolean values represent `True` or `False`.
+
+### Checking Data Types
+
+Python provides the built-in `type()` function to identify the data type of a value.
+
+**Example:**
+
+```python
+name = "Alex"
+age = 17
+price = 3.99
+
+print(type(name))
+print(type(age))
+print(type(price))
+```
+
+**Output:**
+
+```text
+<class 'str'>
+<class 'int'>
+<class 'float'>
+```
+
+## Types of Data in Python
+
+Python provides several built-in data types.
+
+### Data Type Overview
+
+| Variable | Example Value | Data Type |
+|---|---|---|
+| `name` | `"Alex"` | String (`str`) |
+| `age` | `67` | Integer (`int`) |
+| `price` | `3.9` | Float (`float`) |
+| `is_active` | `True` | Boolean (`bool`) |
+| `number` | `complex(6, 2)` | Complex (`complex`) |
+| `numbers` | `[3, 5.5, "Alex"]` | List (`list`) |
+| `details` | `(5, 5.7, "Alex")` | Tuple (`tuple`) |
+| `student` | `{"name": "Alex"}` | Dictionary (`dict`) |
+| `unique_numbers` | `{2, 3, 4, 5}` | Set (`set`) |
+| `fixed_numbers` | `frozenset([23, 33, 5])` | Frozen Set (`frozenset`) |
+| `result` | `None` | None Type (`NoneType`) |
+| `data` | `bytes([34, 45, 6])` | Bytes (`bytes`) |
+| `buffer` | `bytearray([34, 78, 6])` | Byte Array (`bytearray`) |
+
+## Understanding Each Data Type
+
+### 1. String (`str`)
+
+A string is a sequence of characters used to store text.
+
+Strings are written inside single quotes, double quotes, or triple quotes.
+
+```python
+name = "Alex"
+country = 'USA'
+message = """Welcome to Python"""
+
+print(name)
+print(country)
+print(message)
+print(type(name))
+```
+
+**Output:**
+
+```text
+Alex
+USA
+Welcome to Python
+<class 'str'>
+```
+
+### 2. Integer (`int`)
+
+An integer represents whole numbers without a decimal point.
+
+It can be positive, negative, or zero.
+
+```python
+age = 17
+temperature = -5
+total_students = 100
+
+print(age)
+print(temperature)
+print(total_students)
+print(type(age))
+```
+
+**Output:**
+
+```text
+17
+-5
+100
+<class 'int'>
+```
+
+### 3. Float (`float`)
+
+A float represents numbers that contain a decimal point.
+
+```python
+price = 19.99
+height = 5.9
+temperature = -2.5
+
+print(price)
+print(height)
+print(temperature)
+print(type(price))
+```
+
+**Output:**
+
+```text
+19.99
+5.9
+-2.5
+<class 'float'>
+```
+
+### 4. Boolean (`bool`)
+
+A Boolean represents one of two values:
+
+- `True`
+- `False`
+
+Boolean values are commonly used in conditions and decision-making.
+
+```python
+is_logged_in = True
+is_admin = False
+
+print(is_logged_in)
+print(is_admin)
+print(type(is_logged_in))
+```
+
+**Output:**
+
+```text
+True
+False
+<class 'bool'>
+```
+
+### 5. Complex (`complex`)
+
+A complex number contains a real part and an imaginary part.
+
+Python uses `j` to represent the imaginary part.
+
+```python
+number = complex(6, 2)
+
+print(number)
+print(type(number))
+```
+
+**Output:**
+
+```text
+(6+2j)
+<class 'complex'>
+```
+
+### 6. List (`list`)
+
+A list is an ordered collection of items.
+
+It can contain different data types and allows duplicate values.
+
+Lists are mutable, meaning their contents can be modified.
+
+```python
+students = ["Alex", "Emma", "James", 17, 95.5]
+
+print(students)
+print(students[0])
+print(type(students))
+```
+
+**Output:**
+
+```text
+['Alex', 'Emma', 'James', 17, 95.5]
+Alex
+<class 'list'>
+```
+
+### 7. Tuple (`tuple`)
+
+A tuple is an ordered collection of items.
+
+Like a list, it can contain different data types and duplicate values.
+
+However, tuples are immutable, meaning their elements cannot be changed after creation.
+
+```python
+student = ("Alex", 17, "USA")
+
+print(student)
+print(student[0])
+print(type(student))
+```
+
+**Output:**
+
+```text
+('Alex', 17, 'USA')
+Alex
+<class 'tuple'>
+```
+
+### 8. Dictionary (`dict`)
+
+A dictionary stores information in key-value pairs.
+
+It is useful when you want to associate one value with another.
+
+```python
+student = {
+    "name": "Alex",
+    "age": 17,
+    "country": "USA"
+}
+
+print(student)
+print(student["name"])
+print(student["age"])
+print(type(student))
+```
+
+**Output:**
+
+```text
+{'name': 'Alex', 'age': 17, 'country': 'USA'}
+Alex
+17
+<class 'dict'>
+```
+
+### 9. Set (`set`)
+
+A set is an unordered collection of unique elements.
+
+It automatically removes duplicate values.
+
+```python
+numbers = {2, 3, 4, 4, 5}
+
+print(numbers)
+print(type(numbers))
+```
+
+**Output:**
+
+```text
+{2, 3, 4, 5}
+<class 'set'>
+```
+
+The order of elements in a set is not guaranteed.
+
+**Important:** An empty set is created using `set()`, not `{}`. Empty curly braces create an empty dictionary.
+
+### 10. Frozen Set (`frozenset`)
+
+A frozen set is an immutable version of a set.
+
+It stores unique elements, but its contents cannot be modified after creation.
+
+```python
+numbers = frozenset([23, 33, 5, 5])
+
+print(numbers)
+print(type(numbers))
+```
+
+**Output:**
+
+```text
+frozenset({33, 5, 23})
+<class 'frozenset'>
+```
+
+### 11. None Type (`NoneType`)
+
+`None` represents the absence of a value.
+
+It is commonly used when a variable does not currently have a meaningful value.
+
+```python
+result = None
+
+print(result)
+print(type(result))
+```
+
+**Output:**
+
+```text
+None
+<class 'NoneType'>
+```
+
+Remember that Python uses `None` with a capital `N`.
+
+### 12. Bytes (`bytes`)
+
+Bytes represent an immutable sequence of bytes.
+
+Each byte must have a value between 0 and 255.
+
+```python
+data = bytes([34, 45, 6])
+
+print(data)
+print(type(data))
+```
+
+**Output:**
+
+```text
+b'"-\x06'
+<class 'bytes'>
+```
+
+Bytes are commonly used when working with binary data, files, and network communication.
+
+### 13. Byte Array (`bytearray`)
+
+A byte array is a mutable sequence of bytes.
+
+Unlike `bytes`, its values can be modified.
+
+```python
+data = bytearray([34, 78, 6])
+
+data[0] = 100
+
+print(data)
+print(type(data))
+```
+
+**Output:**
+
+```text
+bytearray(b'dN\x06')
+<class 'bytearray'>
+```
+
+## Data Type Categories
+
+Python's built-in data types can also be grouped into categories.
+
+| Category | Data Types |
+|---|---|
+| Numeric | `int`, `float`, `complex` |
+| Text | `str` |
+| Boolean | `bool` |
+| Sequence | `list`, `tuple`, `range` |
+| Mapping | `dict` |
+| Set | `set`, `frozenset` |
+| Binary | `bytes`, `bytearray`, `memoryview` |
+| None | `NoneType` |
+
+**Note:** `range` and `memoryview` are also built-in Python types. You will explore more of them in later chapters.
+
+# 3. Operators
+
+## What are Operators?
+
+Operators are special symbols or keywords used to perform operations on values and variables.
+
+Python provides different types of operators for mathematical calculations, comparisons, and logical decisions.
+
+For example:
+
+```python
+a = 20
+b = 10
+
+print(a + b)
+print(a > b)
+```
+
+**Output:**
+
+```text
+30
+True
+```
+
+## Types of Operators in Python
+
+In this chapter, we will learn three important operator categories:
+
+1. Arithmetic Operators
+2. Comparison Operators
+3. Logical Operators
+
+## 1. Arithmetic Operators
+
+Arithmetic operators are used to perform mathematical calculations.
+
+| Operator | Name | Use | Example |
+|---|---|---|---|
+| `+` | Addition | Adds two values. | `10 + 5 = 15` |
+| `-` | Subtraction | Subtracts the second value from the first. | `10 - 5 = 5` |
+| `*` | Multiplication | Multiplies two values. | `10 * 5 = 50` |
+| `/` | Division | Divides two values and returns a float. | `10 / 5 = 2.0` |
+| `**` | Exponentiation | Raises one value to the power of another. | `2 ** 3 = 8` |
+| `//` | Floor Division | Returns the quotient rounded down to the nearest integer value. | `10 // 3 = 3` |
+| `%` | Modulus | Returns the remainder after division. | `10 % 3 = 1` |
+
+### Arithmetic Operators Example
+
+```python
+a = 20
+b = 6
+
+print("Addition:", a + b)
+print("Subtraction:", a - b)
+print("Multiplication:", a * b)
+print("Division:", a / b)
+print("Exponentiation:", a ** b)
+print("Floor Division:", a // b)
+print("Modulus:", a % b)
+```
+
+**Output:**
+
+```text
+Addition: 26
+Subtraction: 14
+Multiplication: 120
+Division: 3.3333333333333335
+Exponentiation: 64000000
+Floor Division: 3
+Modulus: 2
+```
+
+**Important:** Floor division rounds down, not simply towards zero. For example, `-7 // 2` gives `-4`.
+
+## 2. Comparison Operators
+
+Comparison operators are used to compare two values.
+
+They always return a Boolean result: `True` or `False`.
+
+| Operator | Name | Use | Example |
+|---|---|---|---|
+| `==` | Equal to | Checks whether two values are equal. | `10 == 10` → `True` |
+| `!=` | Not equal to | Checks whether two values are different. | `10 != 5` → `True` |
+| `>` | Greater than | Checks whether the left value is greater. | `10 > 5` → `True` |
+| `<` | Less than | Checks whether the left value is smaller. | `5 < 10` → `True` |
+| `>=` | Greater than or equal to | Checks whether the left value is greater than or equal to the right value. | `10 >= 10` → `True` |
+| `<=` | Less than or equal to | Checks whether the left value is smaller than or equal to the right value. | `5 <= 10` → `True` |
+
+### Comparison Operators Example
+
+```python
+a = 20
+b = 10
+
+print(a == b)
+print(a != b)
+print(a > b)
+print(a < b)
+print(a >= b)
+print(a <= b)
+```
+
+**Output:**
+
+```text
+False
+True
+True
+False
+True
+False
+```
+
+## 3. Logical Operators
+
+Logical operators are used to combine or reverse conditions.
+
+Python provides three main logical operators:
+
+| Operator | Name | Use |
+|---|---|---|
+| `and` | Logical AND | Returns `True` only when both conditions are true. |
+| `or` | Logical OR | Returns `True` when at least one condition is true. |
+| `not` | Logical NOT | Reverses the Boolean result. |
+
+### Logical Operators Example
+
+```python
+age = 20
+has_id = True
+
+print(age >= 18 and has_id)
+print(age < 18 or has_id)
+print(not has_id)
+```
+
+**Output:**
+
+```text
+True
+True
+False
+```
+
+### Understanding the Results
+
+- `age >= 18 and has_id`: Both conditions are true, so the result is `True`.
+- `age < 18 or has_id`: At least one condition is true, so the result is `True`.
+- `not has_id`: The original value is `True`, so `not` reverses it to `False`.
+
+**Note:** Python also supports other operator categories, such as assignment, identity, membership, and bitwise operators. We will explore them in later chapters.
+
+# 4. Mutable and Immutable Objects
+
+Python objects can be classified according to whether their contents can be changed after creation.
+
+The two important categories are:
+
+- Mutable Objects
+- Immutable Objects
+
+## What is a Mutable Object?
+
+A mutable object is an object whose contents can be modified after it has been created.
+
+This means you can change, add, or remove its elements without creating a completely new object.
+
+### Examples of Mutable Data Types
+
+| Data Type | Example |
+|---|---|
+| List | `[10, 20, 30]` |
+| Dictionary | `{"name": "Alex"}` |
+| Set | `{1, 2, 3}` |
+| Byte Array | `bytearray([10, 20])` |
+
+### Mutable Object Example
+
+```python
+numbers = [10, 20, 30]
+
+print("Before:", numbers)
+
+numbers[0] = 100
+
+print("After:", numbers)
+```
+
+**Output:**
+
+```text
+Before: [10, 20, 30]
+After: [100, 20, 30]
+```
+
+Here, we modified the first element of the existing list.
+
+## What is an Immutable Object?
+
+An immutable object is an object whose contents cannot be modified after it has been created.
+
+If you perform an operation that appears to change an immutable value, Python creates or returns another object instead of modifying the original object.
+
+### Examples of Immutable Data Types
+
+| Data Type | Example |
+|---|---|
+| Integer | `100` |
+| Float | `10.5` |
+| Complex | `3 + 2j` |
+| String | `"Python"` |
+| Tuple | `(10, 20, 30)` |
+| Frozen Set | `frozenset([1, 2, 3])` |
+| Bytes | `bytes([10, 20, 30])` |
+| Boolean | `True` |
+| None Type | `None` |
+
+### Immutable Object Example
+
+```python
+name = "Python"
+
+print("Before:", name)
+
+name = name + " Programming"
+
+print("After:", name)
+```
+
+**Output:**
+
+```text
+Before: Python
+After: Python Programming
+```
+
+Here, the original string was not modified. A new string was created and assigned to the variable `name`.
+
+### Mutable vs Immutable
+
+| Mutable | Immutable |
+|---|---|
+| Contents can be modified. | Contents cannot be modified. |
+| Existing object can be changed. | Operations that change a value create another object. |
+| Examples: `list`, `dict`, `set`. | Examples: `str`, `int`, `tuple`. |
+| Useful when data needs modification. | Useful when data should remain unchanged. |
+
+## Important Example: Variables and Objects
+
+Let's understand how two variables can refer to the same mutable object.
+
+```python
+first_list = [10, 20, 30]
+
+second_list = first_list
+
+second_list[0] = 100
+
+print("First List:", first_list)
+print("Second List:", second_list)
+```
+
+**Output:**
+
+```text
+First List: [100, 20, 30]
+Second List: [100, 20, 30]
+```
+
+Why did both lists change?
+
+Because both variables refer to the same list object. Changing the list through one variable is visible through the other.
+
+This is an important concept when working with mutable objects.
+
+# 5. Practice Questions
+
+Choose the correct option for each question.
+
+**Q1. What is a variable in Python?**
+
+A. A function that performs calculations.
+
+B. A name that refers to a value.
+
+C. A special type of loop.
+
+D. A Python module.
+
+**Q2. Which of the following is a valid variable name?**
+
+A. `1student`
+
+B. `student name`
+
+C. `student_name`
+
+D. `class`
+
+**Q3. Which naming style is commonly recommended for Python variables?**
+
+A. `camelCase`
+
+B. `snake_case`
+
+C. `PascalCase`
+
+D. `UPPERCASE`
+
+**Q4. What is the output of this code?**
+
+```python
+a, b = 10, 20
+a, b = b, a
+
+print(a, b)
+```
+
+A. `10 20`
+
+B. `20 10`
+
+C. `10 10`
+
+D. `20 20`
+
+**Q5. Which function is used to identify the data type of a value?**
+
+A. `print()`
+
+B. `input()`
+
+C. `type()`
+
+D. `data()`
+
+**Q6. Which data type stores key-value pairs?**
+
+A. List
+
+B. Tuple
+
+C. Dictionary
+
+D. Set
+
+**Q7. Which of the following is mutable?**
+
+A. String
+
+B. Tuple
+
+C. List
+
+D. Integer
+
+**Q8. Which data type stores only unique elements?**
+
+A. List
+
+B. Set
+
+C. Tuple
+
+D. String
+
+**Q9. What is the data type of `None`?**
+
+A. `int`
+
+B. `str`
+
+C. `NoneType`
+
+D. `bool`
+
+**Q10. Which operator is used for exponentiation?**
+
+A. `//`
+
+B. `%`
+
+C. `**`
+
+D. `*`
+
+**Q11. What is the result of `10 // 3`?**
+
+A. `3.33`
+
+B. `3`
+
+C. `1`
+
+D. `4`
+
+**Q12. Which operator checks whether two values are equal?**
+
+A. `=`
+
+B. `==`
+
+C. `!=`
+
+D. `>=`
+
+**Q13. Which logical operator requires both conditions to be true?**
+
+A. `or`
+
+B. `not`
+
+C. `and`
+
+D. `==`
+
+**Q14. Which of the following is immutable?**
+
+A. List
+
+B. Dictionary
+
+C. Set
+
+D. Tuple
+
+**Q15. What happens when two variables refer to the same list object and one variable modifies it?**
+
+A. Only the first variable changes.
+
+B. Both variables reflect the modification.
+
+C. Python deletes the list.
+
+D. Both variables become integers.
+
+# 6. Practical Task — Student Information and Marks Calculator
+
+## Objective
+
+Create a Python program that stores student information, performs calculations, and displays the results.
+
+### Requirements
+
+Your program should:
+
+1. Create variables for a student's name, age, and country.
+2. Store marks in three subjects using separate variables.
+3. Calculate the total marks.
+4. Calculate the average marks.
+5. Check whether the student has scored at least 40 marks in each subject.
+6. Use a list to store the subject marks.
+7. Use a dictionary to store student information.
+8. Display the data types of some variables using `type()`.
+9. Swap the values of two variables.
+10. Display the final information in a readable format.
+
+### Expected Output
+
+```text
+========== STUDENT REPORT ==========
+
+Name: Alex
+Age: 17
+Country: USA
+
+Marks:
+Mathematics: 85
+Physics: 90
+Chemistry: 80
+
+Total Marks: 255
+Average Marks: 85.0
+Passed All Subjects: True
+
+Data Type of Name: <class 'str'>
+Data Type of Marks: <class 'list'>
+
+====================================
+```
+
+### Instructions
+
+1. Create a folder named `Variables_Practice`.
+2. Inside it, create a file named `student_report.py`.
+3. Write the program using the concepts learned in this chapter.
+4. Run the program in the VS Code terminal.
+5. Try changing the marks and observe how the output changes.
+
+# 7. Solutions
+
+## MCQ Answer Key
+
+| Question | Correct Option |
+|---|---|
+| Q1 | B |
+| Q2 | C |
+| Q3 | B |
+| Q4 | B |
+| Q5 | C |
+| Q6 | C |
+| Q7 | C |
+| Q8 | B |
+| Q9 | C |
+| Q10 | C |
+| Q11 | B |
+| Q12 | B |
+| Q13 | C |
+| Q14 | D |
+| Q15 | B |
+
+## Practical Task Solution
+
+**File: `student_report.py`**
+
+```python
+# Student information
+name = "Alex"
+age = 17
+country = "USA"
+
+# Subject marks
+mathematics = 85
+physics = 90
+chemistry = 80
+
+# Store marks in a list
+marks = [mathematics, physics, chemistry]
+
+# Calculate total and average
+total_marks = sum(marks)
+average_marks = total_marks / len(marks)
+
+# Check whether the student passed every subject
+passed_all = (
+    mathematics >= 40
+    and physics >= 40
+    and chemistry >= 40
+)
+
+# Store student information in a dictionary
+student = {
+    "name": name,
+    "age": age,
+    "country": country
+}
+
+# Display student information
+print("========== STUDENT REPORT ==========\n")
+
+print("Name:", student["name"])
+print("Age:", student["age"])
+print("Country:", student["country"])
+
+print("\nMarks:")
+print("Mathematics:", mathematics)
+print("Physics:", physics)
+print("Chemistry:", chemistry)
+
+print("\nTotal Marks:", total_marks)
+print("Average Marks:", average_marks)
+print("Passed All Subjects:", passed_all)
+
+# Display data types
+print("\nData Type of Name:", type(name))
+print("Data Type of Marks:", type(marks))
+
+print("\n====================================")
+
+# Swapping example
+a = 10
+b = 20
+
+a, b = b, a
+
+print("\nAfter Swapping:")
+print("a =", a)
+print("b =", b)
+```
+
+**Output:**
+
+```text
+========== STUDENT REPORT ==========
+
+Name: Alex
+Age: 17
+Country: USA
+
+Marks:
+Mathematics: 85
+Physics: 90
+Chemistry: 80
+
+Total Marks: 255
+Average Marks: 85.0
+Passed All Subjects: True
+
+Data Type of Name: <class 'str'>
+Data Type of Marks: <class 'list'>
+
+====================================
+
+After Swapping:
+a = 20
+b = 10
+```
+
+## What Did You Learn?
+
+- Variables store references to values.
+- Variable names must follow Python naming rules.
+- Python supports single, multiple, same-value, and unpacking assignments.
+- Data types identify the kind of value being used.
+- Operators perform mathematical calculations and comparisons.
+- Mutable objects can be modified after creation.
+- Immutable objects cannot have their contents modified after creation.
+
+::: {.callout-tip}
+**Learning Tip:** Do not simply memorize data types and operators. Experiment with different values, change variables, and run the examples in VS Code to understand how Python handles them.
+:::
+
+# Chapter Summary
+
+In this chapter, you learned how to create and use variables, follow professional naming conventions, identify Python data types, and perform operations using different operators.
+
+You also explored the difference between mutable and immutable objects and learned how variables can refer to the same object.
+
+In the next chapter, we will explore type conversion and how to convert values from one data type to another.
+
+In the next chapter, we learnt about typecasting.

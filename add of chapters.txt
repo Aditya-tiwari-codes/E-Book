@@ -1,0 +1,25 @@
+    - chapters/11-function and argument.qmd
+    - chapters/12-list and its methods.qmd
+    - chapters/13-tuple and its method.qmd
+    - chapters/14-f-string.qmd
+    - chapters/15-docstring.qmd
+    - chapters/16-recursion.qmd
+    - chapters/17-set and its methods.qmd
+    - chapters/18-dictionary and its method.qmd
+    - chapters/19-for loop with else.qmd
+    - chapters/20-exception handling.qmd
+    - chapters/21-finally keyword.qmd
+    - chapters/22-raising custom error.qmd
+    - chapters/23-short hand if else statement.qmd
+    - chapters/24-enumerate.qmd
+    - chapters/25-virtual environment.qmd
+    - chapters/26-how import work in python.qmd
+    - chapters/27-if_name_==main.qmd
+    - chapters/28-os.qmd
+    - chapters/29-file io.qmd
+    - chapters/30-local verses global variable.qmd
+    - chapters/31-seek(),tell() and other function.qmd
+    - chapters/32-lambda.qmd
+    - chapters/33-map, filter and reduce in python.qmd
+    - chapters/34-is verses == function.qmd
+    - chapters/pep 8.qmd

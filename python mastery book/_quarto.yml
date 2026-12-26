@@ -1,0 +1,45 @@
+project:
+  type: book
+  output-dir: output
+  resources:
+    - images/logo.png
+
+book:
+  title: "The Ultimate Friendly Language - Python"
+  subtitle: "Beginner Level Python Book - Volume 1 (2027)"
+  author: "Falcon Vision"
+  date: "2027"
+
+  chapters:
+    - index.qmd
+    - chapters/-Front page.qmd
+    - chapters/-Table of Content.qmd
+    - chapters/-introduction of Book.qmd
+    - chapters/-installation and set-up.qmd
+    - chapters/-introduction of python.qmd
+    - chapters/-Use of python.qmd
+    - chapters/00-procedural programming.qmd
+    - chapters/01-module and pip.qmd
+    - chapters/-start_page.qmd
+    - chapters/02-first programme.qmd
+    - chapters/03-variable and data type.qmd
+    - chapters/04-typecasting.qmd
+    - chapters/05-user input.qmd
+    - chapters/-start_page2.qmd
+    - chapters/06-string and its methods.qmd
+    - chapters/07-if-else condition.qmd
+    - chapters/08-match case.qmd
+    - chapters/09-loop.qmd
+    - chapters/10-break and continue.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: style.css
+    smooth-scroll: true
+    highlight-style: github-dark
+    code-block-bg: "#111318"
+    code-block-border-left: "#444444"
+    code-copy: true
+    toc: true
+    number-sections: true

@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; Python Loops – The Ultimate Friendly Language - Python</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/10-break and continue.html" rel="next">
+<link href="../chapters/08-match case.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-382df9adf107fe6668702790303c0090.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bc21758b62d1fa0192290b444a1559a8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/09-loop.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Python Loops</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">The Ultimate Friendly Language - Python</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">index.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-Front page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">-Front page.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-Table of Content.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">PYTHON MASTERY</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-introduction of Book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">About This Book</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-installation and set-up.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Installing Python &amp; VS Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-introduction of python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Introduction to Programming and Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-Use of python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">-Use of python.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/00-procedural programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Procedural Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-module and pip.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Python Modules and PIP</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-start_page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">-start_page.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first programme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">First Python Program and Escape Sequences</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-variable and data type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Python Variables, Data Types and Operators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-typecasting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Type Casting in Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-user input.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Python Input Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-start_page2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">-start_page2.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-string and its methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">title: Python Strings</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-if-else condition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Conditional Statements in Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-match case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Match-Case Statement in Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-loop.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Python Loops</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-break and continue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Python Break and Continue Statements</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction-to-loops" id="toc-introduction-to-loops" class="nav-link active" data-scroll-target="#introduction-to-loops"><span class="header-section-number">20</span> Introduction to Loops</a>
+  <ul class="collapse">
+  <li><a href="#why-do-we-use-loops" id="toc-why-do-we-use-loops" class="nav-link" data-scroll-target="#why-do-we-use-loops"><span class="header-section-number">20.1</span> Why do we use loops?</a></li>
+  <li><a href="#types-of-loops-in-python" id="toc-types-of-loops-in-python" class="nav-link" data-scroll-target="#types-of-loops-in-python"><span class="header-section-number">20.2</span> Types of Loops in Python</a></li>
+  </ul></li>
+  <li><a href="#for-loop" id="toc-for-loop" class="nav-link" data-scroll-target="#for-loop"><span class="header-section-number">21</span> 1. For Loop</a>
+  <ul class="collapse">
+  <li><a href="#syntax-of-for-loop" id="toc-syntax-of-for-loop" class="nav-link" data-scroll-target="#syntax-of-for-loop"><span class="header-section-number">21.1</span> Syntax of For Loop</a></li>
+  <li><a href="#example-1-iterating-over-a-string" id="toc-example-1-iterating-over-a-string" class="nav-link" data-scroll-target="#example-1-iterating-over-a-string"><span class="header-section-number">21.2</span> Example 1: Iterating over a String</a></li>
+  <li><a href="#example-2-iterating-over-a-list" id="toc-example-2-iterating-over-a-list" class="nav-link" data-scroll-target="#example-2-iterating-over-a-list"><span class="header-section-number">21.3</span> Example 2: Iterating over a List</a></li>
+  <li><a href="#methods-of-for-loop" id="toc-methods-of-for-loop" class="nav-link" data-scroll-target="#methods-of-for-loop"><span class="header-section-number">21.4</span> Methods of For Loop</a></li>
+  </ul></li>
+  <li><a href="#range-function" id="toc-range-function" class="nav-link" data-scroll-target="#range-function"><span class="header-section-number">22</span> 2. Range Function</a>
+  <ul class="collapse">
+  <li><a href="#methods-of-range-function" id="toc-methods-of-range-function" class="nav-link" data-scroll-target="#methods-of-range-function"><span class="header-section-number">22.1</span> Methods of Range Function</a></li>
+  <li><a href="#method-1-rangex" id="toc-method-1-rangex" class="nav-link" data-scroll-target="#method-1-rangex"><span class="header-section-number">22.2</span> Method 1: range(X)</a></li>
+  <li><a href="#method-2-rangex-y" id="toc-method-2-rangex-y" class="nav-link" data-scroll-target="#method-2-rangex-y"><span class="header-section-number">22.3</span> Method 2: range(X, Y)</a></li>
+  <li><a href="#method-3-rangex-y-z" id="toc-method-3-rangex-y-z" class="nav-link" data-scroll-target="#method-3-rangex-y-z"><span class="header-section-number">22.4</span> Method 3: range(X, Y, Z)</a></li>
+  <li><a href="#method-4-decreasing-range" id="toc-method-4-decreasing-range" class="nav-link" data-scroll-target="#method-4-decreasing-range"><span class="header-section-number">22.5</span> Method 4: Decreasing Range</a></li>
+  </ul></li>
+  <li><a href="#while-loop" id="toc-while-loop" class="nav-link" data-scroll-target="#while-loop"><span class="header-section-number">23</span> 3. While Loop</a>
+  <ul class="collapse">
+  <li><a href="#syntax-of-while-loop" id="toc-syntax-of-while-loop" class="nav-link" data-scroll-target="#syntax-of-while-loop"><span class="header-section-number">23.1</span> Syntax of While Loop</a></li>
+  <li><a href="#example-1-increasing-loop" id="toc-example-1-increasing-loop" class="nav-link" data-scroll-target="#example-1-increasing-loop"><span class="header-section-number">23.2</span> Example 1: Increasing Loop</a></li>
+  <li><a href="#example-2-decreasing-loop" id="toc-example-2-decreasing-loop" class="nav-link" data-scroll-target="#example-2-decreasing-loop"><span class="header-section-number">23.3</span> Example 2: Decreasing Loop</a></li>
+  <li><a href="#methods-and-common-patterns-of-while-loop" id="toc-methods-and-common-patterns-of-while-loop" class="nav-link" data-scroll-target="#methods-and-common-patterns-of-while-loop"><span class="header-section-number">23.4</span> Methods and Common Patterns of While Loop</a></li>
+  <li><a href="#example-3-sentinel-controlled-loop" id="toc-example-3-sentinel-controlled-loop" class="nav-link" data-scroll-target="#example-3-sentinel-controlled-loop"><span class="header-section-number">23.5</span> Example 3: Sentinel-Controlled Loop</a></li>
+  </ul></li>
+  <li><a href="#else-with-while-loop" id="toc-else-with-while-loop" class="nav-link" data-scroll-target="#else-with-while-loop"><span class="header-section-number">24</span> 4. Else with While Loop</a>
+  <ul class="collapse">
+  <li><a href="#syntax" id="toc-syntax" class="nav-link" data-scroll-target="#syntax"><span class="header-section-number">24.1</span> Syntax</a></li>
+  <li><a href="#example-1-else-with-while-loop" id="toc-example-1-else-with-while-loop" class="nav-link" data-scroll-target="#example-1-else-with-while-loop"><span class="header-section-number">24.2</span> Example 1: Else with While Loop</a></li>
+  <li><a href="#example-2-else-with-break" id="toc-example-2-else-with-break" class="nav-link" data-scroll-target="#example-2-else-with-break"><span class="header-section-number">24.3</span> Example 2: Else with Break</a></li>
+  </ul></li>
+  <li><a href="#do-while-loop-in-python" id="toc-do-while-loop-in-python" class="nav-link" data-scroll-target="#do-while-loop-in-python"><span class="header-section-number">25</span> 5. Do-While Loop in Python</a>
+  <ul class="collapse">
+  <li><a href="#structure-of-do-while-loop-in-c" id="toc-structure-of-do-while-loop-in-c" class="nav-link" data-scroll-target="#structure-of-do-while-loop-in-c"><span class="header-section-number">25.1</span> Structure of Do-While Loop in C</a></li>
+  <li><a href="#simulating-do-while-loop-in-python" id="toc-simulating-do-while-loop-in-python" class="nav-link" data-scroll-target="#simulating-do-while-loop-in-python"><span class="header-section-number">25.2</span> Simulating Do-While Loop in Python</a></li>
+  </ul></li>
+  <li><a href="#important-loop-control-statements" id="toc-important-loop-control-statements" class="nav-link" data-scroll-target="#important-loop-control-statements"><span class="header-section-number">26</span> 6. Important Loop Control Statements</a>
+  <ul class="collapse">
+  <li><a href="#method-1-break-statement" id="toc-method-1-break-statement" class="nav-link" data-scroll-target="#method-1-break-statement"><span class="header-section-number">26.1</span> Method 1: Break Statement</a></li>
+  <li><a href="#method-2-continue-statement" id="toc-method-2-continue-statement" class="nav-link" data-scroll-target="#method-2-continue-statement"><span class="header-section-number">26.2</span> Method 2: Continue Statement</a></li>
+  <li><a href="#method-3-pass-statement" id="toc-method-3-pass-statement" class="nav-link" data-scroll-target="#method-3-pass-statement"><span class="header-section-number">26.3</span> Method 3: Pass Statement</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">27</span> 7. Summary</a></li>
+  <li><a href="#multiple-choice-questions-mcqs" id="toc-multiple-choice-questions-mcqs" class="nav-link" data-scroll-target="#multiple-choice-questions-mcqs"><span class="header-section-number">28</span> 8. Multiple Choice Questions (MCQs)</a>
+  <ul class="collapse">
+  <li><a href="#mcq-answers" id="toc-mcq-answers" class="nav-link" data-scroll-target="#mcq-answers"><span class="header-section-number">28.1</span> MCQ Answers</a></li>
+  </ul></li>
+  <li><a href="#practice-questions-strings-and-loops" id="toc-practice-questions-strings-and-loops" class="nav-link" data-scroll-target="#practice-questions-strings-and-loops"><span class="header-section-number">29</span> 9. Practice Questions — Strings and Loops</a>
+  <ul class="collapse">
+  <li><a href="#beginner-level" id="toc-beginner-level" class="nav-link" data-scroll-target="#beginner-level"><span class="header-section-number">29.1</span> Beginner Level</a></li>
+  <li><a href="#intermediate-level" id="toc-intermediate-level" class="nav-link" data-scroll-target="#intermediate-level"><span class="header-section-number">29.2</span> Intermediate Level</a></li>
+  <li><a href="#advanced-level" id="toc-advanced-level" class="nav-link" data-scroll-target="#advanced-level"><span class="header-section-number">29.3</span> Advanced Level</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Python Loops</span></h1>
+<p class="subtitle lead">For Loop, While Loop and Do-While Concept</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-to-loops" class="level1" data-number="20">
+<h1 data-number="20"><span class="header-section-number">20</span> Introduction to Loops</h1>
+<p>Sometimes a programmer wants to execute a group of statements a certain number of times. Writing the same statements repeatedly is time-consuming. This problem can be solved using <strong>Loops</strong>.</p>
+<p>A <strong>Loop</strong> is a control flow statement that executes a block of code repeatedly until a specified condition is satisfied or the sequence is completed.</p>
+<section id="why-do-we-use-loops" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="why-do-we-use-loops"><span class="header-section-number">20.1</span> Why do we use loops?</h2>
+<ul>
+<li>To execute a statement multiple times.</li>
+<li>To reduce repetitive code.</li>
+<li>To iterate over sequences such as strings, lists, tuples, sets, and dictionaries.</li>
+<li>To automate repetitive tasks.</li>
+</ul>
+</section>
+<section id="types-of-loops-in-python" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="types-of-loops-in-python"><span class="header-section-number">20.2</span> Types of Loops in Python</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Loop</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>for</code> loop</td>
+<td style="text-align: left;">Iterates over the items of an iterable object.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>while</code> loop</td>
+<td style="text-align: left;">Executes statements while a condition is <code>True</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Do-while loop</td>
+<td style="text-align: left;">Not directly available in Python. Similar behaviour can be implemented using <code>while</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="for-loop" class="level1" data-number="21">
+<h1 data-number="21"><span class="header-section-number">21</span> 1. For Loop</h1>
+<p>A <strong>for loop</strong> can iterate over a sequence or iterable object in Python.</p>
+<p>Iterating over a sequence means accessing its elements one by one.</p>
+<p>Examples of iterable objects:</p>
+<ul>
+<li>String</li>
+<li>List</li>
+<li>Tuple</li>
+<li>Set</li>
+<li>Dictionary</li>
+<li>Range</li>
+</ul>
+<section id="syntax-of-for-loop" class="level2" data-number="21.1">
+<h2 data-number="21.1" class="anchored" data-anchor-id="syntax-of-for-loop"><span class="header-section-number">21.1</span> Syntax of For Loop</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> variable <span class="kw">in</span> iterable:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Code to execute</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Working:</strong></p>
+<ol type="1">
+<li>The loop takes an item from the iterable.</li>
+<li>The item is assigned to the loop variable.</li>
+<li>The statements inside the loop are executed.</li>
+<li>The process continues until all items have been visited.</li>
+</ol>
+</section>
+<section id="example-1-iterating-over-a-string" class="level2" data-number="21.2">
+<h2 data-number="21.2" class="anchored" data-anchor-id="example-1-iterating-over-a-string"><span class="header-section-number">21.2</span> Example 1: Iterating over a String</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> character <span class="kw">in</span> <span class="st">"Python"</span>:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(character)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>P
+y
+t
+h
+o
+n</code></pre>
+</section>
+<section id="example-2-iterating-over-a-list" class="level2" data-number="21.3">
+<h2 data-number="21.3" class="anchored" data-anchor-id="example-2-iterating-over-a-list"><span class="header-section-number">21.3</span> Example 2: Iterating over a List</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fruits <span class="op">=</span> [<span class="st">"Apple"</span>, <span class="st">"Mango"</span>, <span class="st">"Banana"</span>]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fruit <span class="kw">in</span> fruits:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(fruit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>Apple
+Mango
+Banana</code></pre>
+</section>
+<section id="methods-of-for-loop" class="level2" data-number="21.4">
+<h2 data-number="21.4" class="anchored" data-anchor-id="methods-of-for-loop"><span class="header-section-number">21.4</span> Methods of For Loop</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct iteration</td>
+<td style="text-align: left;">Accesses each item of an iterable.</td>
+<td style="text-align: left;"><code>for item in iterable:</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Using <code>range(stop)</code></td>
+<td style="text-align: left;">Generates numbers from 0 to stop - 1.</td>
+<td style="text-align: left;"><code>range(5)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Using <code>range(start, stop)</code></td>
+<td style="text-align: left;">Generates numbers from start to stop - 1.</td>
+<td style="text-align: left;"><code>range(2, 6)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Using <code>range(start, stop, step)</code></td>
+<td style="text-align: left;">Generates numbers with a specified step.</td>
+<td style="text-align: left;"><code>range(1, 10, 2)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Using <code>enumerate()</code></td>
+<td style="text-align: left;">Provides both index and item.</td>
+<td style="text-align: left;"><code>enumerate(iterable)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nested for loop</td>
+<td style="text-align: left;">A for loop inside another for loop.</td>
+<td style="text-align: left;"><code>for x in data:</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="range-function" class="level1" data-number="22">
+<h1 data-number="22"><span class="header-section-number">22</span> 2. Range Function</h1>
+<p>The <strong><code>range()</code></strong> function generates a sequence of integers. It is commonly used with a <code>for</code> loop to execute statements a specific number of times.</p>
+<p><strong>Important:</strong> The last value, called the <code>stop</code> value, is excluded from the generated sequence.</p>
+<p>For example, <code>range(5)</code> generates numbers from 0 to 4, not 0 to 5.</p>
+<section id="methods-of-range-function" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="methods-of-range-function"><span class="header-section-number">22.1</span> Methods of Range Function</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>range(X)</code></td>
+<td style="text-align: left;">Starts from 0 and ends before X.</td>
+<td style="text-align: left;"><code>range(5)</code></td>
+<td style="text-align: left;"><code>0, 1, 2, 3, 4</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>range(X, Y)</code></td>
+<td style="text-align: left;">Starts from X and ends before Y.</td>
+<td style="text-align: left;"><code>range(2, 6)</code></td>
+<td style="text-align: left;"><code>2, 3, 4, 5</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>range(X, Y, Z)</code></td>
+<td style="text-align: left;">Starts from X and increases by Z until Y is reached or passed.</td>
+<td style="text-align: left;"><code>range(1, 10, 2)</code></td>
+<td style="text-align: left;"><code>1, 3, 5, 7, 9</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="method-1-rangex" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="method-1-rangex"><span class="header-section-number">22.2</span> Method 1: range(X)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>0
+1
+2
+3
+4</code></pre>
+</section>
+<section id="method-2-rangex-y" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="method-2-rangex-y"><span class="header-section-number">22.3</span> Method 2: range(X, Y)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">6</span>):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>2
+3
+4
+5</code></pre>
+</section>
+<section id="method-3-rangex-y-z" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="method-3-rangex-y-z"><span class="header-section-number">22.4</span> Method 3: range(X, Y, Z)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">2</span>):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>1
+3
+5
+7
+9</code></pre>
+</section>
+<section id="method-4-decreasing-range" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="method-4-decreasing-range"><span class="header-section-number">22.5</span> Method 4: Decreasing Range</h2>
+<p>A negative step can be used to generate numbers in decreasing order.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>5
+4
+3
+2
+1</code></pre>
+<p><strong>Remember:</strong> If you want to include a particular final number in a range with a step of 1, use a stop value one greater than that number.</p>
+</section>
+</section>
+<section id="while-loop" class="level1" data-number="23">
+<h1 data-number="23"><span class="header-section-number">23</span> 3. While Loop</h1>
+<p>A <strong>while loop</strong> executes a block of statements as long as the given condition is <code>True</code>.</p>
+<p>As soon as the condition becomes <code>False</code>, the interpreter comes out of the while loop.</p>
+<section id="syntax-of-while-loop" class="level2" data-number="23.1">
+<h2 data-number="23.1" class="anchored" data-anchor-id="syntax-of-while-loop"><span class="header-section-number">23.1</span> Syntax of While Loop</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> condition:</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Code to execute</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="example-1-increasing-loop" class="level2" data-number="23.2">
+<h2 data-number="23.2" class="anchored" data-anchor-id="example-1-increasing-loop"><span class="header-section-number">23.2</span> Example 1: Increasing Loop</h2>
+<p>The <code>&lt;</code> operator can be used to execute an increasing loop.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>number <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> number <span class="op">&lt;</span> <span class="dv">5</span>:</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    number <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>1
+2
+3
+4</code></pre>
+</section>
+<section id="example-2-decreasing-loop" class="level2" data-number="23.3">
+<h2 data-number="23.3" class="anchored" data-anchor-id="example-2-decreasing-loop"><span class="header-section-number">23.3</span> Example 2: Decreasing Loop</h2>
+<p>The <code>&gt;</code> operator can be used to execute a decreasing loop.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>number <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> number <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    number <span class="op">-=</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>5
+4
+3
+2
+1</code></pre>
+</section>
+<section id="methods-and-common-patterns-of-while-loop" class="level2" data-number="23.4">
+<h2 data-number="23.4" class="anchored" data-anchor-id="methods-and-common-patterns-of-while-loop"><span class="header-section-number">23.4</span> Methods and Common Patterns of While Loop</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Example Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Increasing loop</td>
+<td style="text-align: left;">Increases a variable until the condition becomes false.</td>
+<td style="text-align: left;"><code>number &lt; 5</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Decreasing loop</td>
+<td style="text-align: left;">Decreases a variable until the condition becomes false.</td>
+<td style="text-align: left;"><code>number &gt; 0</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Condition-based loop</td>
+<td style="text-align: left;">Runs while a particular condition is true.</td>
+<td style="text-align: left;"><code>choice != "exit"</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sentinel-controlled loop</td>
+<td style="text-align: left;">Stops when a special value is entered.</td>
+<td style="text-align: left;"><code>value != "stop"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nested while loop</td>
+<td style="text-align: left;">A while loop inside another while loop.</td>
+<td style="text-align: left;">Inner and outer conditions</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-3-sentinel-controlled-loop" class="level2" data-number="23.5">
+<h2 data-number="23.5" class="anchored" data-anchor-id="example-3-sentinel-controlled-loop"><span class="header-section-number">23.5</span> Example 3: Sentinel-Controlled Loop</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>command <span class="op">=</span> <span class="st">""</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> command <span class="op">!=</span> <span class="st">"exit"</span>:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    command <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter a command: "</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You entered:"</span>, command)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Sample Terminal Output:</strong></p>
+<pre class="text"><code>Enter a command: hello
+You entered: hello
+Enter a command: python
+You entered: python
+Enter a command: exit
+You entered: exit</code></pre>
+<p><strong>Important:</strong> Always update the variable used in a while loop condition when necessary. Otherwise, the loop may become an infinite loop.</p>
+</section>
+</section>
+<section id="else-with-while-loop" class="level1" data-number="24">
+<h1 data-number="24"><span class="header-section-number">24</span> 4. Else with While Loop</h1>
+<p>Python allows the use of an <strong>else statement</strong> with a while loop.</p>
+<p>When the while loop terminates normally because its condition becomes <code>False</code>, the else block executes.</p>
+<p>However, if the loop terminates using the <code>break</code> statement, the else block does not execute.</p>
+<section id="syntax" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="syntax"><span class="header-section-number">24.1</span> Syntax</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> condition:</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Code to execute</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Code to execute after normal loop completion</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="example-1-else-with-while-loop" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="example-1-else-with-while-loop"><span class="header-section-number">24.2</span> Example 1: Else with While Loop</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>number <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> number <span class="op">&lt;=</span> <span class="dv">3</span>:</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    number <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Loop completed"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>1
+2
+3
+Loop completed</code></pre>
+</section>
+<section id="example-2-else-with-break" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="example-2-else-with-break"><span class="header-section-number">24.3</span> Example 2: Else with Break</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>number <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> number <span class="op">&lt;=</span> <span class="dv">5</span>:</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> number <span class="op">==</span> <span class="dv">3</span>:</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    number <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Loop completed"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>1
+2</code></pre>
+<p><strong>Important:</strong> The else block is skipped because the loop was terminated using <code>break</code>.</p>
+</section>
+</section>
+<section id="do-while-loop-in-python" class="level1" data-number="25">
+<h1 data-number="25"><span class="header-section-number">25</span> 5. Do-While Loop in Python</h1>
+<p>A <strong>Do-While loop</strong> does not exist as a built-in loop in Python. It is available in some other programming languages, such as C.</p>
+<p>A do-while loop executes its block of code <strong>at least once before checking the termination condition</strong>.</p>
+<section id="structure-of-do-while-loop-in-c" class="level2" data-number="25.1">
+<h2 data-number="25.1" class="anchored" data-anchor-id="structure-of-do-while-loop-in-c"><span class="header-section-number">25.1</span> Structure of Do-While Loop in C</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span> <span class="op">{</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Loop body</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">while</span> <span class="op">(</span>condition<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="simulating-do-while-loop-in-python" class="level2" data-number="25.2">
+<h2 data-number="25.2" class="anchored" data-anchor-id="simulating-do-while-loop-in-python"><span class="header-section-number">25.2</span> Simulating Do-While Loop in Python</h2>
+<p>We can simulate do-while behaviour using <code>while True</code> and the <code>break</code> statement.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You entered:"</span>, number)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> number <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Sample Terminal Output:</strong></p>
+<pre class="text"><code>Enter a number: 5
+You entered: 5
+Enter a number: 8
+You entered: 8
+Enter a number: 0
+You entered: 0</code></pre>
+<p><strong>Explanation:</strong></p>
+<ul>
+<li><code>while True</code> starts the loop.</li>
+<li>The statements inside the loop execute first.</li>
+<li>The condition is checked using <code>if</code>.</li>
+<li>If the entered number is 0, <code>break</code> terminates the loop.</li>
+</ul>
+</section>
+</section>
+<section id="important-loop-control-statements" class="level1" data-number="26">
+<h1 data-number="26"><span class="header-section-number">26</span> 6. Important Loop Control Statements</h1>
+<p>Python provides special statements to control the execution of loops.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Statement</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>break</code></td>
+<td style="text-align: left;">Terminates the nearest loop immediately.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>continue</code></td>
+<td style="text-align: left;">Skips the remaining statements of the current iteration.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>pass</code></td>
+<td style="text-align: left;">Does nothing and works as a placeholder.</td>
+</tr>
+</tbody>
+</table>
+<section id="method-1-break-statement" class="level2" data-number="26.1">
+<h2 data-number="26.1" class="anchored" data-anchor-id="method-1-break-statement"><span class="header-section-number">26.1</span> Method 1: Break Statement</h2>
+<p>The <strong><code>break</code></strong> statement immediately terminates the loop.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> number <span class="op">==</span> <span class="dv">4</span>:</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>1
+2
+3</code></pre>
+</section>
+<section id="method-2-continue-statement" class="level2" data-number="26.2">
+<h2 data-number="26.2" class="anchored" data-anchor-id="method-2-continue-statement"><span class="header-section-number">26.2</span> Method 2: Continue Statement</h2>
+<p>The <strong><code>continue</code></strong> statement skips the current iteration and moves to the next iteration.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> number <span class="op">==</span> <span class="dv">3</span>:</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>1
+2
+4
+5</code></pre>
+</section>
+<section id="method-3-pass-statement" class="level2" data-number="26.3">
+<h2 data-number="26.3" class="anchored" data-anchor-id="method-3-pass-statement"><span class="header-section-number">26.3</span> Method 3: Pass Statement</h2>
+<p>The <strong><code>pass</code></strong> statement does nothing. It is generally used as a placeholder when a statement is required syntactically but the code is not written yet.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">4</span>):</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Loop finished"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Terminal Output:</strong></p>
+<pre class="text"><code>Loop finished</code></pre>
+</section>
+</section>
+<section id="summary" class="level1" data-number="27">
+<h1 data-number="27"><span class="header-section-number">27</span> 7. Summary</h1>
+<ul>
+<li>A <strong>loop</strong> is used to execute a group of statements repeatedly.</li>
+<li>Python provides two main loops: <strong>for loop</strong> and <strong>while loop</strong>.</li>
+<li>A <strong>for loop</strong> iterates over iterable objects such as strings, lists, tuples, sets, and dictionaries.</li>
+<li>The <strong>range()</strong> function generates a sequence of integers.</li>
+<li><code>range(X)</code> starts from 0 and stops before X.</li>
+<li><code>range(X, Y)</code> starts from X and stops before Y.</li>
+<li><code>range(X, Y, Z)</code> uses Z as the step value.</li>
+<li>A <strong>while loop</strong> executes as long as its condition is <code>True</code>.</li>
+<li>The <code>&lt;</code> operator is commonly used in increasing loops, while <code>&gt;</code> is commonly used in decreasing loops.</li>
+<li>The <strong>else block</strong> of a while loop executes after normal completion.</li>
+<li>Python does not have a built-in <strong>do-while loop</strong>.</li>
+<li>Do-while behaviour can be simulated using <code>while True</code> and <code>break</code>.</li>
+<li>The <strong>break</strong> statement terminates a loop.</li>
+<li>The <strong>continue</strong> statement skips the current iteration.</li>
+<li>The <strong>pass</strong> statement acts as a placeholder.</li>
+</ul>
+</section>
+<section id="multiple-choice-questions-mcqs" class="level1" data-number="28">
+<h1 data-number="28"><span class="header-section-number">28</span> 8. Multiple Choice Questions (MCQs)</h1>
+<p>Choose the correct option.</p>
+<p><strong>Q1. Which loop is commonly used to iterate over a string?</strong></p>
+<p>A. <code>if</code><br>
+B. <code>for</code><br>
+C. <code>class</code><br>
+D. <code>def</code></p>
+<p><strong>Q2. What does <code>range(5)</code> generate?</strong></p>
+<p>A. <code>1, 2, 3, 4, 5</code><br>
+B. <code>0, 1, 2, 3, 4</code><br>
+C. <code>0, 1, 2, 3, 4, 5</code><br>
+D. <code>5, 4, 3, 2, 1</code></p>
+<p><strong>Q3. Which value is excluded in <code>range(2, 7)</code>?</strong></p>
+<p>A. 2<br>
+B. 3<br>
+C. 6<br>
+D. 7</p>
+<p><strong>Q4. Which loop executes while its condition is True?</strong></p>
+<p>A. <code>while</code><br>
+B. <code>if</code><br>
+C. <code>match</code><br>
+D. <code>try</code></p>
+<p><strong>Q5. Which statement immediately terminates a loop?</strong></p>
+<p>A. <code>skip</code><br>
+B. <code>pass</code><br>
+C. <code>break</code><br>
+D. <code>continue</code></p>
+<p><strong>Q6. Which statement skips the current iteration?</strong></p>
+<p>A. <code>break</code><br>
+B. <code>continue</code><br>
+C. <code>stop</code><br>
+D. <code>exit</code></p>
+<p><strong>Q7. Does Python have a built-in do-while loop?</strong></p>
+<p>A. Yes<br>
+B. No<br>
+C. Only in functions<br>
+D. Only in classes</p>
+<p><strong>Q8. When does the else block of a while loop execute?</strong></p>
+<p>A. When break runs<br>
+B. When the loop condition becomes False through normal completion<br>
+C. Before the loop starts<br>
+D. After every iteration</p>
+<p><strong>Q9. What is the output of the following code?</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">4</span>):</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A. 0, 1, 2, 3<br>
+B. 1, 2, 3<br>
+C. 1, 2, 3, 4<br>
+D. 0, 1, 2</p>
+<p><strong>Q10. Which keyword is used as a placeholder that performs no operation?</strong></p>
+<p>A. <code>empty</code><br>
+B. <code>skip</code><br>
+C. <code>pass</code><br>
+D. <code>null</code></p>
+<section id="mcq-answers" class="level2" data-number="28.1">
+<h2 data-number="28.1" class="anchored" data-anchor-id="mcq-answers"><span class="header-section-number">28.1</span> MCQ Answers</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: center;">Correct Option</th>
+<th style="text-align: left;">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Q1</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;"><code>for</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q2</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;"><code>0, 1, 2, 3, 4</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q3</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: left;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q4</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: left;"><code>while</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q5</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: left;"><code>break</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q6</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;"><code>continue</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q7</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">No</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q8</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;">Normal completion when condition becomes False</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q9</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: left;"><code>1, 2, 3</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q10</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: left;"><code>pass</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="practice-questions-strings-and-loops" class="level1" data-number="29">
+<h1 data-number="29"><span class="header-section-number">29</span> 9. Practice Questions — Strings and Loops</h1>
+<p>Solve the following questions using Python loops. Try to write the code yourself before checking any solution.</p>
+<section id="beginner-level" class="level2" data-number="29.1">
+<h2 data-number="29.1" class="anchored" data-anchor-id="beginner-level"><span class="header-section-number">29.1</span> Beginner Level</h2>
+<ol type="1">
+<li>Take a string from the user and print each character on a separate line using a for loop.</li>
+<li>Count the total number of characters in a string without using <code>len()</code>.</li>
+<li>Count the number of vowels (<code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code>) in a string.</li>
+<li>Print a string in reverse order using a loop.</li>
+<li>Count how many times the letter <code>a</code> appears in a string.</li>
+<li>Print only the uppercase letters from a string.</li>
+<li>Print only the digits present in a string.</li>
+</ol>
+</section>
+<section id="intermediate-level" class="level2" data-number="29.2">
+<h2 data-number="29.2" class="anchored" data-anchor-id="intermediate-level"><span class="header-section-number">29.2</span> Intermediate Level</h2>
+<ol start="8" type="1">
+<li>Count uppercase letters, lowercase letters, digits, and spaces in a string.</li>
+<li>Create a new string containing only the vowels from the original string.</li>
+<li>Create a new string after removing all spaces from the original string.</li>
+<li>Check whether a string is a palindrome using a loop.</li>
+<li>Find the frequency of a particular character in a string.</li>
+<li>Print the index and character of every character using <code>enumerate()</code>.</li>
+<li>Replace every vowel in a string with <code>*</code> by building a new string.</li>
+</ol>
+</section>
+<section id="advanced-level" class="level2" data-number="29.3">
+<h2 data-number="29.3" class="anchored" data-anchor-id="advanced-level"><span class="header-section-number">29.3</span> Advanced Level</h2>
+<ol start="15" type="1">
+<li>Find the first character in a string that does not repeat.</li>
+<li>Find the character that occurs most frequently in a string.</li>
+<li>Remove duplicate characters while keeping their original order.</li>
+<li>Check whether two strings are anagrams using loops.</li>
+<li>Find all positions where a given substring starts in a string.</li>
+<li>Build a character-frequency dictionary without using <code>collections.Counter</code>.</li>
+</ol>
+<hr>
+<p><strong>End of Chapter — Python Loops</strong></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/08-match case.html" class="pagination-link" aria-label="Match-Case Statement in Python">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Match-Case Statement in Python</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/10-break and continue.html" class="pagination-link" aria-label="Python Break and Continue Statements">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Python Break and Continue Statements</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

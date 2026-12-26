@@ -1,0 +1,534 @@
+---
+title: "Python Break and Continue Statements"
+subtitle: "Python Programming — Basic to Advanced"
+
+---
+
+# Introduction
+
+In Python, **break and continue are loop control statements**. They help programmers control how a loop executes.
+
+Normally, loops execute statements repeatedly until their condition becomes false or the iterable is exhausted. However, sometimes we need to change this normal execution.
+
+Python provides two loop control statements:
+
+1. **Break Statement**
+2. **Continue Statement**
+
+# 1. Break Statement
+
+The **break statement** is used to terminate a loop immediately when a particular condition becomes `True`.
+
+When Python encounters `break`, it exits the **nearest enclosing loop** and executes the statement written after that loop.
+
+## Syntax
+
+```python
+for variable in sequence:
+    if condition:
+        break
+```
+
+## Methods of Using Break
+
+| Method | Description |
+|:---|:---|
+| Break in for loop | Terminates a for loop when a condition becomes True. |
+| Break in while loop | Terminates a while loop immediately. |
+| Break with else | Prevents the loop's else block from executing if break occurs. |
+
+## Method 1: Break in For Loop
+
+The break statement can be used inside a for loop to stop the loop when a particular condition is satisfied.
+
+**Example:**
+
+```python
+for i in range(1, 11):
+
+    if i == 5:
+        break
+
+    print(i)
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+4
+```
+
+**Explanation:**
+
+- The loop starts from 1.
+- It prints numbers until 4.
+- When `i == 5`, the condition becomes True.
+- The break statement terminates the loop.
+- Therefore, numbers after 4 are not printed.
+
+**Important Point:** Break terminates the entire nearest loop, not just the current iteration.
+
+## Method 2: Break in While Loop
+
+The break statement can also be used inside a while loop.
+
+**Example:**
+
+```python
+i = 1
+
+while i <= 10:
+
+    if i == 5:
+        break
+
+    print(i)
+    i += 1
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+4
+```
+
+**Explanation:**
+
+- Initially, `i = 1`.
+- The while loop executes repeatedly.
+- When `i` becomes 5, the break statement executes.
+- The loop terminates immediately.
+
+## Method 3: Break with Else Statement
+
+Python allows programmers to use an **else statement with loops**.
+
+The else block executes when the loop finishes normally without encountering a break statement.
+
+### Syntax
+
+```python
+for variable in sequence:
+
+    if condition:
+        break
+
+else:
+    # Executes if the loop finishes without break
+```
+
+**Example 1: Without Break**
+
+```python
+for i in range(1, 6):
+
+    print(i)
+
+else:
+    print("Loop completed successfully")
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+4
+5
+Loop completed successfully
+```
+
+**Explanation:**
+
+The loop finishes normally, so the else block executes.
+
+**Example 2: With Break**
+
+```python
+for i in range(1, 6):
+
+    if i == 3:
+        break
+
+    print(i)
+
+else:
+    print("Loop completed successfully")
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+```
+
+**Explanation:**
+
+- When `i` becomes 3, break terminates the loop.
+- The loop does not finish normally.
+- Therefore, the else block does not execute.
+
+**Important Points:**
+
+- The loop else block executes when the loop completes without break.
+- If break terminates the loop, the else block is skipped.
+- An else block also executes if a loop has zero iterations.
+
+# 2. Continue Statement
+
+The **continue statement** skips the remaining statements of the current iteration and moves to the next iteration of the loop.
+
+Unlike break, it does not terminate the entire loop.
+
+## Syntax
+
+```python
+for variable in sequence:
+
+    if condition:
+        continue
+
+    # Remaining statements
+```
+
+## Methods of Using Continue
+
+| Method | Description |
+|:---|:---|
+| Continue in for loop | Skips the current iteration of a for loop. |
+| Continue in while loop | Skips the current iteration of a while loop. |
+| Continue with else | Skips an iteration but allows the loop to finish normally. |
+
+## Method 1: Continue in For Loop
+
+The continue statement skips a particular iteration when a given condition becomes True.
+
+**Example:**
+
+```python
+for i in range(1, 11):
+
+    if i == 5:
+        continue
+
+    print(i)
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+4
+6
+7
+8
+9
+10
+```
+
+**Explanation:**
+
+- The loop starts from 1.
+- Numbers 1 to 4 are printed.
+- When `i == 5`, continue executes.
+- The print statement is skipped for that iteration.
+- The loop continues with 6.
+
+**Important Point:** Continue skips only the current iteration, not the entire loop.
+
+## Method 2: Continue in While Loop
+
+The continue statement can also be used inside a while loop.
+
+**Example:**
+
+```python
+i = 0
+
+while i < 10:
+
+    i += 1
+
+    if i == 5:
+        continue
+
+    print(i)
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+4
+6
+7
+8
+9
+10
+```
+
+**Explanation:**
+
+- The while loop starts with `i = 0`.
+- The variable increases by 1.
+- When `i` becomes 5, continue skips the print statement.
+- The loop moves to its next iteration.
+
+**Important Point:** In a while loop, make sure the loop variable gets updated before continue when necessary. Otherwise, an infinite loop may occur.
+
+## Method 3: Continue with Else Statement
+
+Continue can also be used with a loop that contains an else block.
+
+Unlike break, continue does not prevent the else block from executing.
+
+**Example:**
+
+```python
+for i in range(1, 6):
+
+    if i == 3:
+        continue
+
+    print(i)
+
+else:
+    print("Loop completed successfully")
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+4
+5
+Loop completed successfully
+```
+
+**Explanation:**
+
+- When `i` becomes 3, the current iteration is skipped.
+- The loop continues normally.
+- The loop finishes without break.
+- Therefore, the else block executes.
+
+# 3. Difference Between Break and Continue
+
+Both statements control loop execution, but their behaviour is different.
+
+| Feature | Break | Continue |
+|:---|:---|:---|
+| Purpose | Terminates the loop | Skips current iteration |
+| Loop execution | Stops immediately | Continues normally |
+| Next iteration | Does not execute | Executes |
+| Works with for | Yes | Yes |
+| Works with while | Yes | Yes |
+| Loop else | Skipped if break occurs | Can execute normally |
+| Common use | Stop searching after finding something | Skip unwanted values |
+
+## Simple Example of Both Statements
+
+**Example 1: Break**
+
+```python
+for i in range(1, 6):
+
+    if i == 3:
+        break
+
+    print(i)
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+```
+
+**Example 2: Continue**
+
+```python
+for i in range(1, 6):
+
+    if i == 3:
+        continue
+
+    print(i)
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+4
+5
+```
+
+# 4. Summary
+
+| Statement | Meaning | Behaviour |
+|:---|:---|:---|
+| break | Terminate loop | Stops the nearest enclosing loop immediately. |
+| continue | Skip iteration | Skips remaining statements in the current iteration. |
+| break with else | Stops loop | Prevents loop else from executing. |
+| continue with else | Skips iteration | Allows loop else to execute after normal completion. |
+
+**Important Points to Remember:**
+
+- **Break terminates the nearest enclosing loop.**
+- **Continue skips the current iteration.**
+- Both statements work with `for` and `while` loops.
+- Both statements must be used inside a loop.
+- In nested loops, they affect only the nearest enclosing loop.
+- A loop's else block does not execute if break terminates the loop.
+- Continue does not terminate the loop.
+
+---
+
+# 5. MCQ Questions
+
+Choose the correct answer for each question.
+
+**Q1. What is the main purpose of the break statement?**
+
+A. Skip the current iteration  
+B. Terminate the loop  
+C. Restart the loop  
+D. Pause the loop  
+
+**Q2. What happens when continue executes?**
+
+A. The loop terminates  
+B. The program stops  
+C. The current iteration is skipped  
+D. The loop is deleted  
+
+**Q3. Which statement is used to skip the current iteration?**
+
+A. break  
+B. continue  
+C. return  
+D. exit  
+
+**Q4. Can break be used inside a while loop?**
+
+A. Yes  
+B. No  
+C. Only with else  
+D. None of these  
+
+**Q5. What happens to the loop else block when break executes?**
+
+A. It always executes  
+B. It is skipped  
+C. It executes twice  
+D. It becomes a loop  
+
+**Q6. What happens when continue executes inside a for loop?**
+
+A. The loop terminates  
+B. The current iteration is skipped  
+C. The entire program terminates  
+D. The loop starts again from the first element  
+
+**Q7. Which statement is useful when searching for an element in a list and stopping after finding it?**
+
+A. continue  
+B. break  
+C. pass  
+D. print  
+
+**Q8. Can break and continue be used outside loops?**
+
+A. Yes  
+B. No  
+C. Only in functions  
+D. Only in classes  
+
+## MCQ Answers
+
+| Question | Correct Answer |
+|:---:|:---|
+| Q1 | B. Terminate the loop |
+| Q2 | C. The current iteration is skipped |
+| Q3 | B. continue |
+| Q4 | A. Yes |
+| Q5 | B. It is skipped |
+| Q6 | B. The current iteration is skipped |
+| Q7 | B. break |
+| Q8 | B. No |
+
+---
+
+# 6. Practice Questions
+
+Try to solve these questions using your own Python code.
+
+## Beginner Level
+
+1. Print numbers from 1 to 20 using a for loop. Stop the loop when the number becomes 10 using break.
+
+2. Print numbers from 1 to 20, but skip number 10 using continue.
+
+3. Take input from the user repeatedly until the user enters `exit`. Use break.
+
+4. Print all even numbers between 1 and 50 using continue.
+
+## Intermediate Level
+
+5. Create a list of numbers and stop searching when you find the number 50.
+
+6. Print numbers from 1 to 100, but skip all multiples of 5.
+
+7. Create a program that takes numbers from the user and stops when the user enters 0.
+
+8. Use a for loop with else and demonstrate what happens when break executes.
+
+## String-Based Practice Questions
+
+9. Create a string and print each character using a for loop.
+
+10. Create a program that skips all vowels in a given string using continue.
+
+11. Create a program that stops printing characters when it encounters a space using break.
+
+12. Count the number of characters in a string, but skip spaces using continue.
+
+13. Print all characters of a string except digits.
+
+14. Create a program that searches for a particular character in a string and stops when the character is found using break.
+
+15. Take a string from the user and print all characters until the letter `a` is encountered.
+
+---
+
+# Chapter Completed
+
+**Topics Covered:**
+
+- Introduction to loop control statements
+- Break statement
+- Break with for and while loops
+- Break with else statement
+- Continue statement
+- Continue with for and while loops
+- Continue with else statement
+- Difference between break and continue
+- Summary and important points
+- MCQ questions and answers
+- Coding practice questions

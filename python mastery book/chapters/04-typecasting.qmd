@@ -1,0 +1,1003 @@
+---
+title: "Type Casting in Python"
+subtitle: "Converting One Data Type into Another — Basic to Advanced"
+number-sections: true
+---
+
+# Type Casting in Python
+
+## What is Type Casting?
+
+The conversion of one data type into another data type is called **Type Casting** or **Type Conversion**.
+
+You can convert one data type into another if the value is compatible with the target data type.
+
+**Example: Integer to Float**
+
+```python
+number = 10
+result = float(number)
+
+print(result)
+print(type(result))
+```
+
+**Output:**
+
+```text
+10.0
+<class 'float'>
+```
+
+A string containing a valid number can also be converted into an integer:
+
+```python
+number = "100"
+result = int(number)
+
+print(result)
+print(type(result))
+```
+
+**Output:**
+
+```text
+100
+<class 'int'>
+```
+
+However, a string containing non-numeric text cannot be directly converted into an integer.
+
+```python
+number = "Hello"
+result = int(number)  # ValueError
+```
+
+**Note:** After type casting, you can perform operations supported by the new data type.
+
+---
+
+## Methods of Type Casting
+
+Python provides several built-in functions for converting data types.
+
+| Method | Use |
+|---|---|
+| `int()` | Converts a compatible object into an integer |
+| `float()` | Converts a compatible object into a floating-point number |
+| `str()` | Converts an object into a string |
+| `ord()` | Converts a single character into its Unicode integer |
+| `hex()` | Converts an integer into a hexadecimal string |
+| `dict()` | Creates a dictionary from a mapping or key-value pairs |
+| `tuple()` | Converts an iterable into a tuple |
+| `list()` | Converts an iterable into a list |
+| `oct()` | Converts an integer into an octal string |
+| `frozenset()` | Converts an iterable into an immutable set |
+| `bytes()` | Creates an immutable bytes object |
+| `bytearray()` | Creates a mutable bytearray object |
+| `complex()` | Converts a compatible value into a complex number |
+| `bin()` | Converts an integer into a binary string |
+
+**Important:** The correct method is `tuple()`, not `tup()`.
+
+### Sample Code
+
+```python
+print(int(10.8))
+print(float(10))
+print(str(100))
+print(ord("A"))
+print(hex(255))
+print(oct(8))
+print(bin(10))
+print(tuple([1, 2, 3]))
+print(list((1, 2, 3)))
+print(frozenset([1, 2, 2, 3]))
+print(bytes([65, 66, 67]))
+print(bytearray([65, 66, 67]))
+print(complex(5, 3))
+print(dict([("name", "Alex"), ("age", 20)]))
+```
+
+**Output:**
+
+```text
+10
+10.0
+100
+65
+0xff
+0o10
+0b1010
+(1, 2, 3)
+[1, 2, 3]
+frozenset({1, 2, 3})
+b'ABC'
+bytearray(b'ABC')
+(5+3j)
+{'name': 'Alex', 'age': 20}
+```
+
+---
+
+## Types of Type Casting
+
+There are two main types of type casting in Python:
+
+### 1. Explicit Type Casting
+
+The conversion of one data type into another by the programmer is called **Explicit Type Casting**.
+
+The programmer manually uses conversion functions such as `int()`, `float()`, `str()`, `list()`, and `tuple()`.
+
+**Example: Tuple → List**
+
+```python
+numbers = (10, 20, 30)
+
+converted_numbers = list(numbers)
+
+print(converted_numbers)
+print(type(converted_numbers))
+```
+
+**Output:**
+
+```text
+[10, 20, 30]
+<class 'list'>
+```
+
+**Another Example: Integer → Float**
+
+```python
+number = 25
+
+converted_number = float(number)
+
+print(converted_number)
+```
+
+**Output:**
+
+```text
+25.0
+```
+
+### 2. Implicit Type Casting
+
+The automatic conversion of one data type into another by the Python interpreter is called **Implicit Type Casting**.
+
+Python automatically handles compatible numeric conversions when evaluating expressions.
+
+**Example: Integer → Float**
+
+```python
+number1 = 10
+number2 = 5.5
+
+result = number1 + number2
+
+print(result)
+print(type(result))
+```
+
+**Output:**
+
+```text
+15.5
+<class 'float'>
+```
+
+Here, Python automatically converts the integer `10` into a floating-point value before performing the addition.
+
+---
+
+## Important Type Conversion Concepts
+
+### 1. Numeric Type Conversion
+
+Numeric type conversion means converting values between integer, float, and complex data types.
+
+**Example:**
+
+```python
+number = 10
+
+integer_value = int(number)
+float_value = float(number)
+complex_value = complex(number)
+
+print(integer_value)
+print(float_value)
+print(complex_value)
+```
+
+**Output:**
+
+```text
+10
+10.0
+(10+0j)
+```
+
+**Important:** Converting a float into an integer removes its decimal part. It does not round the number.
+
+```python
+print(int(9.8))
+print(int(9.2))
+print(int(-9.8))
+```
+
+**Output:**
+
+```text
+9
+9
+-9
+```
+
+### 2. Converting Two Lists into a Dictionary
+
+You can use the `zip()` function to combine two lists and then convert the result into a dictionary using `dict()`.
+
+**Example:**
+
+```python
+keys = ["name", "age", "city"]
+values = ["Alex", 20, "New York"]
+
+result = dict(zip(keys, values))
+
+print(result)
+```
+
+**Output:**
+
+```text
+{'name': 'Alex', 'age': 20, 'city': 'New York'}
+```
+
+Here:
+
+- `zip()` combines corresponding elements from both lists.
+- `dict()` converts the combined key-value pairs into a dictionary.
+
+**Another Example:**
+
+```python
+subjects = ["Maths", "Physics", "Chemistry"]
+marks = [95, 88, 92]
+
+result = dict(zip(subjects, marks))
+
+print(result)
+```
+
+**Output:**
+
+```text
+{'Maths': 95, 'Physics': 88, 'Chemistry': 92}
+```
+
+**Note:** If the lists have different lengths, `zip()` stops when the shortest iterable ends.
+
+### 3. Binary Data Type Conversion
+
+Python also supports conversion between `bytes` and `bytearray`.
+
+These types are useful when working with binary information, files, and network data.
+
+**Bytes:**
+
+`bytes` is an immutable sequence of bytes.
+
+```python
+data = bytes([65, 66, 67])
+
+print(data)
+print(type(data))
+```
+
+**Output:**
+
+```text
+b'ABC'
+<class 'bytes'>
+```
+
+**Bytearray:**
+
+`bytearray` is a mutable sequence of bytes.
+
+```python
+data = bytearray([65, 66, 67])
+
+data[0] = 90
+
+print(data)
+```
+
+**Output:**
+
+```text
+bytearray(b'ZBC')
+```
+
+**Bytes → Bytearray:**
+
+```python
+data = b"Hello"
+
+converted_data = bytearray(data)
+
+print(converted_data)
+```
+
+**Output:**
+
+```text
+bytearray(b'Hello')
+```
+
+**Bytearray → Bytes:**
+
+```python
+data = bytearray(b"Hello")
+
+converted_data = bytes(data)
+
+print(converted_data)
+```
+
+**Output:**
+
+```text
+b'Hello'
+```
+
+If you have trouble understanding `bytes` and `bytearray`, don't worry. This is not the main focus of today's coding lesson; we will discuss them in more detail in an advanced module.
+
+### 4. Type Conversion Using `input()`
+
+The `input()` function always returns the user's entered data as a string.
+
+If you want to perform mathematical calculations, you usually need to convert the input into an integer or float.
+
+**Example: Without Type Casting**
+
+```python
+number1 = input("Enter first number: ")
+number2 = input("Enter second number: ")
+
+result = number1 + number2
+
+print(result)
+```
+
+**Input:**
+
+```text
+Enter first number: 10
+Enter second number: 20
+```
+
+**Output:**
+
+```text
+1020
+```
+
+Here, Python joins the two strings instead of performing mathematical addition.
+
+We will learn more about the `input()` function in the next lesson.
+
+**Example: With Type Casting**
+
+```python
+number1 = int(input("Enter first number: "))
+number2 = int(input("Enter second number: "))
+
+result = number1 + number2
+
+print("Sum:", result)
+```
+
+**Input:**
+
+```text
+Enter first number: 10
+Enter second number: 20
+```
+
+**Output:**
+
+```text
+Sum: 30
+```
+
+**Using Float:**
+
+```python
+price = float(input("Enter product price: "))
+
+print("Price:", price)
+print(type(price))
+```
+
+**Input:**
+
+```text
+Enter product price: 99.50
+```
+
+**Output:**
+
+```text
+Price: 99.5
+<class 'float'>
+```
+
+### 5. Number System Conversion
+
+Python supports different number systems.
+
+Common number bases include:
+
+| Base | Name | Digits Used |
+|---|---|---|
+| 2 | Binary | 0 and 1 |
+| 8 | Octal | 0 to 7 |
+| 10 | Decimal | 0 to 9 |
+| 16 | Hexadecimal | 0 to 9 and A to F |
+
+You can convert an integer into different number system representations using built-in functions.
+
+**Example:**
+
+```python
+number = 10
+
+print("Binary:", bin(number))
+print("Octal:", oct(number))
+print("Hexadecimal:", hex(number))
+```
+
+**Output:**
+
+```text
+Binary: 0b1010
+Octal: 0o12
+Hexadecimal: 0xa
+```
+
+You can also convert strings representing numbers in different bases into integers using `int()`.
+
+**Example:**
+
+```python
+binary_number = "1010"
+octal_number = "12"
+hexadecimal_number = "A"
+
+print(int(binary_number, 2))
+print(int(octal_number, 8))
+print(int(hexadecimal_number, 16))
+```
+
+**Output:**
+
+```text
+10
+10
+10
+```
+
+---
+
+## Encoding and Decoding
+
+Encoding and decoding are important when working with text and binary data.
+
+### 1. Encoding
+
+Encoding converts a string into bytes using a specified character encoding.
+
+**Example:**
+
+```python
+text = "Hello"
+
+encoded = text.encode("utf-8")
+
+print(encoded)
+print(type(encoded))
+```
+
+**Output:**
+
+```text
+b'Hello'
+<class 'bytes'>
+```
+
+Here, `encode()` converts the string into bytes using UTF-8 encoding.
+
+### 2. Decoding
+
+Decoding converts bytes into a string using a specified character encoding.
+
+**Example:**
+
+```python
+encoded = b"Hello"
+
+decoded = encoded.decode("utf-8")
+
+print(decoded)
+print(type(decoded))
+```
+
+**Output:**
+
+```text
+Hello
+<class 'str'>
+```
+
+Here, `decode()` converts the bytes into a normal Python string.
+
+**Complete Example: Encoding → Decoding**
+
+```python
+text = "Hello, Python!"
+
+# Encoding
+encoded = text.encode("utf-8")
+print("Encoded:", encoded)
+
+# Decoding
+decoded = encoded.decode("utf-8")
+print("Decoded:", decoded)
+```
+
+**Output:**
+
+```text
+Encoded: b'Hello, Python!'
+Decoded: Hello, Python!
+```
+
+If you have trouble with encoding and decoding, don't worry. We will also discuss these topics in an advanced module.
+
+---
+
+## Important Rules of Type Casting
+
+### 1. Some Conversions Are Not Possible
+
+Some type conversions are invalid because the original value cannot be interpreted as the target data type.
+
+**Example:**
+
+```python
+number = "Hello"
+
+result = int(number)
+```
+
+**Output:**
+
+```text
+ValueError: invalid literal for int() with base 10: 'Hello'
+```
+
+However, a numeric string can be converted:
+
+```python
+number = "123"
+
+print(int(number))
+```
+
+**Output:**
+
+```text
+123
+```
+
+---
+
+### 2. Data Loss During Conversion
+
+Some conversions may result in the loss of information.
+
+**Example: Float → Integer**
+
+```python
+number = 15.89
+
+converted = int(number)
+
+print(converted)
+```
+
+**Output:**
+
+```text
+15
+```
+
+Here, the decimal part is removed.
+
+### 3. Type Casting Can Change the Original Data Representation
+
+For example, converting an integer into a string changes it from a numeric value into text.
+
+```python
+number = 100
+
+converted = str(number)
+
+print(converted)
+print(type(converted))
+```
+
+**Output:**
+
+```text
+100
+<class 'str'>
+```
+
+### 4. Some Conversions Require Specific Input Formats
+
+For example, `ord()` accepts a single character.
+
+```python
+print(ord("A"))
+```
+
+**Output:**
+
+```text
+65
+```
+
+Passing multiple characters to `ord()` raises a `TypeError`.
+
+---
+
+## Common Type Casting Errors
+
+Type conversion may produce errors when the input value is invalid or incompatible with the requested conversion.
+
+| Error | Reason |
+|---|---|
+| `ValueError` | The value cannot be converted into the requested type |
+| `TypeError` | The object has an unsupported type for the requested operation |
+| `OverflowError` | A numeric value exceeds the supported range in a particular conversion |
+| `UnicodeDecodeError` | Bytes cannot be decoded using the specified encoding |
+| `UnicodeEncodeError` | Text cannot be encoded using the specified encoding |
+
+### Sample Code: ValueError
+
+```python
+number = "Python"
+
+try:
+    result = int(number)
+    print(result)
+
+except ValueError:
+    print("Invalid number!")
+```
+
+**Output:**
+
+```text
+Invalid number!
+```
+
+### Sample Code: TypeError
+
+```python
+number = 10
+
+try:
+    result = int(number, 2)
+
+except TypeError:
+    print("This conversion requires a string when specifying a base.")
+```
+
+**Output:**
+
+```text
+This conversion requires a string when specifying a base.
+```
+
+### Sample Code: UnicodeDecodeError
+
+```python
+data = b"\xff"
+
+try:
+    result = data.decode("utf-8")
+    print(result)
+
+except UnicodeDecodeError:
+    print("Unable to decode the bytes using UTF-8.")
+```
+
+**Output:**
+
+```text
+Unable to decode the bytes using UTF-8.
+```
+
+### Sample Code: UnicodeEncodeError
+
+The following example works because all characters in `"Hello"` belong to ASCII:
+
+```python
+text = "Hello"
+
+try:
+    encoded = text.encode("ascii")
+    print(encoded)
+
+except UnicodeEncodeError:
+    print("Unable to encode the text.")
+```
+
+**Output:**
+
+```text
+b'Hello'
+```
+
+A Unicode encoding error occurs when the selected encoding cannot represent a character. For example:
+
+```python
+text = "café"
+
+try:
+    encoded = text.encode("ascii")
+    print(encoded)
+
+except UnicodeEncodeError:
+    print("Unable to encode the text using ASCII.")
+```
+
+**Output:**
+
+```text
+Unable to encode the text using ASCII.
+```
+
+---
+
+## Chapter Summary
+
+- Type casting means converting one data type into another.
+- Explicit type casting is performed manually by the programmer.
+- Implicit type casting is performed automatically by Python.
+- Python provides built-in conversion functions such as `int()`, `float()`, `str()`, `list()`, and `tuple()`.
+- `input()` always returns a string.
+- `zip()` can combine two lists, and `dict()` can convert their pairs into a dictionary.
+- `bytes` is immutable, while `bytearray` is mutable.
+- Encoding converts strings into bytes, while decoding converts bytes into strings.
+- Some conversions can cause data loss or errors.
+
+---
+
+## Practice Questions (MCQs)
+
+**Q1. What is type casting?**
+
+A. Creating a variable  
+B. Converting one data type into another  
+C. Removing a variable  
+D. Printing a value  
+
+**Q2. Which function converts a value into an integer?**
+
+A. `str()`  
+B. `float()`  
+C. `int()`  
+D. `list()`  
+
+**Q3. What is the correct method for converting a list into a tuple?**
+
+A. `tup()`  
+B. `tuple()`  
+C. `list()`  
+D. `set()`  
+
+**Q4. Which type of casting is performed automatically by Python?**
+
+A. Explicit  
+B. Manual  
+C. Implicit  
+D. Forced  
+
+**Q5. What is the output of `int(9.8)`?**
+
+A. 10  
+B. 9.8  
+C. 9  
+D. Error  
+
+**Q6. What does `input()` return by default?**
+
+A. Integer  
+B. Float  
+C. String  
+D. Boolean  
+
+**Q7. Which function converts an integer into a binary string?**
+
+A. `hex()`  
+B. `bin()`  
+C. `oct()`  
+D. `ord()`  
+
+**Q8. Which function converts a string into bytes?**
+
+A. `decode()`  
+B. `encode()`  
+C. `int()`  
+D. `ord()`  
+
+**Q9. Which data type is mutable?**
+
+A. `bytes`  
+B. `tuple`  
+C. `bytearray`  
+D. `str`  
+
+**Q10. Which error occurs when converting `"Hello"` into an integer?**
+
+A. `TypeError`  
+B. `ValueError`  
+C. `OverflowError`  
+D. `IndexError`  
+
+**Q11. Which function converts an integer into a hexadecimal string?**
+
+A. `bin()`  
+B. `oct()`  
+C. `hex()`  
+D. `ord()`  
+
+**Q12. Which function can convert two lists of keys and values into a dictionary when used with `zip()`?**
+
+A. `list()`  
+B. `tuple()`  
+C. `dict()`  
+D. `set()`  
+
+**Q13. What does `ord("A")` return?**
+
+A. `"A"`  
+B. `65`  
+C. `97`  
+D. `10`  
+
+**Q14. Which method converts bytes into a string?**
+
+A. `encode()`  
+B. `decode()`  
+C. `str()`  
+D. `bytes()`  
+
+**Q15. What is the output of `int("1010", 2)`?**
+
+A. 1010  
+B. 10  
+C. 2  
+D. Error  
+
+### Answer Key
+
+| Question | Answer |
+|---|---|
+| 1 | B |
+| 2 | C |
+| 3 | B |
+| 4 | C |
+| 5 | C |
+| 6 | C |
+| 7 | B |
+| 8 | B |
+| 9 | C |
+| 10 | B |
+| 11 | C |
+| 12 | C |
+| 13 | B |
+| 14 | B |
+| 15 | B |
+
+---
+
+## Practical Tasks
+
+### Task 1: Student Marks Converter
+
+Create a program that:
+
+1. Takes a student's name as input. *(Do this exercise after the next lesson.)*
+2. Takes marks in three subjects as input.
+3. Converts all marks into floating-point numbers.
+4. Calculates the total and average.
+5. Prints the student's name, total, and average.
+
+### Solution
+
+```python
+name = input("Enter student name: ")
+
+maths = float(input("Enter Maths marks: "))
+physics = float(input("Enter Physics marks: "))
+chemistry = float(input("Enter Chemistry marks: "))
+
+total = maths + physics + chemistry
+average = total / 3
+
+print("\\nStudent Report")
+print("Name:", name)
+print("Total Marks:", total)
+print("Average Marks:", average)
+```
+
+### Task 2: Number System Converter
+
+Create a program that:
+
+1. Takes an integer as input.
+2. Converts it into binary.
+3. Converts it into octal.
+4. Converts it into hexadecimal.
+5. Displays all converted values.
+
+### Solution
+
+```python
+number = int(input("Enter an integer: "))
+
+binary = bin(number)
+octal = oct(number)
+hexadecimal = hex(number)
+
+print("Decimal:", number)
+print("Binary:", binary)
+print("Octal:", octal)
+print("Hexadecimal:", hexadecimal)
+```
+
+### Task 3: Two Lists into a Dictionary
+
+Create two lists:
+
+- One containing student names.
+- Another containing their marks.
+
+Use `zip()` and `dict()` to convert them into a dictionary.
+
+### Solution
+
+```python
+names = ["Alex", "Emma", "James"]
+marks = [95, 88, 92]
+
+students = dict(zip(names, marks))
+
+print(students)
+```
+
+**Output:**
+
+```text
+{'Alex': 95, 'Emma': 88, 'James': 92}
+```

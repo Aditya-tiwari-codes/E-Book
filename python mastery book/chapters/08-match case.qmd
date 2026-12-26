@@ -1,0 +1,601 @@
+---
+title: "Match-Case Statement in Python"
+subtitle: "Basic to Advanced Python Programming"
+
+---
+
+# Introduction to Match-Case
+
+Sometimes, a programmer needs to compare one value with multiple possible values and execute different blocks of code depending on the matching condition.
+
+Python provides the **match-case statement** for this purpose.
+
+The `match-case` statement was introduced in **Python 3.10** and is also known as **Structural Pattern Matching**.
+
+It checks an expression against different patterns and executes the code associated with the first matching pattern.
+
+**Example:** Suppose a programmer wants to create a calculator. The user enters an operator such as `+`, `-`, `*`, or `/`. Depending on the operator, the program performs the corresponding mathematical operation.
+
+We can use the **match-case statement** to handle these different possibilities.
+
+# Syntax of Match-Case
+
+The general syntax of the match-case statement is:
+
+```python
+match expression:
+    case pattern1:
+        # Code to execute
+
+    case pattern2:
+        # Code to execute
+
+    case pattern3:
+        # Code to execute
+
+    case _:
+        # Default code
+```
+
+## Explanation of Syntax
+
+| Keyword | Description |
+|:---|:---|
+| `match` | Starts the pattern-matching statement. |
+| `expression` | The value or expression that Python evaluates. |
+| `case` | Defines a pattern to match against the expression. |
+| `pattern` | Specifies the value or structure to match. |
+| `case _` | Matches anything if no previous case matches. |
+| `:` | Marks the beginning of a code block. |
+| Indentation | Defines the statements belonging to each case. |
+
+**Important Points:**
+
+- The `match` keyword is followed by an expression.
+- Every pattern is defined using the `case` keyword.
+- Each `case` must be properly indented.
+- The wildcard pattern `_` is optional.
+- Python executes the first matching case.
+- Match-case is available in **Python 3.10 and later**.
+
+# Types and Methods of Match-Case
+
+The following table introduces the major pattern-matching techniques in Python.
+
+| No. | Method | Description |
+|:---:|:---|:---|
+| 1 | Basic Match-Case | Matches a value against different cases. |
+| 2 | Default Case | Uses `_` to handle unmatched values. |
+| 3 | Multiple Values | Matches multiple values using `\|`. |
+| 4 | String Matching | Matches different string values. |
+| 5 | Integer Matching | Matches different integer values. |
+| 6 | Guard Conditions | Adds an extra condition using `if`. |
+| 7 | Sequence Matching | Matches lists and tuples. |
+| 8 | Mapping Matching | Matches dictionary structures. |
+| 9 | Class Matching | Matches objects based on their class and attributes. |
+| 10 | Nested Match-Case | Uses match-case inside another match-case. |
+
+# 1. Basic Match-Case
+
+The basic match-case statement compares an expression with different patterns and executes the code of the first matching case.
+
+**Example:**
+
+```python
+day = 2
+
+match day:
+    case 1:
+        print("Monday")
+
+    case 2:
+        print("Tuesday")
+
+    case 3:
+        print("Wednesday")
+
+    case _:
+        print("Invalid day")
+```
+
+**Output:**
+
+```text
+Tuesday
+```
+
+**Explanation:**
+
+1. The variable `day` contains the value `2`.
+2. Python evaluates the `match day` expression.
+3. It checks the cases one by one.
+4. `case 2` matches the value.
+5. Python executes its code block.
+
+**Important:** Only the first matching case is executed.
+
+# 2. Default Case (`case _`)
+
+The wildcard pattern `_` is used to handle values that do not match any of the previously defined cases.
+
+It works similarly to the `else` block in an if-else statement.
+
+**Example:**
+
+```python
+number = 10
+
+match number:
+    case 1:
+        print("One")
+
+    case 2:
+        print("Two")
+
+    case _:
+        print("Other number")
+```
+
+**Output:**
+
+```text
+Other number
+```
+
+**Explanation:**
+
+- The value of `number` is `10`.
+- It does not match `case 1` or `case 2`.
+- Therefore, Python executes `case _`.
+
+**Important:** The wildcard case is optional, but it is useful for handling unmatched values.
+
+# 3. Matching Multiple Values (`|`)
+
+Python allows us to match multiple values in a single case using the `|` operator.
+
+This operator is called the **OR pattern**.
+
+**Syntax:**
+
+```python
+match expression:
+    case value1 | value2:
+        # Code to execute
+```
+
+**Example:**
+
+```python
+number = 2
+
+match number:
+    case 1 | 2 | 3:
+        print("Number is between 1 and 3")
+
+    case _:
+        print("Other number")
+```
+
+**Output:**
+
+```text
+Number is between 1 and 3
+```
+
+**Explanation:**
+
+The value `2` matches one of the patterns `1`, `2`, or `3`, so Python executes the first case.
+
+**Important:** The `|` operator allows multiple alternative patterns in one case.
+
+# 4. String Matching
+
+Match-case can also be used to compare string values.
+
+It is useful when handling user commands, menu choices, and text-based applications.
+
+**Example:**
+
+```python
+command = "start"
+
+match command:
+    case "start":
+        print("Starting program")
+
+    case "stop":
+        print("Stopping program")
+
+    case "restart":
+        print("Restarting program")
+
+    case _:
+        print("Invalid command")
+```
+
+**Output:**
+
+```text
+Starting program
+```
+
+**Important:** String matching is case-sensitive. For example, `"Start"` and `"start"` are different values.
+
+# 5. Integer Matching
+
+Match-case can compare integer values and execute different code blocks according to the matching integer.
+
+**Example:**
+
+```python
+number = 5
+
+match number:
+    case 1:
+        print("One")
+
+    case 5:
+        print("Five")
+
+    case 10:
+        print("Ten")
+
+    case _:
+        print("Unknown number")
+```
+
+**Output:**
+
+```text
+Five
+```
+
+**Important:** Integer patterns are useful when working with menu options, numerical choices, and program commands.
+
+# 6. Guard Conditions (`if`)
+
+A guard condition allows us to add an extra condition to a pattern using the `if` keyword.
+
+The case executes only when both the pattern matches and the guard condition evaluates to `True`.
+
+**Syntax:**
+
+```python
+match expression:
+    case pattern if condition:
+        # Code to execute
+```
+
+**Example:**
+
+```python
+number = 10
+
+match number:
+    case n if n > 0:
+        print("Positive number")
+
+    case n if n < 0:
+        print("Negative number")
+
+    case 0:
+        print("Zero")
+```
+
+**Output:**
+
+```text
+Positive number
+```
+
+**Explanation:**
+
+- `n` captures the matched value.
+- `n > 0` checks whether the value is positive.
+- If the condition is true, Python executes the corresponding code.
+
+**Important:** A guard condition is checked after its pattern successfully matches.
+
+# 7. Sequence Matching (Lists and Tuples)
+
+Sequence patterns allow Python to match the structure and elements of lists and tuples.
+
+**Example:**
+
+```python
+data = [10, 20]
+
+match data:
+    case [10, 20]:
+        print("Matched two elements")
+
+    case [10, 20, 30]:
+        print("Matched three elements")
+
+    case _:
+        print("No match")
+```
+
+**Output:**
+
+```text
+Matched two elements
+```
+
+**Important:** Sequence patterns can match the number of elements and their corresponding patterns.
+
+# 8. Mapping Matching (Dictionaries)
+
+Mapping patterns allow Python to match dictionary structures using keys and their corresponding values.
+
+**Example:**
+
+```python
+student = {"name": "Aman", "age": 17}
+
+match student:
+    case {"name": "Aman"}:
+        print("Student name is Aman")
+
+    case _:
+        print("Student not found")
+```
+
+**Output:**
+
+```text
+Student name is Aman
+```
+
+**Important:** Dictionary patterns can match specified key-value pairs without requiring the dictionary to contain only those keys.
+
+# 9. Class Matching
+
+Class patterns allow Python to match objects based on their class and attributes.
+
+**Example:**
+
+```python
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+student = Student("Aman")
+
+match student:
+    case Student(name="Aman"):
+        print("Student matched")
+
+    case _:
+        print("No match")
+```
+
+**Output:**
+
+```text
+Student matched
+```
+
+**Important:** Class patterns are useful when working with objects and object-oriented programming.
+
+If you have triuble in match case don't worry, we will learn about classes in next module.
+
+# 10. Nested Match-Case
+
+A nested match-case statement means using one match-case statement inside another match-case statement.
+
+**Example:**
+
+```python
+category = "fruit"
+item = "apple"
+
+match category:
+    case "fruit":
+        match item:
+            case "apple":
+                print("Apple is a fruit")
+
+            case "mango":
+                print("Mango is a fruit")
+
+            case _:
+                print("Unknown fruit")
+
+    case _:
+        print("Unknown category")
+```
+
+**Output:**
+
+```text
+Apple is a fruit
+```
+
+**Important:** Nested match-case is useful when a program needs to check multiple related conditions or categories.
+
+# Summary
+
+The **match-case statement** is used to compare an expression against multiple patterns and execute the first matching case.
+
+| Concept | Summary |
+|:---|:---|
+| `match` | Starts pattern matching. |
+| `case` | Defines a pattern. |
+| `case _` | Handles unmatched values. |
+| `\|` | Matches alternative patterns. |
+| `if` | Adds a guard condition. |
+| Sequence Pattern | Matches lists and tuples. |
+| Mapping Pattern | Matches dictionary structures. |
+| Class Pattern | Matches objects based on classes and attributes. |
+| Nested Match-Case | Places one match-case inside another. |
+
+**Remember These Important Points:**
+
+- Match-case was introduced in Python 3.10.
+- It is also called Structural Pattern Matching.
+- Python executes the first matching case.
+- The wildcard pattern `_` matches anything.
+- The `|` operator allows multiple alternative patterns.
+- Guard conditions use the `if` keyword.
+- Match-case can work with sequences, mappings, and classes.
+- Match-case is not exactly the same as a traditional switch statement because it supports structural pattern matching.
+
+# Multiple Choice Questions (MCQs)
+
+**Q1. In which Python version was match-case introduced?**
+
+- A) Python 3.6
+- B) Python 3.8
+- C) Python 3.10
+- D) Python 3.12
+
+**Q2. Which keyword starts a match-case statement?**
+
+- A) switch
+- B) match
+- C) check
+- D) select
+
+**Q3. What is the purpose of `case _`?**
+
+- A) Matches only integers
+- B) Matches only strings
+- C) Matches anything
+- D) Stops the program
+
+**Q4. Which operator is used to match multiple alternative patterns?**
+
+- A) `&`
+- B) `|`
+- C) `==`
+- D) `!=`
+
+**Q5. Which keyword is used to add a guard condition?**
+
+- A) while
+- B) elif
+- C) if
+- D) for
+
+**Q6. What happens when multiple cases could match?**
+
+- A) All matching cases execute
+- B) Only the first matching case executes
+- C) The program stops
+- D) Python executes the last case
+
+**Q7. Which pattern is used for matching dictionary structures?**
+
+- A) Sequence pattern
+- B) Mapping pattern
+- C) Class pattern
+- D) Wildcard pattern
+
+**Q8. What is the following pattern used for?**
+
+```python
+case [10, 20]:
+```
+
+- A) Integer matching
+- B) String matching
+- C) Sequence matching
+- D) Class matching
+
+# MCQ Answers
+
+| Question | Correct Answer |
+|:---:|:---|
+| Q1 | C) Python 3.10 |
+| Q2 | B) match |
+| Q3 | C) Matches anything |
+| Q4 | B) `\|` |
+| Q5 | C) if |
+| Q6 | B) Only the first matching case executes |
+| Q7 | B) Mapping pattern |
+| Q8 | C) Sequence matching |
+
+# Practice Questions
+
+Try solving the following questions using the match-case statement.
+
+**Q1. Basic Match-Case**
+
+Create a program that takes a number from the user and prints its corresponding name:
+
+- 1 → One
+- 2 → Two
+- 3 → Three
+- Any other number → Invalid number
+
+**Q2. Day Selection**
+
+Create a program that takes a day number from the user and displays the corresponding weekday using match-case.
+
+**Q3. Multiple Values**
+
+Write a program that matches the numbers 1, 2, and 3 in a single case using the `|` operator.
+
+**Q4. String Matching**
+
+Create a program that takes a command from the user:
+
+- `"start"` → Start the program.
+- `"stop"` → Stop the program.
+- `"pause"` → Pause the program.
+- Any other command → Invalid command.
+
+**Q5. Calculator**
+
+Create a calculator using match-case that performs:
+
+- Addition (`+`)
+- Subtraction (`-`)
+- Multiplication (`*`)
+- Division (`/`)
+
+**Q6. Guard Condition**
+
+Write a program that takes an integer and checks whether it is positive, negative, or zero using guard conditions.
+
+**Q7. Sequence Matching**
+
+Create a program that matches the following list:
+
+```python
+[10, 20]
+[10, 20, 30]
+```
+
+Display a different message for each matching sequence.
+
+**Q8. Dictionary Matching**
+
+Create a program that matches a dictionary containing a student's name and displays a message if the name is `"Aman"`.
+
+**Q9. Nested Match-Case**
+
+Create a menu-driven program with two categories:
+
+- Fruit
+- Vegetable
+
+Use nested match-case to identify an item inside the selected category.
+
+**Q10. Advanced Challenge**
+
+Create a menu-driven application using match-case that supports:
+
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Exit
+
+Use a default case for invalid choices.
+
+---
+
+**End of Chapter — Match-Case Statement in Python**

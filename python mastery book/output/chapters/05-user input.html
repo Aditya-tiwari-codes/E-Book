@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Python Input Function – The Ultimate Friendly Language - Python</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/-start_page2.html" rel="next">
+<link href="../chapters/04-typecasting.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-382df9adf107fe6668702790303c0090.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bc21758b62d1fa0192290b444a1559a8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-user input.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Python Input Function</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">The Ultimate Friendly Language - Python</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">index.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-Front page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">-Front page.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-Table of Content.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">PYTHON MASTERY</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-introduction of Book.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">About This Book</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-installation and set-up.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Installing Python &amp; VS Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-introduction of python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Introduction to Programming and Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-Use of python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">-Use of python.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/00-procedural programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Procedural Programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-module and pip.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Python Modules and PIP</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-start_page.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">-start_page.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-first programme.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">First Python Program and Escape Sequences</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-variable and data type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Python Variables, Data Types and Operators</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-typecasting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Type Casting in Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-user input.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Python Input Function</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/-start_page2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">-start_page2.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-string and its methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">title: Python Strings</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-if-else condition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Conditional Statements in Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-match case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Match-Case Statement in Python</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Python Loops</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-break and continue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Python Break and Continue Statements</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction-to-the-input-function" id="toc-introduction-to-the-input-function" class="nav-link active" data-scroll-target="#introduction-to-the-input-function"><span class="header-section-number">15</span> Introduction to the Input Function</a>
+  <ul class="collapse">
+  <li><a href="#syntax-of-input" id="toc-syntax-of-input" class="nav-link" data-scroll-target="#syntax-of-input"><span class="header-section-number">15.1</span> Syntax of <code>input()</code></a>
+  <ul class="collapse">
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">15.1.1</span> Example</a></li>
+  </ul></li>
+  <li><a href="#important-rule-of-input" id="toc-important-rule-of-input" class="nav-link" data-scroll-target="#important-rule-of-input"><span class="header-section-number">15.2</span> Important Rule of <code>input()</code></a>
+  <ul class="collapse">
+  <li><a href="#example-type-casting-with-input" id="toc-example-type-casting-with-input" class="nav-link" data-scroll-target="#example-type-casting-with-input"><span class="header-section-number">15.2.1</span> Example: Type Casting with <code>input()</code></a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#methods-of-taking-input" id="toc-methods-of-taking-input" class="nav-link" data-scroll-target="#methods-of-taking-input"><span class="header-section-number">16</span> Methods of Taking Input</a>
+  <ul class="collapse">
+  <li><a href="#single-input-in-a-single-line" id="toc-single-input-in-a-single-line" class="nav-link" data-scroll-target="#single-input-in-a-single-line"><span class="header-section-number">16.1</span> 1. Single Input in a Single Line</a>
+  <ul class="collapse">
+  <li><a href="#example-1" id="toc-example-1" class="nav-link" data-scroll-target="#example-1"><span class="header-section-number">16.1.1</span> Example</a></li>
+  </ul></li>
+  <li><a href="#multiple-inputs-in-a-single-line" id="toc-multiple-inputs-in-a-single-line" class="nav-link" data-scroll-target="#multiple-inputs-in-a-single-line"><span class="header-section-number">16.2</span> 2. Multiple Inputs in a Single Line</a>
+  <ul class="collapse">
+  <li><a href="#what-is-split" id="toc-what-is-split" class="nav-link" data-scroll-target="#what-is-split"><span class="header-section-number">16.2.1</span> What is <code>split()</code>?</a></li>
+  <li><a href="#syntax" id="toc-syntax" class="nav-link" data-scroll-target="#syntax"><span class="header-section-number">16.2.2</span> Syntax</a></li>
+  <li><a href="#example-without-split" id="toc-example-without-split" class="nav-link" data-scroll-target="#example-without-split"><span class="header-section-number">16.2.3</span> Example: Without <code>split()</code></a></li>
+  <li><a href="#example-with-split" id="toc-example-with-split" class="nav-link" data-scroll-target="#example-with-split"><span class="header-section-number">16.2.4</span> Example: With <code>split()</code></a></li>
+  <li><a href="#storing-multiple-inputs-in-different-variables" id="toc-storing-multiple-inputs-in-different-variables" class="nav-link" data-scroll-target="#storing-multiple-inputs-in-different-variables"><span class="header-section-number">16.2.5</span> Storing Multiple Inputs in Different Variables</a></li>
+  <li><a href="#using-a-custom-separator" id="toc-using-a-custom-separator" class="nav-link" data-scroll-target="#using-a-custom-separator"><span class="header-section-number">16.2.6</span> Using a Custom Separator</a></li>
+  <li><a href="#understanding-maxsplit" id="toc-understanding-maxsplit" class="nav-link" data-scroll-target="#understanding-maxsplit"><span class="header-section-number">16.2.7</span> Understanding <code>maxsplit</code></a></li>
+  </ul></li>
+  <li><a href="#map-and-split-method" id="toc-map-and-split-method" class="nav-link" data-scroll-target="#map-and-split-method"><span class="header-section-number">16.3</span> 3. Map and Split Method</a>
+  <ul class="collapse">
+  <li><a href="#what-is-map" id="toc-what-is-map" class="nav-link" data-scroll-target="#what-is-map"><span class="header-section-number">16.3.1</span> What is <code>map()</code>?</a></li>
+  <li><a href="#syntax-1" id="toc-syntax-1" class="nav-link" data-scroll-target="#syntax-1"><span class="header-section-number">16.3.2</span> Syntax</a></li>
+  <li><a href="#understanding-map-with-an-example" id="toc-understanding-map-with-an-example" class="nav-link" data-scroll-target="#understanding-map-with-an-example"><span class="header-section-number">16.3.3</span> Understanding <code>map()</code> with an Example</a></li>
+  <li><a href="#combining-map-and-split" id="toc-combining-map-and-split" class="nav-link" data-scroll-target="#combining-map-and-split"><span class="header-section-number">16.3.4</span> Combining <code>map()</code> and <code>split()</code></a></li>
+  <li><a href="#how-does-it-work" id="toc-how-does-it-work" class="nav-link" data-scroll-target="#how-does-it-work"><span class="header-section-number">16.3.5</span> How Does It Work?</a></li>
+  <li><a href="#using-map-with-different-data-types" id="toc-using-map-with-different-data-types" class="nav-link" data-scroll-target="#using-map-with-different-data-types"><span class="header-section-number">16.3.6</span> Using <code>map()</code> with Different Data Types</a></li>
+  <li><a href="#taking-multiple-values-into-different-variables-using-map" id="toc-taking-multiple-values-into-different-variables-using-map" class="nav-link" data-scroll-target="#taking-multiple-values-into-different-variables-using-map"><span class="header-section-number">16.3.7</span> Taking Multiple Values into Different Variables Using <code>map()</code></a></li>
+  </ul></li>
+  <li><a href="#list-input" id="toc-list-input" class="nav-link" data-scroll-target="#list-input"><span class="header-section-number">16.4</span> 4. List Input</a>
+  <ul class="collapse">
+  <li><a href="#example-2" id="toc-example-2" class="nav-link" data-scroll-target="#example-2"><span class="header-section-number">16.4.1</span> Example</a></li>
+  <li><a href="#taking-integer-list-input" id="toc-taking-integer-list-input" class="nav-link" data-scroll-target="#taking-integer-list-input"><span class="header-section-number">16.4.2</span> Taking Integer List Input</a></li>
+  <li><a href="#taking-list-input-using-a-loop" id="toc-taking-list-input-using-a-loop" class="nav-link" data-scroll-target="#taking-list-input-using-a-loop"><span class="header-section-number">16.4.3</span> Taking List Input Using a Loop</a></li>
+  </ul></li>
+  <li><a href="#advanced-input-technique" id="toc-advanced-input-technique" class="nav-link" data-scroll-target="#advanced-input-technique"><span class="header-section-number">16.5</span> 5. Advanced Input Technique</a>
+  <ul class="collapse">
+  <li><a href="#using-the-or-operator" id="toc-using-the-or-operator" class="nav-link" data-scroll-target="#using-the-or-operator"><span class="header-section-number">16.5.1</span> Using the <code>or</code> Operator</a></li>
+  <li><a href="#using-or-with-multiple-default-values" id="toc-using-or-with-multiple-default-values" class="nav-link" data-scroll-target="#using-or-with-multiple-default-values"><span class="header-section-number">16.5.2</span> Using <code>or</code> with Multiple Default Values</a></li>
+  </ul></li>
+  <li><a href="#input-with-string-methods" id="toc-input-with-string-methods" class="nav-link" data-scroll-target="#input-with-string-methods"><span class="header-section-number">16.6</span> 6. Input with String Methods</a>
+  <ul class="collapse">
+  <li><a href="#a.-strip" id="toc-a.-strip" class="nav-link" data-scroll-target="#a.-strip"><span class="header-section-number">16.6.1</span> A. <code>strip()</code></a></li>
+  <li><a href="#b.-lstrip" id="toc-b.-lstrip" class="nav-link" data-scroll-target="#b.-lstrip"><span class="header-section-number">16.6.2</span> B. <code>lstrip()</code></a></li>
+  <li><a href="#c.-rstrip" id="toc-c.-rstrip" class="nav-link" data-scroll-target="#c.-rstrip"><span class="header-section-number">16.6.3</span> C. <code>rstrip()</code></a></li>
+  <li><a href="#d.-lower" id="toc-d.-lower" class="nav-link" data-scroll-target="#d.-lower"><span class="header-section-number">16.6.4</span> D. <code>lower()</code></a></li>
+  <li><a href="#e.-upper" id="toc-e.-upper" class="nav-link" data-scroll-target="#e.-upper"><span class="header-section-number">16.6.5</span> E. <code>upper()</code></a></li>
+  <li><a href="#f.-title" id="toc-f.-title" class="nav-link" data-scroll-target="#f.-title"><span class="header-section-number">16.6.6</span> F. <code>title()</code></a></li>
+  <li><a href="#g.-capitalize" id="toc-g.-capitalize" class="nav-link" data-scroll-target="#g.-capitalize"><span class="header-section-number">16.6.7</span> G. <code>capitalize()</code></a></li>
+  <li><a href="#h.-replace" id="toc-h.-replace" class="nav-link" data-scroll-target="#h.-replace"><span class="header-section-number">16.6.8</span> H. <code>replace()</code></a></li>
+  </ul></li>
+  <li><a href="#common-mistakes-while-using-input" id="toc-common-mistakes-while-using-input" class="nav-link" data-scroll-target="#common-mistakes-while-using-input"><span class="header-section-number">16.7</span> 7. Common Mistakes While Using <code>input()</code></a>
+  <ul class="collapse">
+  <li><a href="#example-1-forgetting-type-casting" id="toc-example-1-forgetting-type-casting" class="nav-link" data-scroll-target="#example-1-forgetting-type-casting"><span class="header-section-number">16.7.1</span> Example 1: Forgetting Type Casting</a></li>
+  <li><a href="#example-2-incorrect-use-of-int" id="toc-example-2-incorrect-use-of-int" class="nav-link" data-scroll-target="#example-2-incorrect-use-of-int"><span class="header-section-number">16.7.2</span> Example 2: Incorrect Use of <code>int()</code></a></li>
+  <li><a href="#example-3-incorrect-number-of-values-with-split" id="toc-example-3-incorrect-number-of-values-with-split" class="nav-link" data-scroll-target="#example-3-incorrect-number-of-values-with-split"><span class="header-section-number">16.7.3</span> Example 3: Incorrect Number of Values with <code>split()</code></a></li>
+  <li><a href="#example-4-using-bool-for-text-validation" id="toc-example-4-using-bool-for-text-validation" class="nav-link" data-scroll-target="#example-4-using-bool-for-text-validation"><span class="header-section-number">16.7.4</span> Example 4: Using <code>bool()</code> for Text Validation</a></li>
+  <li><a href="#example-5-forgetting-strip" id="toc-example-5-forgetting-strip" class="nav-link" data-scroll-target="#example-5-forgetting-strip"><span class="header-section-number">16.7.5</span> Example 5: Forgetting <code>strip()</code></a></li>
+  </ul></li>
+  <li><a href="#input-validation-using-exception-handling" id="toc-input-validation-using-exception-handling" class="nav-link" data-scroll-target="#input-validation-using-exception-handling"><span class="header-section-number">16.8</span> 8. Input Validation Using Exception Handling</a>
+  <ul class="collapse">
+  <li><a href="#example-3" id="toc-example-3" class="nav-link" data-scroll-target="#example-3"><span class="header-section-number">16.8.1</span> Example</a></li>
+  <li><a href="#repeated-input-until-a-valid-value-is-entered" id="toc-repeated-input-until-a-valid-value-is-entered" class="nav-link" data-scroll-target="#repeated-input-until-a-valid-value-is-entered"><span class="header-section-number">16.8.2</span> Repeated Input Until a Valid Value Is Entered</a></li>
+  </ul></li>
+  <li><a href="#practical-projects-using-input" id="toc-practical-projects-using-input" class="nav-link" data-scroll-target="#practical-projects-using-input"><span class="header-section-number">16.9</span> 9. Practical Projects Using <code>input()</code></a>
+  <ul class="collapse">
+  <li><a href="#project-1-simple-calculator" id="toc-project-1-simple-calculator" class="nav-link" data-scroll-target="#project-1-simple-calculator"><span class="header-section-number">16.9.1</span> Project 1: Simple Calculator</a></li>
+  <li><a href="#project-2-student-information-system" id="toc-project-2-student-information-system" class="nav-link" data-scroll-target="#project-2-student-information-system"><span class="header-section-number">16.9.2</span> Project 2: Student Information System</a></li>
+  <li><a href="#project-3-number-analyzer" id="toc-project-3-number-analyzer" class="nav-link" data-scroll-target="#project-3-number-analyzer"><span class="header-section-number">16.9.3</span> Project 3: Number Analyzer</a></li>
+  </ul></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary"><span class="header-section-number">16.10</span> 10. Chapter Summary</a></li>
+  <li><a href="#practice-questions-mcqs" id="toc-practice-questions-mcqs" class="nav-link" data-scroll-target="#practice-questions-mcqs"><span class="header-section-number">16.11</span> 11. Practice Questions (MCQs)</a>
+  <ul class="collapse">
+  <li><a href="#answer-key" id="toc-answer-key" class="nav-link" data-scroll-target="#answer-key"><span class="header-section-number">16.11.1</span> Answer Key</a></li>
+  </ul></li>
+  <li><a href="#practical-tasks" id="toc-practical-tasks" class="nav-link" data-scroll-target="#practical-tasks"><span class="header-section-number">16.12</span> 12. Practical Tasks</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Python Input Function</span></h1>
+<p class="subtitle lead">Taking User Input — Basic to Advanced</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction-to-the-input-function" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Introduction to the Input Function</h1>
+<p>The <code>input()</code> function is a built-in Python function used to accept data from the user through the keyboard during program execution.</p>
+<p>It allows programs to interact with users by receiving information such as names, numbers, choices, and other values.</p>
+<section id="syntax-of-input" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="syntax-of-input"><span class="header-section-number">15.1</span> Syntax of <code>input()</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">input</span>(prompt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>input()</code></td>
+<td>Accepts input from the user.</td>
+</tr>
+<tr class="even">
+<td><code>prompt</code></td>
+<td>An optional message displayed before accepting input.</td>
+</tr>
+</tbody>
+</table>
+<section id="example" class="level3" data-number="15.1.1">
+<h3 data-number="15.1.1" class="anchored" data-anchor-id="example"><span class="header-section-number">15.1.1</span> Example</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Welcome"</span>, name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Enter your name: Alex
+Welcome Alex</code></pre>
+<p>Here: - <code>input()</code> asks the user to enter information. - <code>"Enter your name: "</code> is the prompt message. - <code>name</code> stores the entered value. - <code>print()</code> displays the result.</p>
+</section>
+</section>
+<section id="important-rule-of-input" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="important-rule-of-input"><span class="header-section-number">15.2</span> Important Rule of <code>input()</code></h2>
+<p>The <code>input()</code> function always returns a <strong>string (<code>str</code>)</strong>, no matter which type of value the user enters.</p>
+<p>For example:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your age: "</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(age)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter your age: 17</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>17
+&lt;class 'str'&gt;</code></pre>
+<p>Even though the user entered a number, Python stores it as a string.</p>
+<p>Since <code>input()</code> returns a string, we need to use <strong>type casting</strong> when we want to convert the entered value into another data type, such as <code>int</code>, <code>float</code>, or <code>bool</code>.</p>
+<section id="example-type-casting-with-input" class="level3" data-number="15.2.1">
+<h3 data-number="15.2.1" class="anchored" data-anchor-id="example-type-casting-with-input"><span class="header-section-number">15.2.1</span> Example: Type Casting with <code>input()</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter your age: "</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter product price: "</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Age:"</span>, age)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Price:"</span>, price)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(age))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(price))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Enter your age: 17
+Enter product price: 99.50
+
+Age: 17
+Price: 99.5
+
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;</code></pre>
+<hr>
+</section>
+</section>
+</section>
+<section id="methods-of-taking-input" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Methods of Taking Input</h1>
+<p>There are several ways to accept input from users in Python.</p>
+<section id="single-input-in-a-single-line" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="single-input-in-a-single-line"><span class="header-section-number">16.1</span> 1. Single Input in a Single Line</h2>
+<p>This is the simplest method, where you take input from the user and store it in a single variable.</p>
+<section id="example-1" class="level3" data-number="16.1.1">
+<h3 data-number="16.1.1" class="anchored" data-anchor-id="example-1"><span class="header-section-number">16.1.1</span> Example</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Your name is:"</span>, name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Enter your name: Alex
+Your name is: Alex</code></pre>
+<p>Here, the entered value is stored in the <code>name</code> variable.</p>
+<p>You can also take different inputs using separate statements.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your age: "</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your city: "</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(age)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="multiple-inputs-in-a-single-line" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="multiple-inputs-in-a-single-line"><span class="header-section-number">16.2</span> 2. Multiple Inputs in a Single Line</h2>
+<p>This method allows you to take multiple inputs from the user in one line and store them in different variables.</p>
+<p>It reduces the number of input statements required in a program.</p>
+<p>To achieve this, we use the <strong><code>split()</code> method</strong>.</p>
+<section id="what-is-split" class="level3" data-number="16.2.1">
+<h3 data-number="16.2.1" class="anchored" data-anchor-id="what-is-split"><span class="header-section-number">16.2.1</span> What is <code>split()</code>?</h3>
+<p>The <code>split()</code> method is a built-in string method that divides a string into smaller parts and returns those parts in the form of a list.</p>
+<p>In simple words, it separates the entered values using a specified separator.</p>
+</section>
+<section id="syntax" class="level3" data-number="16.2.2">
+<h3 data-number="16.2.2" class="anchored" data-anchor-id="syntax"><span class="header-section-number">16.2.2</span> Syntax</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>string.split(separator, maxsplit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>separator</code></td>
+<td>Specifies where the string should be divided. By default, it uses whitespace.</td>
+</tr>
+<tr class="even">
+<td><code>maxsplit</code></td>
+<td>Specifies the maximum number of splits. By default, there is no fixed limit.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-without-split" class="level3" data-number="16.2.3">
+<h3 data-number="16.2.3" class="anchored" data-anchor-id="example-without-split"><span class="header-section-number">16.2.3</span> Example: Without <code>split()</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your details: "</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter your details: Alex 17 Python</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Alex 17 Python</code></pre>
+<p>Here, the entire input is stored as one string.</p>
+</section>
+<section id="example-with-split" class="level3" data-number="16.2.4">
+<h3 data-number="16.2.4" class="anchored" data-anchor-id="example-with-split"><span class="header-section-number">16.2.4</span> Example: With <code>split()</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your details: "</span>).split()</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter your details: Alex 17 Python</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>['Alex', '17', 'Python']</code></pre>
+<p>Now, <code>split()</code> separates the values and returns a list.</p>
+</section>
+<section id="storing-multiple-inputs-in-different-variables" class="level3" data-number="16.2.5">
+<h3 data-number="16.2.5" class="anchored" data-anchor-id="storing-multiple-inputs-in-different-variables"><span class="header-section-number">16.2.5</span> Storing Multiple Inputs in Different Variables</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>name, age, skill <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter name, age and skill: "</span>).split()</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Name:"</span>, name)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Age:"</span>, age)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Skill:"</span>, skill)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter name, age and skill: Alex 17 Python</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Name: Alex
+Age: 17
+Skill: Python</code></pre>
+<p><strong>How does it work?</strong></p>
+<ol type="1">
+<li><code>input()</code> accepts the complete line from the user.</li>
+<li><code>split()</code> separates the entered values into a list.</li>
+<li>Python unpacks the list values into the respective variables.</li>
+</ol>
+<p><strong>Important:</strong> The number of values entered must match the number of variables when using unpacking.</p>
+</section>
+<section id="using-a-custom-separator" class="level3" data-number="16.2.6">
+<h3 data-number="16.2.6" class="anchored" data-anchor-id="using-a-custom-separator"><span class="header-section-number">16.2.6</span> Using a Custom Separator</h3>
+<p>By default, <code>split()</code> separates values using whitespace. You can also specify another separator.</p>
+<p><strong>Example: Comma Separator</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>name, age, city <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter details separated by commas: "</span>).split(<span class="st">","</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(age)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(city)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter details separated by commas: Alex,17,New York</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Alex
+17
+New York</code></pre>
+</section>
+<section id="understanding-maxsplit" class="level3" data-number="16.2.7">
+<h3 data-number="16.2.7" class="anchored" data-anchor-id="understanding-maxsplit"><span class="header-section-number">16.2.7</span> Understanding <code>maxsplit</code></h3>
+<p>The <code>maxsplit</code> parameter controls how many times the string is divided.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> <span class="st">"Alex Emma James Michael"</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> data.split(<span class="st">" "</span>, <span class="dv">2</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>['Alex', 'Emma', 'James Michael']</code></pre>
+<p>Here, <code>2</code> means that the string is divided a maximum of two times.</p>
+<hr>
+</section>
+</section>
+<section id="map-and-split-method" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="map-and-split-method"><span class="header-section-number">16.3</span> 3. Map and Split Method</h2>
+<p>This method allows you to take multiple inputs from the user and convert them into a required data type using the <code>map()</code> function.</p>
+<p>It is especially useful when taking multiple numeric values.</p>
+<section id="what-is-map" class="level3" data-number="16.3.1">
+<h3 data-number="16.3.1" class="anchored" data-anchor-id="what-is-map"><span class="header-section-number">16.3.1</span> What is <code>map()</code>?</h3>
+<p>The <code>map()</code> function is a built-in Python function that applies a specified function to every item in an iterable.</p>
+<p>In simple words, it converts or processes each item using the function you provide.</p>
+</section>
+<section id="syntax-1" class="level3" data-number="16.3.2">
+<h3 data-number="16.3.2" class="anchored" data-anchor-id="syntax-1"><span class="header-section-number">16.3.2</span> Syntax</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">map</span>(function, iterable)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>function</code></td>
+<td>The function that will be applied to every item.</td>
+</tr>
+<tr class="even">
+<td><code>iterable</code></td>
+<td>The collection of values that the function will process.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="understanding-map-with-an-example" class="level3" data-number="16.3.3">
+<h3 data-number="16.3.3" class="anchored" data-anchor-id="understanding-map-with-an-example"><span class="header-section-number">16.3.3</span> Understanding <code>map()</code> with an Example</h3>
+<p>Suppose you have a list containing numbers in string form.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> [<span class="st">"10"</span>, <span class="st">"20"</span>, <span class="st">"30"</span>]</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> <span class="bu">map</span>(<span class="bu">int</span>, numbers)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(result))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>[10, 20, 30]</code></pre>
+<p>Here: - <code>numbers</code> contains three strings. - <code>map()</code> applies <code>int()</code> to every item. - <code>list()</code> converts the map object into a list so that its values can be displayed.</p>
+<p>The conversion happens like this:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Original Value</th>
+<th>Function Applied</th>
+<th>Converted Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>"10"</code></td>
+<td><code>int()</code></td>
+<td><code>10</code></td>
+</tr>
+<tr class="even">
+<td><code>"20"</code></td>
+<td><code>int()</code></td>
+<td><code>20</code></td>
+</tr>
+<tr class="odd">
+<td><code>"30"</code></td>
+<td><code>int()</code></td>
+<td><code>30</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="combining-map-and-split" class="level3" data-number="16.3.4">
+<h3 data-number="16.3.4" class="anchored" data-anchor-id="combining-map-and-split"><span class="header-section-number">16.3.4</span> Combining <code>map()</code> and <code>split()</code></h3>
+<p>You can combine both functions to accept multiple values and convert them into integers.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">map</span>(<span class="bu">int</span>, <span class="bu">input</span>(<span class="st">"Enter numbers: "</span>).split())</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(numbers))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter numbers: 10 20 30 40</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>[10, 20, 30, 40]</code></pre>
+</section>
+<section id="how-does-it-work" class="level3" data-number="16.3.5">
+<h3 data-number="16.3.5" class="anchored" data-anchor-id="how-does-it-work"><span class="header-section-number">16.3.5</span> How Does It Work?</h3>
+<p>Consider this statement:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">map</span>(<span class="bu">int</span>, <span class="bu">input</span>(<span class="st">"Enter numbers: "</span>).split())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It works in the following order:</p>
+<ol type="1">
+<li><code>input()</code> accepts values from the user as a string.</li>
+<li><code>split()</code> separates the string into individual values.</li>
+<li><code>map()</code> applies <code>int()</code> to every separated value.</li>
+<li>The result is a map object, which can be converted into a list or unpacked.</li>
+</ol>
+</section>
+<section id="using-map-with-different-data-types" class="level3" data-number="16.3.6">
+<h3 data-number="16.3.6" class="anchored" data-anchor-id="using-map-with-different-data-types"><span class="header-section-number">16.3.6</span> Using <code>map()</code> with Different Data Types</h3>
+<p><strong>Integer Conversion:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">list</span>(<span class="bu">map</span>(<span class="bu">int</span>, <span class="bu">input</span>(<span class="st">"Enter integers: "</span>).split()))</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>10 20 30</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>[10, 20, 30]</code></pre>
+<p><strong>Float Conversion:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> <span class="bu">list</span>(<span class="bu">map</span>(<span class="bu">float</span>, <span class="bu">input</span>(<span class="st">"Enter prices: "</span>).split()))</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(prices)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>10.5 20.5 30.5</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>[10.5, 20.5, 30.5]</code></pre>
+<p><strong>String Conversion:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> <span class="bu">list</span>(<span class="bu">map</span>(<span class="bu">str</span>, <span class="bu">input</span>(<span class="st">"Enter names: "</span>).split()))</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Alex Emma James</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>['Alex', 'Emma', 'James']</code></pre>
+<p>Note: <code>split()</code> already returns strings, so using <code>map(str, ...)</code> here is unnecessary. It is included only to demonstrate how <code>map()</code> works with <code>str()</code>.</p>
+</section>
+<section id="taking-multiple-values-into-different-variables-using-map" class="level3" data-number="16.3.7">
+<h3 data-number="16.3.7" class="anchored" data-anchor-id="taking-multiple-values-into-different-variables-using-map"><span class="header-section-number">16.3.7</span> Taking Multiple Values into Different Variables Using <code>map()</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> <span class="bu">map</span>(<span class="bu">int</span>, <span class="bu">input</span>(<span class="st">"Enter three numbers: "</span>).split())</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sum:"</span>, a <span class="op">+</span> b <span class="op">+</span> c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter three numbers: 10 20 30</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Sum: 60</code></pre>
+<p><strong>Important Points:</strong></p>
+<ul>
+<li><code>map()</code> returns a map object, not a list.</li>
+<li>Use <code>list()</code> to convert its results into a list.</li>
+<li><code>map()</code> processes values when they are requested.</li>
+<li>The number of values must match the number of variables when unpacking.</li>
+<li>If a value cannot be converted, such as <code>"Hello"</code> with <code>int()</code>, a <code>ValueError</code> occurs.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="list-input" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="list-input"><span class="header-section-number">16.4</span> 4. List Input</h2>
+<p>This method allows you to take multiple values from the user and store them directly in list form.</p>
+<p>It uses the <code>split()</code> method to separate the entered values.</p>
+<section id="example-2" class="level3" data-number="16.4.1">
+<h3 data-number="16.4.1" class="anchored" data-anchor-id="example-2"><span class="header-section-number">16.4.1</span> Example</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter information about you: "</span>).split()</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(a))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter information about you: Alex 17 Python USA</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>['Alex', '17', 'Python', 'USA']
+&lt;class 'list'&gt;</code></pre>
+<p>Here, <code>split()</code> separates the entered values and returns a list of strings.</p>
+</section>
+<section id="taking-integer-list-input" class="level3" data-number="16.4.2">
+<h3 data-number="16.4.2" class="anchored" data-anchor-id="taking-integer-list-input"><span class="header-section-number">16.4.2</span> Taking Integer List Input</h3>
+<p>If you want to store numbers as integers instead of strings, combine <code>list()</code>, <code>map()</code>, and <code>split()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">list</span>(<span class="bu">map</span>(<span class="bu">int</span>, <span class="bu">input</span>(<span class="st">"Enter numbers: "</span>).split()))</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(numbers))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter numbers: 10 20 30 40</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>[10, 20, 30, 40]
+&lt;class 'list'&gt;</code></pre>
+</section>
+<section id="taking-list-input-using-a-loop" class="level3" data-number="16.4.3">
+<h3 data-number="16.4.3" class="anchored" data-anchor-id="taking-list-input-using-a-loop"><span class="header-section-number">16.4.3</span> Taking List Input Using a Loop</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> []</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="ss">f"Enter number </span><span class="sc">{</span>i <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">: "</span>))</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>    numbers.append(value)</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(numbers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Enter number 1: 10
+Enter number 2: 20
+Enter number 3: 30
+Enter number 4: 40
+Enter number 5: 50
+
+[10, 20, 30, 40, 50]</code></pre>
+<hr>
+</section>
+</section>
+<section id="advanced-input-technique" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="advanced-input-technique"><span class="header-section-number">16.5</span> 5. Advanced Input Technique</h2>
+<p>You can use logical operators with <code>input()</code> to provide default values when the user does not enter anything.</p>
+<section id="using-the-or-operator" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="using-the-or-operator"><span class="header-section-number">16.5.1</span> Using the <code>or</code> Operator</h3>
+<p>The <code>or</code> operator returns the first truthy value.</p>
+<p>If the user presses Enter without entering anything, <code>input()</code> returns an empty string (<code>""</code>), which is considered falsy.</p>
+<p>Therefore, Python selects the second value.</p>
+<p><strong>Example:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>) <span class="kw">or</span> <span class="st">"Guest"</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Welcome"</span>, name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output 1: When the User Enters a Name</strong></p>
+<pre class="text"><code>Enter your name: Alex
+Welcome Alex</code></pre>
+<p><strong>Output 2: When the User Presses Enter Without Entering Anything</strong></p>
+<pre class="text"><code>Enter your name:
+Welcome Guest</code></pre>
+<p>Here: - If the user enters a name, that name is stored. - If the user enters nothing, <code>"Guest"</code> is stored.</p>
+</section>
+<section id="using-or-with-multiple-default-values" class="level3" data-number="16.5.2">
+<h3 data-number="16.5.2" class="anchored" data-anchor-id="using-or-with-multiple-default-values"><span class="header-section-number">16.5.2</span> Using <code>or</code> with Multiple Default Values</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>) <span class="kw">or</span> <span class="st">"Guest"</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your city: "</span>) <span class="kw">or</span> <span class="st">"Unknown"</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Name:"</span>, name)</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"City:"</span>, city)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This technique is useful when optional information is not provided by the user.</p>
+<p><strong>Note:</strong> An input containing only spaces is not an empty string. Use <code>strip()</code> if you also want to treat whitespace-only input as empty.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>).strip() <span class="kw">or</span> <span class="st">"Guest"</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Welcome"</span>, name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="input-with-string-methods" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="input-with-string-methods"><span class="header-section-number">16.6</span> 6. Input with String Methods</h2>
+<p>Python provides several string methods that can be used directly after the <code>input()</code> function to clean or modify the entered data.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>strip()</code></td>
+<td>Removes whitespace from both ends of the input.</td>
+</tr>
+<tr class="even">
+<td><code>lstrip()</code></td>
+<td>Removes whitespace from the left side.</td>
+</tr>
+<tr class="odd">
+<td><code>rstrip()</code></td>
+<td>Removes whitespace from the right side.</td>
+</tr>
+<tr class="even">
+<td><code>lower()</code></td>
+<td>Converts all letters into lowercase.</td>
+</tr>
+<tr class="odd">
+<td><code>upper()</code></td>
+<td>Converts all letters into uppercase.</td>
+</tr>
+<tr class="even">
+<td><code>title()</code></td>
+<td>Converts the first letter of each word into uppercase.</td>
+</tr>
+<tr class="odd">
+<td><code>capitalize()</code></td>
+<td>Converts the first character into uppercase and the remaining characters into lowercase.</td>
+</tr>
+<tr class="even">
+<td><code>replace()</code></td>
+<td>Replaces a specified part of a string with another value.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Correction:</strong> <code>eval()</code> is a built-in function, not a string method. It evaluates a Python expression and should not be used with untrusted user input.</p>
+<section id="a.-strip" class="level3" data-number="16.6.1">
+<h3 data-number="16.6.1" class="anchored" data-anchor-id="a.-strip"><span class="header-section-number">16.6.1</span> A. <code>strip()</code></h3>
+<p>Removes whitespace from both the beginning and end of a string.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>).strip()</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>   Alex</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Alex</code></pre>
+</section>
+<section id="b.-lstrip" class="level3" data-number="16.6.2">
+<h3 data-number="16.6.2" class="anchored" data-anchor-id="b.-lstrip"><span class="header-section-number">16.6.2</span> B. <code>lstrip()</code></h3>
+<p>Removes whitespace from the left side of a string.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>).lstrip()</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>   Alex</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Alex</code></pre>
+</section>
+<section id="c.-rstrip" class="level3" data-number="16.6.3">
+<h3 data-number="16.6.3" class="anchored" data-anchor-id="c.-rstrip"><span class="header-section-number">16.6.3</span> C. <code>rstrip()</code></h3>
+<p>Removes whitespace from the right side of a string.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>).rstrip()</span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Alex   </code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Alex</code></pre>
+</section>
+<section id="d.-lower" class="level3" data-number="16.6.4">
+<h3 data-number="16.6.4" class="anchored" data-anchor-id="d.-lower"><span class="header-section-number">16.6.4</span> D. <code>lower()</code></h3>
+<p>Converts all letters into lowercase.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>).lower()</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>ALEX</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>alex</code></pre>
+</section>
+<section id="e.-upper" class="level3" data-number="16.6.5">
+<h3 data-number="16.6.5" class="anchored" data-anchor-id="e.-upper"><span class="header-section-number">16.6.5</span> E. <code>upper()</code></h3>
+<p>Converts all letters into uppercase.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>).upper()</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>alex</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>ALEX</code></pre>
+</section>
+<section id="f.-title" class="level3" data-number="16.6.6">
+<h3 data-number="16.6.6" class="anchored" data-anchor-id="f.-title"><span class="header-section-number">16.6.6</span> F. <code>title()</code></h3>
+<p>Converts the first letter of each word into uppercase.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your full name: "</span>).title()</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>alex john smith</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Alex John Smith</code></pre>
+</section>
+<section id="g.-capitalize" class="level3" data-number="16.6.7">
+<h3 data-number="16.6.7" class="anchored" data-anchor-id="g.-capitalize"><span class="header-section-number">16.6.7</span> G. <code>capitalize()</code></h3>
+<p>Converts the first character of the string into uppercase and the remaining characters into lowercase.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your name: "</span>).capitalize()</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>aLEX</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Alex</code></pre>
+</section>
+<section id="h.-replace" class="level3" data-number="16.6.8">
+<h3 data-number="16.6.8" class="anchored" data-anchor-id="h.-replace"><span class="header-section-number">16.6.8</span> H. <code>replace()</code></h3>
+<p>Replaces a specified part of a string with another value.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your favourite language: "</span>)</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> text.replace(<span class="st">"Python"</span>, <span class="st">"Java"</span>)</span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter your favourite language: Python</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Java</code></pre>
+<hr>
+</section>
+</section>
+<section id="common-mistakes-while-using-input" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="common-mistakes-while-using-input"><span class="header-section-number">16.7</span> 7. Common Mistakes While Using <code>input()</code></h2>
+<p>There are some common mistakes beginners make while using the <code>input()</code> function.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mistake</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forgetting type casting</td>
+<td><code>input()</code> returns a string, so numeric calculations may not work as expected.</td>
+</tr>
+<tr class="even">
+<td>Using <code>int()</code> with decimal text</td>
+<td><code>int("10.5")</code> raises a <code>ValueError</code>. Use <code>float()</code> instead.</td>
+</tr>
+<tr class="odd">
+<td>Incorrect use of <code>split()</code></td>
+<td>The number of unpacked variables must match the number of values.</td>
+</tr>
+<tr class="even">
+<td>Using <code>bool()</code> for text validation</td>
+<td><code>bool("False")</code> returns <code>True</code> because the string is not empty.</td>
+</tr>
+<tr class="odd">
+<td>Forgetting <code>strip()</code></td>
+<td>Unwanted spaces may affect string comparisons.</td>
+</tr>
+<tr class="even">
+<td>Not handling invalid input</td>
+<td>Invalid values can cause runtime errors during conversion.</td>
+</tr>
+<tr class="odd">
+<td>Forgetting <code>list()</code> with <code>map()</code></td>
+<td><code>map()</code> returns a map object, not a list.</td>
+</tr>
+</tbody>
+</table>
+<section id="example-1-forgetting-type-casting" class="level3" data-number="16.7.1">
+<h3 data-number="16.7.1" class="anchored" data-anchor-id="example-1-forgetting-type-casting"><span class="header-section-number">16.7.1</span> Example 1: Forgetting Type Casting</h3>
+<p><strong>Incorrect:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb83"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter first number: "</span>)</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter second number: "</span>)</span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">+</span> b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>10
+20</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>1020</code></pre>
+<p><strong>Correct:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter first number: "</span>))</span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter second number: "</span>))</span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">+</span> b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>30</code></pre>
+</section>
+<section id="example-2-incorrect-use-of-int" class="level3" data-number="16.7.2">
+<h3 data-number="16.7.2" class="anchored" data-anchor-id="example-2-incorrect-use-of-int"><span class="header-section-number">16.7.2</span> Example 2: Incorrect Use of <code>int()</code></h3>
+<p><strong>Incorrect:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a decimal number: "</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Entering <code>10.5</code> causes a <code>ValueError</code>.</p>
+<p><strong>Correct:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>number <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter a decimal number: "</span>))</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(number)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="example-3-incorrect-number-of-values-with-split" class="level3" data-number="16.7.3">
+<h3 data-number="16.7.3" class="anchored" data-anchor-id="example-3-incorrect-number-of-values-with-split"><span class="header-section-number">16.7.3</span> Example 3: Incorrect Number of Values with <code>split()</code></h3>
+<p><strong>Incorrect:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>a, b, c <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter three values: "</span>).split()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If the user enters only two values, Python raises a <code>ValueError</code> because the number of values does not match the number of variables.</p>
+</section>
+<section id="example-4-using-bool-for-text-validation" class="level3" data-number="16.7.4">
+<h3 data-number="16.7.4" class="anchored" data-anchor-id="example-4-using-bool-for-text-validation"><span class="header-section-number">16.7.4</span> Example 4: Using <code>bool()</code> for Text Validation</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>answer <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter False: "</span>)</span>
+<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">bool</span>(answer))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Even if the user enters <code>False</code>, the output is <code>True</code>.</p>
+<p>This happens because <code>"False"</code> is a non-empty string.</p>
+</section>
+<section id="example-5-forgetting-strip" class="level3" data-number="16.7.5">
+<h3 data-number="16.7.5" class="anchored" data-anchor-id="example-5-forgetting-strip"><span class="header-section-number">16.7.5</span> Example 5: Forgetting <code>strip()</code></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>password <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your choice: "</span>)</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> password <span class="op">==</span> <span class="st">"yes"</span>:</span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Accepted"</span>)</span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Not accepted"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If the user enters <code>yes</code> with an extra space, the comparison fails.</p>
+<p><strong>Correct:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>answer <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter your choice: "</span>).strip().lower()</span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> answer <span class="op">==</span> <span class="st">"yes"</span>:</span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Accepted"</span>)</span>
+<span id="cb93-5"><a href="#cb93-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb93-6"><a href="#cb93-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Not accepted"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="input-validation-using-exception-handling" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="input-validation-using-exception-handling"><span class="header-section-number">16.8</span> 8. Input Validation Using Exception Handling</h2>
+<p>Sometimes users enter invalid data, such as text instead of a number.</p>
+<p>Python may raise a <code>ValueError</code> during type conversion.</p>
+<p>You can use <code>try</code> and <code>except</code> to handle such errors.</p>
+<section id="example-3" class="level3" data-number="16.8.1">
+<h3 data-number="16.8.1" class="anchored" data-anchor-id="example-3"><span class="header-section-number">16.8.1</span> Example</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb94"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>    age <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter your age: "</span>))</span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Your age is:"</span>, age)</span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb94-5"><a href="#cb94-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb94-6"><a href="#cb94-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Please enter a valid integer."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Enter your age: Hello
+Please enter a valid integer.</code></pre>
+</section>
+<section id="repeated-input-until-a-valid-value-is-entered" class="level3" data-number="16.8.2">
+<h3 data-number="16.8.2" class="anchored" data-anchor-id="repeated-input-until-a-valid-value-is-entered"><span class="header-section-number">16.8.2</span> Repeated Input Until a Valid Value Is Entered</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb96"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a>        age <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter your age: "</span>))</span>
+<span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-5"><a href="#cb96-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> age <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb96-6"><a href="#cb96-6" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">"Age must be positive."</span>)</span>
+<span id="cb96-7"><a href="#cb96-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb96-8"><a href="#cb96-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-9"><a href="#cb96-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb96-10"><a href="#cb96-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-11"><a href="#cb96-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb96-12"><a href="#cb96-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Invalid input! Please enter an integer."</span>)</span>
+<span id="cb96-13"><a href="#cb96-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-14"><a href="#cb96-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Your age is:"</span>, age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you have an trouble in try-except , please wait for some lesson and then you will be okay with try except.</p>
+<p>If you have an trouble in any topic, which is the part of future lesson, don’t worry only remeber why that topic exists in coding and once you master that topic in future lesson, comback on this lesson and learn about the confidently.</p>
+<p>This program keeps asking the user until a valid positive integer is entered.</p>
+<hr>
+</section>
+</section>
+<section id="practical-projects-using-input" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="practical-projects-using-input"><span class="header-section-number">16.9</span> 9. Practical Projects Using <code>input()</code></h2>
+<section id="project-1-simple-calculator" class="level3" data-number="16.9.1">
+<h3 data-number="16.9.1" class="anchored" data-anchor-id="project-1-simple-calculator"><span class="header-section-number">16.9.1</span> Project 1: Simple Calculator</h3>
+<p><strong>Requirements:</strong> - Take two numbers from the user. - Ask the user to select an operation. - Perform addition, subtraction, multiplication, or division. - Display the result.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb97"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>number1 <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter first number: "</span>))</span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>number2 <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter second number: "</span>))</span>
+<span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a>operator <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Choose (+, -, *, /): "</span>).strip()</span>
+<span id="cb97-5"><a href="#cb97-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-6"><a href="#cb97-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> operator <span class="op">==</span> <span class="st">"+"</span>:</span>
+<span id="cb97-7"><a href="#cb97-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Result:"</span>, number1 <span class="op">+</span> number2)</span>
+<span id="cb97-8"><a href="#cb97-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-9"><a href="#cb97-9" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> operator <span class="op">==</span> <span class="st">"-"</span>:</span>
+<span id="cb97-10"><a href="#cb97-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Result:"</span>, number1 <span class="op">-</span> number2)</span>
+<span id="cb97-11"><a href="#cb97-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-12"><a href="#cb97-12" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> operator <span class="op">==</span> <span class="st">"*"</span>:</span>
+<span id="cb97-13"><a href="#cb97-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Result:"</span>, number1 <span class="op">*</span> number2)</span>
+<span id="cb97-14"><a href="#cb97-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-15"><a href="#cb97-15" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> operator <span class="op">==</span> <span class="st">"/"</span>:</span>
+<span id="cb97-16"><a href="#cb97-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> number2 <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb97-17"><a href="#cb97-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Result:"</span>, number1 <span class="op">/</span> number2)</span>
+<span id="cb97-18"><a href="#cb97-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb97-19"><a href="#cb97-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Cannot divide by zero."</span>)</span>
+<span id="cb97-20"><a href="#cb97-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb97-21"><a href="#cb97-21" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb97-22"><a href="#cb97-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Invalid operator."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you have an trouble in if-else , please wait for some lesson and then you will be okay with try except.</p>
+</section>
+<section id="project-2-student-information-system" class="level3" data-number="16.9.2">
+<h3 data-number="16.9.2" class="anchored" data-anchor-id="project-2-student-information-system"><span class="header-section-number">16.9.2</span> Project 2: Student Information System</h3>
+<p><strong>Requirements:</strong> - Take the student’s name, age, and city. - Take marks in three subjects. - Calculate total and average marks. - Display all information.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter student name: "</span>).strip().title()</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter age: "</span>))</span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>city <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter city: "</span>).strip().title()</span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a>maths <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter Maths marks: "</span>))</span>
+<span id="cb98-6"><a href="#cb98-6" aria-hidden="true" tabindex="-1"></a>physics <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter Physics marks: "</span>))</span>
+<span id="cb98-7"><a href="#cb98-7" aria-hidden="true" tabindex="-1"></a>chemistry <span class="op">=</span> <span class="bu">float</span>(<span class="bu">input</span>(<span class="st">"Enter Chemistry marks: "</span>))</span>
+<span id="cb98-8"><a href="#cb98-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-9"><a href="#cb98-9" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> maths <span class="op">+</span> physics <span class="op">+</span> chemistry</span>
+<span id="cb98-10"><a href="#cb98-10" aria-hidden="true" tabindex="-1"></a>average <span class="op">=</span> total <span class="op">/</span> <span class="dv">3</span></span>
+<span id="cb98-11"><a href="#cb98-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-12"><a href="#cb98-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">--- Student Report ---"</span>)</span>
+<span id="cb98-13"><a href="#cb98-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Name:"</span>, name)</span>
+<span id="cb98-14"><a href="#cb98-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Age:"</span>, age)</span>
+<span id="cb98-15"><a href="#cb98-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"City:"</span>, city)</span>
+<span id="cb98-16"><a href="#cb98-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Total Marks:"</span>, total)</span>
+<span id="cb98-17"><a href="#cb98-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Average Marks:"</span>, average)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="project-3-number-analyzer" class="level3" data-number="16.9.3">
+<h3 data-number="16.9.3" class="anchored" data-anchor-id="project-3-number-analyzer"><span class="header-section-number">16.9.3</span> Project 3: Number Analyzer</h3>
+<p><strong>Requirements:</strong> - Take multiple numbers in one line. - Convert them into integers using <code>map()</code>. - Store the values in a list. - Calculate the sum, minimum, maximum, and average.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb99"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">list</span>(<span class="bu">map</span>(<span class="bu">int</span>, <span class="bu">input</span>(<span class="st">"Enter numbers separated by spaces: "</span>).split()))</span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="bu">sum</span>(numbers)</span>
+<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a>minimum <span class="op">=</span> <span class="bu">min</span>(numbers)</span>
+<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a>maximum <span class="op">=</span> <span class="bu">max</span>(numbers)</span>
+<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a>average <span class="op">=</span> total <span class="op">/</span> <span class="bu">len</span>(numbers)</span>
+<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb99-8"><a href="#cb99-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Numbers:"</span>, numbers)</span>
+<span id="cb99-9"><a href="#cb99-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sum:"</span>, total)</span>
+<span id="cb99-10"><a href="#cb99-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Minimum:"</span>, minimum)</span>
+<span id="cb99-11"><a href="#cb99-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Maximum:"</span>, maximum)</span>
+<span id="cb99-12"><a href="#cb99-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Average:"</span>, average)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Input:</strong></p>
+<pre class="text"><code>Enter numbers separated by spaces: 10 20 30 40 50</code></pre>
+<p><strong>Output:</strong></p>
+<pre class="text"><code>Numbers: [10, 20, 30, 40, 50]
+Sum: 150
+Minimum: 10
+Maximum: 50
+Average: 30.0</code></pre>
+<hr>
+</section>
+</section>
+<section id="chapter-summary" class="level2" data-number="16.10">
+<h2 data-number="16.10" class="anchored" data-anchor-id="chapter-summary"><span class="header-section-number">16.10</span> 10. Chapter Summary</h2>
+<ul>
+<li><code>input()</code> is a built-in Python function used to accept information from users.</li>
+<li>The syntax is <code>input(prompt)</code>.</li>
+<li><code>input()</code> always returns a string.</li>
+<li>Type casting is required when numeric input is needed.</li>
+<li><code>split()</code> separates a string into multiple parts and returns a list.</li>
+<li><code>map()</code> applies a function to every item in an iterable.</li>
+<li><code>map()</code> and <code>split()</code> can be combined to take multiple inputs of a required data type.</li>
+<li><code>list()</code> can convert a map object into a list.</li>
+<li>String methods such as <code>strip()</code>, <code>lower()</code>, and <code>upper()</code> help clean and modify user input.</li>
+<li>The <code>or</code> operator can provide default values.</li>
+<li><code>try</code> and <code>except</code> help handle invalid user input.</li>
+</ul>
+<hr>
+</section>
+<section id="practice-questions-mcqs" class="level2" data-number="16.11">
+<h2 data-number="16.11" class="anchored" data-anchor-id="practice-questions-mcqs"><span class="header-section-number">16.11</span> 11. Practice Questions (MCQs)</h2>
+<p><strong>Q1. What is the main purpose of the <code>input()</code> function?</strong></p>
+<p>A. Display output<br>
+B. Accept user input<br>
+C. Create a function<br>
+D. Delete data</p>
+<p><strong>Q2. What data type does <code>input()</code> return by default?</strong></p>
+<p>A. Integer<br>
+B. Float<br>
+C. String<br>
+D. Boolean</p>
+<p><strong>Q3. Which method separates a string into multiple parts?</strong></p>
+<p>A. <code>join()</code><br>
+B. <code>append()</code><br>
+C. <code>split()</code><br>
+D. <code>insert()</code></p>
+<p><strong>Q4. What does the <code>map()</code> function do?</strong></p>
+<p>A. Deletes values<br>
+B. Applies a function to every item in an iterable<br>
+C. Creates a variable<br>
+D. Prints a list</p>
+<p><strong>Q5. What does <code>split()</code> return?</strong></p>
+<p>A. Integer<br>
+B. Tuple<br>
+C. List of strings<br>
+D. Dictionary</p>
+<p><strong>Q6. What is the output of <code>bool("False")</code>?</strong></p>
+<p>A. <code>False</code><br>
+B. <code>True</code><br>
+C. <code>None</code><br>
+D. Error</p>
+<p><strong>Q7. Which method removes whitespace from both ends of a string?</strong></p>
+<p>A. <code>lower()</code><br>
+B. <code>strip()</code><br>
+C. <code>split()</code><br>
+D. <code>upper()</code></p>
+<p><strong>Q8. What does <code>list(map(int, ["10", "20"]))</code> return?</strong></p>
+<p>A. <code>["10", "20"]</code><br>
+B. <code>[10, 20]</code><br>
+C. <code>(10, 20)</code><br>
+D. Error</p>
+<p><strong>Q9. What happens when the user presses Enter without entering anything in <code>input() or "Guest"</code>?</strong></p>
+<p>A. An error occurs<br>
+B. An empty list is returned<br>
+C. <code>"Guest"</code> is selected<br>
+D. <code>None</code> is returned</p>
+<p><strong>Q10. Which method converts all letters into lowercase?</strong></p>
+<p>A. <code>upper()</code><br>
+B. <code>title()</code><br>
+C. <code>lower()</code><br>
+D. <code>capitalize()</code></p>
+<section id="answer-key" class="level3" data-number="16.11.1">
+<h3 data-number="16.11.1" class="anchored" data-anchor-id="answer-key"><span class="header-section-number">16.11.1</span> Answer Key</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>B</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>B</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="practical-tasks" class="level2" data-number="16.12">
+<h2 data-number="16.12" class="anchored" data-anchor-id="practical-tasks"><span class="header-section-number">16.12</span> 12. Practical Tasks</h2>
+<p>Try to solve these tasks without looking at the solutions first.</p>
+<ol type="1">
+<li><p><strong>Personal Information:</strong> Take the user’s name, age, country, and favourite programming language as input and display them.</p></li>
+<li><p><strong>Even or Odd:</strong> Take an integer as input and check whether it is even or odd.</p></li>
+<li><p><strong>Average Calculator:</strong> Take five numbers in one line using <code>map()</code> and <code>split()</code>, then calculate their average.</p></li>
+<li><p><strong>Multiplication Table:</strong> Take a number as input and print its multiplication table from 1 to 10.</p></li>
+<li><p><strong>Default Username:</strong> Take a username as input. If the user enters nothing, store <code>"Guest"</code> as the default value.</p></li>
+<li><p><strong>Shopping List:</strong> Take five product names in one line, convert them into a list using <code>split()</code>, and display each product using a loop.</p></li>
+<li><p><strong>Input Validation:</strong> Create a program that repeatedly asks the user for an integer until a valid integer is entered.</p></li>
+<li><p><strong>Number Analyzer:</strong> Take multiple numbers in one line and display their sum, minimum, maximum, and average.</p></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/04-typecasting.html" class="pagination-link" aria-label="Type Casting in Python">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Type Casting in Python</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/-start_page2.html" class="pagination-link" aria-label="-start_page2.html">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">-start_page2.html</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

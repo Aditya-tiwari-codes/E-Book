@@ -1,0 +1,1022 @@
+---
+title: "First Python Program and Escape Sequences"
+subtitle: "Your First Steps in Python Programming"
+author: "Falconion"
+date: "2027"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-copy: true
+    theme: cosmo
+---
+
+
+# Introduction
+
+In this lesson, we will write our first Python program and learn some important Python concepts:
+
+- Print Statement
+- Return Statement
+- Comments
+- Escape Sequences
+- `sep` and `end` Parameters
+
+These concepts help us display information, organize code, and control how output appears in the terminal.
+
+# 1. Print Statement
+
+## What is a Print Statement?
+
+The `print()` statement is used to display information in the output terminal.
+
+It is one of the first statements you will learn in Python because it helps you see the output of your program.
+
+### Your First Python Program
+
+```python
+print("Hello World")
+```
+
+**Output:**
+
+```text
+Hello World
+```
+
+Congratulations! You have written your first Python program.
+
+### Understanding the Code
+
+Let's understand each part:
+
+| Part | Explanation |
+|---|---|
+| `print()` | Displays information in the terminal. |
+| `"Hello World"` | The text we want to display. |
+| `()` | Parentheses contain the values passed to `print()`. |
+| `""` | Quotation marks define a string. |
+
+### What are Objects in the Print Statement?
+
+In Python, the values or objects passed to the `print()` function are called its arguments.
+
+For example:
+
+```python
+print("Hello World")
+```
+
+Here, `"Hello World"` is the argument passed to `print()`.
+
+You can also print different types of values.
+
+```python
+print("Python Programming")
+print(100)
+print(10.5)
+print(True)
+```
+
+**Output:**
+
+```text
+Python Programming
+100
+10.5
+True
+```
+
+### Printing Multiple Values
+
+You can pass multiple values to a single `print()` statement by separating them with commas.
+
+```python
+print("My name is", "Alex")
+print("My age is", 17)
+print("Python version:", 3.14)
+```
+
+**Output:**
+
+```text
+My name is Alex
+My age is 17
+Python version: 3.14
+```
+
+By default, Python separates multiple arguments with a space.
+
+### Printing Calculations
+
+You can also perform calculations inside the `print()` statement.
+
+```python
+print(10 + 20)
+print(50 - 10)
+print(5 * 4)
+print(100 / 5)
+```
+
+**Output:**
+
+```text
+30
+40
+20
+20.0
+```
+
+Python calculates the expressions before displaying their results.
+
+# 2. Return Statement
+
+## What is a Return Statement?
+
+The `return` statement is used inside a function to send a value back to the place where the function was called.
+
+Unlike `print()`, which displays information in the terminal, `return` provides a value that can be stored in a variable or used in another calculation.
+
+### Basic Example
+
+```python
+def add():
+    return 10 + 20
+
+result = add()
+
+print(result)
+```
+
+**Output:**
+
+```text
+30
+```
+
+### Understanding the Code
+
+1. `def add():` creates a function named `add`.
+2. `return 10 + 20` calculates and sends the value `30` back.
+3. `result = add()` stores the returned value in the variable `result`.
+4. `print(result)` displays the stored value.
+
+## Print vs Return
+
+Let's understand the difference between `print()` and `return`.
+
+| Print Statement | Return Statement |
+|---|---|
+| Displays information in the terminal. | Sends a value back from a function. |
+| Does not directly provide a value for later calculations. | Provides a value that can be stored or reused. |
+| Can be used outside and inside functions. | Used inside functions. |
+| Does not stop the function. | Ends the current function execution when reached. |
+| Returns `None` when its return value is not otherwise specified. | Returns the specified value. |
+
+### Example: Print Inside a Function
+
+```python
+def add():
+    print(10 + 20)
+
+result = add()
+
+print("Stored value:", result)
+```
+
+**Output:**
+
+```text
+30
+Stored value: None
+```
+
+Why does this happen?
+
+The function displays `30`, but it does not return that value. Therefore, `result` receives `None`.
+
+### Example: Return Inside a Function
+
+```python
+def add():
+    return 10 + 20
+
+result = add()
+
+print("Stored value:", result)
+```
+
+**Output:**
+
+```text
+Stored value: 30
+```
+
+This time, the function returns `30`, so the value can be stored in `result`.
+
+### Important Point About Return
+
+When Python reaches a `return` statement, the current function immediately ends. Any statements written after that `return` in the same execution path are not executed.
+
+```python
+def example():
+    return "Python"
+
+    print("This line will not execute")
+
+result = example()
+print(result)
+```
+
+**Output:**
+
+```text
+Python
+```
+
+**Remember:** A function can contain multiple `return` statements, but only the one reached during that particular execution will run.
+
+# 3. Comments
+
+## What are Comments?
+
+Comments are notes written in source code to explain what the code does.
+
+Python ignores comments during normal program execution, so they do not appear in the terminal as output.
+
+The symbol used for a single-line comment in Python is:
+
+```python
+#
+```
+
+### Example of a Single-Line Comment
+
+```python
+# This is my first Python program
+
+print("Hello World")
+```
+
+**Output:**
+
+```text
+Hello World
+```
+
+The line beginning with `#` is ignored by Python.
+
+## Why are Comments Useful?
+
+Comments are useful for:
+
+- Explaining complicated code.
+- Making code easier to understand.
+- Documenting functions and programs.
+- Temporarily disabling code while debugging.
+- Helping other developers understand your code.
+
+## Single-Line Comments
+
+A single-line comment starts with `#`.
+
+```python
+# Store the student's name
+name = "Alex"
+
+# Display the student's name
+print(name)
+```
+
+**Output:**
+
+```text
+Alex
+```
+
+## Multiple-Line Comments
+
+Python does not have a dedicated multiple-line comment symbol.
+
+However, you can write multiple single-line comments by using `#` on each line.
+
+```python
+# This program calculates
+# the sum of two numbers
+# and displays the result
+
+a = 10
+b = 20
+
+print(a + b)
+```
+
+**Output:**
+
+```text
+30
+```
+
+### Using Triple Quotes
+
+You may also see triple quotes (`'''` or `"""`) used for multiple-line notes.
+
+```python
+'''
+This is a multiple-line
+string written using
+triple single quotes.
+'''
+
+print("Hello Python")
+```
+
+**Output:**
+
+```text
+Hello Python
+```
+
+**Important:** Triple quotes create a multiline string, not a normal Python comment. They are commonly used for docstrings when placed at the beginning of a module, function, or class.
+
+## Useful VS Code Shortcuts
+
+| Shortcut | Use |
+|---|---|
+| `Ctrl + /` | Comment or uncomment selected lines. |
+| `Alt + Up Arrow` | Move the selected line or lines upward. |
+| `Alt + Down Arrow` | Move the selected line or lines downward. |
+
+**Try it yourself:** Select multiple lines of Python code and press `Ctrl + /`. VS Code will add or remove comment symbols.
+
+# 4. Escape Sequences
+
+## What are Escape Sequences?
+
+In Python, escape sequences are special character combinations that begin with a backslash (`\`).
+
+They represent special characters that are difficult to type directly into a string, such as newlines, tabs, and quotation marks.
+
+Escape sequences are written inside strings.
+
+## Important Escape Sequences in Python
+
+| Escape Sequence | Description | Example |
+|---|---|---|
+| `\n` | Moves the following text to a new line. | `"Hello\nWorld"` |
+| `\t` | Adds a horizontal tab. | `"Hello\tWorld"` |
+| `\\` | Prints a backslash. | `"C:\\Python"` |
+| `\'` | Prints a single quotation mark. | `'It\'s Python'` |
+| `\"` | Prints a double quotation mark. | `"Say \"Hello\""` |
+| `\r` | Moves the cursor to the beginning of the current line. | `"Hello\rWorld"` |
+| `\b` | Represents a backspace character. | `"ABC\bD"` |
+| `\f` | Represents a form-feed character. | `"Hello\fWorld"` |
+| `\v` | Represents a vertical tab. | `"Hello\vWorld"` |
+| `\a` | Represents the alert character. | `"\a"` |
+| `\xhh` | Represents a character using two hexadecimal digits. | `"\x41"` |
+| `\uhhhh` | Represents a Unicode character using four hexadecimal digits. | `"\u0041"` |
+| `\Uhhhhhhhh` | Represents a Unicode character using eight hexadecimal digits. | `"\U0001F600"` |
+
+Some control characters, such as `\a`, `\b`, `\f`, and `\v`, may not produce a visible effect in every terminal.
+
+## Understanding Escape Sequences with Examples
+
+### 1. New Line (`\n`)
+
+The `\n` escape sequence moves the following text to a new line.
+
+```python
+print("Hello\nWorld")
+```
+
+**Output:**
+
+```text
+Hello
+World
+```
+
+### 2. Horizontal Tab (`\t`)
+
+The `\t` escape sequence adds a horizontal tab between text.
+
+```python
+print("Name\tAge\tCountry")
+print("Alex\t17\tIndia")
+```
+
+**Output:**
+
+```text
+Name    Age     Country
+Alex    17      India
+```
+
+The actual spacing depends on the terminal's tab settings.
+
+### 3. Backslash (`\\`)
+
+Use `\\` when you want to display a backslash in the output.
+
+```python
+print("C:\\Python\\Programs")
+```
+
+**Output:**
+
+```text
+C:\Python\Programs
+```
+
+### 4. Single Quotation Mark (`\'`)
+
+Use `\'` to include a single quotation mark inside a string delimited by single quotes.
+
+```python
+print('It\'s Python')
+```
+
+**Output:**
+
+```text
+It's Python
+```
+
+### 5. Double Quotation Mark (`\"`)
+
+Use `\"` to include double quotation marks inside a string delimited by double quotes.
+
+```python
+print("He said, \"Hello Python!\"")
+```
+
+**Output:**
+
+```text
+He said, "Hello Python!"
+```
+
+### 6. Carriage Return (`\r`)
+
+The `\r` escape sequence moves the cursor to the beginning of the current line.
+
+```python
+print("Hello\rWorld")
+```
+
+**Typical output:**
+
+```text
+World
+```
+
+The exact visible result can depend on how the terminal handles carriage returns.
+
+### 7. Backspace (`\b`)
+
+The `\b` escape sequence represents a backspace character.
+
+```python
+print("ABC\bD")
+```
+
+**Possible output:**
+
+```text
+ABD
+```
+
+The result depends on the terminal's handling of backspace characters.
+
+### 8. Form Feed (`\f`)
+
+The `\f` escape sequence represents a form-feed character.
+
+```python
+print("Hello\fWorld")
+```
+
+Its visible effect depends on the terminal. It is mainly a special control character rather than a normal line-break tool.
+
+### 9. Vertical Tab (`\v`)
+
+The `\v` escape sequence represents a vertical tab.
+
+```python
+print("Hello\vWorld")
+```
+
+Its appearance depends on the terminal.
+
+### 10. Alert (`\a`)
+
+The `\a` escape sequence represents an alert character.
+
+```python
+print("\a")
+```
+
+Some terminals may produce a sound or notification, while others ignore it.
+
+### 11. Hexadecimal Character (`\xhh`)
+
+The `\x` escape sequence represents a character using exactly two hexadecimal digits.
+
+For example, `\x41` represents the letter `A`.
+
+```python
+print("\x41")
+print("\x42")
+print("\x43")
+```
+
+**Output:**
+
+```text
+A
+B
+C
+```
+
+### 12. Unicode Character (`\uhhhh`)
+
+The `\u` escape sequence represents a Unicode character using four hexadecimal digits.
+
+```python
+print("\u0041")
+print("\u0042")
+print("\u263A")
+```
+
+**Output:**
+
+```text
+A
+B
+☺
+```
+
+### 13. Unicode Character (`\Uhhhhhhhh`)
+
+The `\U` escape sequence represents a Unicode character using eight hexadecimal digits.
+
+```python
+print("\U0001F600")
+print("\U0001F602")
+print("\U0001F680")
+```
+
+**Output:**
+
+```text
+😀
+😂
+🚀
+```
+
+## Complete Escape Sequence Demonstration
+
+Let's use several escape sequences in a single program.
+
+```python
+print("Hello\nWorld")
+print("Name:\tAlex")
+print("Location: C:\\Python\\Programs")
+print("Message: \"Welcome to Python\"")
+print('It\'s easy to learn Python')
+print("Hexadecimal: \x41")
+print("Unicode: \u263A")
+print("Emoji: \U0001F600")
+```
+
+**Output:**
+
+```text
+Hello
+World
+Name:   Alex
+Location: C:\Python\Programs
+Message: "Welcome to Python"
+It's easy to learn Python
+Hexadecimal: A
+Unicode: ☺
+Emoji: 😀
+```
+
+**Note:** Escape sequences and comments are optional. You can write and run Python programs without using them. They are useful when you want to control text formatting or make your code easier to understand.
+
+# 5. Print Statement Parameters: `sep` and `end`
+
+The `print()` function provides useful parameters that help control how values appear in the terminal.
+
+Two important parameters are:
+
+- `sep`
+- `end`
+
+## 1. `sep` Parameter
+
+The `sep` parameter specifies the separator placed between multiple values passed to the `print()` function.
+
+By default, its value is a single space (`" "`).
+
+### Example 1: Default Separator
+
+```python
+print("Python", "Java", "C++")
+```
+
+**Output:**
+
+```text
+Python Java C++
+```
+
+### Example 2: Using a Hyphen
+
+```python
+print("Python", "Java", "C++", sep="-")
+```
+
+**Output:**
+
+```text
+Python-Java-C++
+```
+
+### Example 3: Using a Symbol
+
+```python
+print("2026", "12", "23", sep="/")
+```
+
+**Output:**
+
+```text
+2026/12/23
+```
+
+### Example 4: Using Multiple Characters
+
+```python
+print("Python", "Programming", "Language", sep=" -> ")
+```
+
+**Output:**
+
+```text
+Python -> Programming -> Language
+```
+
+## 2. `end` Parameter
+
+The `end` parameter specifies what Python should display at the end of a `print()` statement.
+
+By default, its value is a newline character (`"\n"`). This means each new `print()` statement normally starts on a new line.
+
+### Example 1: Default End
+
+```python
+print("Hello")
+print("World")
+```
+
+**Output:**
+
+```text
+Hello
+World
+```
+
+### Example 2: Using a Space
+
+```python
+print("Hello", end=" ")
+print("World")
+```
+
+**Output:**
+
+```text
+Hello World
+```
+
+### Example 3: Using a Symbol
+
+```python
+print("Python", end=" -> ")
+print("Programming")
+```
+
+**Output:**
+
+```text
+Python -> Programming
+```
+
+### Example 4: Using an Empty String
+
+```python
+print("P", end="")
+print("Y", end="")
+print("T", end="")
+print("H", end="")
+print("O", end="")
+print("N")
+```
+
+**Output:**
+
+```text
+PYTHON
+```
+
+## Difference Between `sep` and `end`
+
+| Parameter | Purpose | Default Value |
+|---|---|---|
+| `sep` | Separates multiple values inside one `print()` statement. | `" "` |
+| `end` | Adds something at the end of a `print()` statement. | `"\n"` |
+
+### Using Both Parameters Together
+
+You can use `sep` and `end` in the same `print()` statement.
+
+```python
+print("Python", "Java", "C++", sep=" | ", end=" --> ")
+print("Programming Languages")
+```
+
+**Output:**
+
+```text
+Python | Java | C++ --> Programming Languages
+```
+
+# 6. Practice Questions
+
+Choose the correct option for each question.
+
+**Q1. Which statement is used to display output in Python?**
+
+A. `input()`
+
+B. `print()`
+
+C. `return`
+
+D. `display()`
+
+**Q2. What is the output of the following code?**
+
+```python
+print("Hello\nWorld")
+```
+
+A. `Hello World`
+
+B. `Hello\nWorld`
+
+C. Hello and World on separate lines
+
+D. Error
+
+**Q3. Which symbol is used for a single-line comment in Python?**
+
+A. `//`
+
+B. `/* */`
+
+C. `#`
+
+D. `--`
+
+**Q4. What does the `return` statement do?**
+
+A. Displays a value in the terminal.
+
+B. Sends a value back from a function.
+
+C. Creates a variable.
+
+D. Imports a module.
+
+**Q5. What happens when Python reaches a `return` statement inside a function?**
+
+A. The entire Python program always stops.
+
+B. The current function execution ends.
+
+C. The function starts again.
+
+D. The terminal closes.
+
+**Q6. Which escape sequence adds a horizontal tab?**
+
+A. `\n`
+
+B. `\t`
+
+C. `\\`
+
+D. `\r`
+
+**Q7. Which escape sequence displays a backslash?**
+
+A. `\\`
+
+B. `\n`
+
+C. `\t`
+
+D. `\b`
+
+**Q8. What is the default value of the `sep` parameter?**
+
+A. `"-"`
+
+B. `""`
+
+C. `" "`
+
+D. `"\n"`
+
+**Q9. What is the default value of the `end` parameter?**
+
+A. `" "`
+
+B. `"\n"`
+
+C. `"-"`
+
+D. `""`
+
+**Q10. Which escape sequence represents a Unicode character using four hexadecimal digits?**
+
+A. `\x`
+
+B. `\U`
+
+C. `\u`
+
+D. `\n`
+
+**Q11. What is the output of this code?**
+
+```python
+print("Python", "Java", sep="-")
+```
+
+A. `Python Java`
+
+B. `Python-Java`
+
+C. `PythonJava`
+
+D. Error
+
+**Q12. What is the output of this code?**
+
+```python
+print("Hello", end=" ")
+print("World")
+```
+
+A. Hello and World on separate lines
+
+B. HelloWorld
+
+C. Hello World
+
+D. Error
+
+# 7. Practical Task — Create Your First Introduction Program
+
+## Objective
+
+Create a Python program that displays a short personal introduction using the concepts learned in this chapter.
+
+### Requirements
+
+Your program should:
+
+1. Store your name in a variable.
+2. Store your age in another variable.
+3. Store your country in another variable.
+4. Display all information using `print()`.
+5. Use `\n` to create new lines.
+6. Use `\t` to format the output.
+7. Use `sep` to separate multiple values.
+8. Use `end` to control the ending of a print statement.
+9. Add comments to explain your code.
+10. Create a function that returns a welcome message and store the returned value in a variable.
+
+### Expected Output
+
+```text
+========== MY INTRODUCTION ==========
+
+Name:       Alex
+Age:        17
+Country:    India
+
+Welcome to my Python journey!
+=====================================
+```
+
+### Instructions
+
+1. Create a folder named `First_Python_Program`.
+2. Create a Python file named `introduction.py`.
+3. Write the program using the requirements above.
+4. Run the file in the VS Code terminal.
+5. Try changing the values and observe the output.
+
+# 8. Solutions
+
+## MCQ Answer Key
+
+| Question | Correct Option |
+|---|---|
+| Q1 | B |
+| Q2 | C |
+| Q3 | C |
+| Q4 | B |
+| Q5 | B |
+| Q6 | B |
+| Q7 | A |
+| Q8 | C |
+| Q9 | B |
+| Q10 | C |
+| Q11 | B |
+| Q12 | C |
+
+## Practical Task Solution
+
+**File: `introduction.py`**
+
+```python
+# Store personal information
+name = "Alex"
+age = 17
+country = "India"
+
+
+# Function to return a welcome message
+def welcome_message():
+    return "Welcome to my Python journey!"
+
+
+# Store the returned value
+message = welcome_message()
+
+
+# Display the introduction
+print("========== MY INTRODUCTION ==========\n")
+
+print("Name:", name, sep="\t")
+print("Age:", age, sep="\t")
+print("Country:", country, sep="\t")
+
+print()
+
+# Display the welcome message
+print(message, end="\n")
+
+print("=====================================")
+```
+
+**Output:**
+
+```text
+========== MY INTRODUCTION ==========
+
+Name:   Alex
+Age:    17
+Country: India
+
+Welcome to my Python journey!
+=====================================
+```
+
+## What Did You Learn?
+
+- `print()` displays information in the terminal.
+- `return` sends a value back from a function.
+- Comments explain code but are ignored as comments during execution.
+- Escape sequences help format strings.
+- `sep` controls the separator between multiple printed values.
+- `end` controls what appears at the end of a print statement.
+
+::: {.callout-tip}
+**Learning Tip:** Do not just copy the solution. Try changing the name, age, country, separators, and welcome message. Experiment with the code to understand how Python behaves.
+:::
+
+# Chapter Summary
+
+In this chapter, you learned how to write your first Python program and control the output displayed in the terminal.
+
+You also learned about comments, return statements, escape sequences, and useful parameters of the `print()` function.
+
+In the next chapter, we will explore variables and data types in Python.

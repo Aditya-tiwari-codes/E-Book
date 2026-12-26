@@ -1,0 +1,90 @@
+---
+title: "Introduction to Programming and Python"
+subtitle: "Python — A Beginner-Friendly Programming Language"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    smooth-scroll: true
+    theme: cosmo
+---
+
+
+
+# What Is Programming?
+
+Programming is the art of writing clear, step-by-step instructions that tell a computer exactly how to solve a problem or automate a task.
+
+There are many programming languages in the world. Some, like Assembly, are closer to the way computers work, while others, like Python, are known for being easier to read and write.
+
+Programming languages are a way for us to communicate instructions to a computer and get it to perform tasks.
+
+In this book, we will learn Python, a programming language known for its simplicity and readability.
+
+Before we dive into the world of programming, let me clear something up: you do not need to worry about missing out on topics. We will cover all the basic topics in this volume.
+
+So, with respect to Guido van Rossum, let's learn Python—which is not a snake, but a programming language!
+
+## 1.1 What Is Python?
+
+Python is a high-level, general-purpose programming language known for its readable syntax and wide range of applications.
+
+Python was created by Dutch programmer Guido van Rossum. Its development began in December 1989, and its first public release was in 1991.
+
+Python is one of the most popular programming languages among beginners because it is beginner-friendly. Its clean and simple syntax can make the learning journey easier and more comfortable.
+
+Programming is a way to communicate instructions to a computer in a structured manner.
+
+### Python Is Used In
+
+- Web development
+- Artificial intelligence
+- Machine learning
+- Data science
+- Automation
+- Software development
+- Cybersecurity education
+
+In programming, there are two common approaches to structuring programs:
+
+1. Procedural programming
+2. Object-oriented programming
+
+# Procedural Programming
+
+Procedural programming means writing a program as a sequence of instructions and functions that perform specific tasks.
+
+# Object-Oriented Programming
+
+The basic idea of object-oriented programming (OOP) in Python is to use classes and objects to represent real-world concepts and organize code.
+
+## A Programming Joke
+
+> Why do programmers prefer dark mode?  
+> Because light attracts bugs.
+
+# The python file extension
+
+To write the python code, rename the file and add ".py" in last of your file name.
+
+## The Story of Dutch Programmer Guido van Rossum
+
+If you are interested in the story, read on. Otherwise, you can move to the next page.
+
+### The Christmas Holiday That Changed Coding Forever
+
+In December 1989, a Dutch programmer named Guido van Rossum was looking for a hobby project to keep his mind busy while his office at the Centrum Wiskunde & Informatica (CWI) was closed for the Christmas holidays.
+
+At the time, developers faced a frustrating choice. Languages like C were fast, but could be difficult and time-consuming to write. Teaching languages like ABC were easier to read, but lacked the power to interact with real operating systems. Guido wanted the best of both worlds: code that was easy to read and powerful enough to get real work done.
+
+During the holiday break, he began working on a new programming language.
+
+When it came time to name his creation, Guido skipped dry, technical acronyms. He was reading scripts from the British comedy group Monty Python's Flying Circus, so he named the language Python—a short, memorable, and playful name.
+
+In February 1991, he shared the first public version of Python with the world. Today, Python is used for everything from beginner-friendly scripts to large-scale software and AI projects.
+
+The takeaway: You do not need a massive team or a grand five-year plan to build something meaningful. Sometimes, you just need curiosity and the courage to start.~
+
+![Guido van Rossum](../images/guido-van-rossum.jpg){fig-align="center" width="300"}
+2

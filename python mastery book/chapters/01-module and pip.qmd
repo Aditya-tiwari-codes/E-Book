@@ -1,0 +1,893 @@
+---
+title: "Python Modules and PIP"
+subtitle: "Organizing, Importing and Managing Python Code"
+---
+
+# 1. Introduction to Modules
+
+A **module** in Python is a file containing Python code, such as variables, functions, and classes, that can be imported and reused in another Python program.
+
+Modules help programmers organize large programs into smaller, manageable files instead of writing everything in a single file.
+
+### Why Do We Use Modules?
+
+- **Code Reusability:** Reuse existing code in multiple programs.
+- **Organization:** Divide large programs into smaller files.
+- **Maintainability:** Make code easier to update and manage.
+- **Readability:** Keep programs clean and structured.
+- **Functionality:** Use existing Python features without implementing everything from scratch.
+
+### Example
+
+Suppose you want to calculate the square of a number.
+
+Without a module:
+
+```python
+number = 5
+square = number ** 2
+
+print(square)
+```
+
+With a module, you can store the calculation in a separate file and reuse it in other programs.
+
+---
+
+# 2. Types of Python Modules
+
+Python modules can generally be classified into three categories:
+
+| Type | Description | Examples |
+|:---|:---|:---|
+| Built-in Modules | Modules provided with Python. | `math`, `os`, `sys`, `random` |
+| User-defined Modules | Modules created by programmers. | `calculator.py`, `student.py` |
+| External Modules | Third-party modules installed separately. | `numpy`, `pandas`, `requests` |
+
+## 2.1 Built-in Modules
+
+Built-in modules are modules provided as part of Python's standard library. They offer ready-made functionality for common programming tasks.
+
+Examples:
+
+- `math` – Mathematical operations.
+- `random` – Generate random values.
+- `os` – Interact with the operating system.
+- `sys` – Access Python interpreter-related functionality.
+- `datetime` – Work with dates and times.
+- `json` – Work with JSON data.
+- `statistics` – Perform statistical calculations.
+
+### Example: math Module
+
+```python
+import math
+
+print(math.sqrt(25))
+print(math.factorial(5))
+print(math.pi)
+```
+
+**Output:**
+
+```text
+5.0
+120
+3.141592653589793
+```
+
+Here:
+
+- `sqrt()` calculates the square root.
+- `factorial()` calculates the factorial.
+- `pi` provides the mathematical constant π.
+
+## 2.2 User-defined Modules
+
+User-defined modules are Python files created by programmers to store their own functions, variables, and classes.
+
+For example, create two files in the same folder:
+
+**File 1: calculator.py**
+
+```python
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+```
+
+**File 2: main.py**
+
+```python
+import calculator
+
+print(calculator.add(10, 5))
+print(calculator.subtract(10, 5))
+print(calculator.multiply(10, 5))
+```
+
+**Output:**
+
+```text
+15
+5
+50
+```
+
+The `calculator.py` file works as a user-defined module that can be imported into `main.py`.
+
+## 2.3 External Modules
+
+External modules are developed and distributed separately from Python's standard library.
+
+They are commonly installed using PIP.
+
+Examples:
+
+| Module | Purpose |
+|:---|:---|
+| NumPy | Numerical computing |
+| Pandas | Data analysis and manipulation |
+| Matplotlib | Data visualization |
+| Requests | HTTP requests |
+| OpenCV | Image and video processing |
+| Pygame | Game development |
+| Flask | Web development |
+| Django | Web application development |
+
+These modules provide additional functionality that can be used in Python projects.
+
+---
+
+# 3. Creating Custom Modules
+
+You can create your own modules by writing Python code in a `.py` file.
+
+### Step 1: Create a Module
+
+Create a file named `greetings.py`.
+
+```python
+def welcome(name):
+    print(f"Welcome, {name}!")
+
+def goodbye(name):
+    print(f"Goodbye, {name}!")
+```
+
+### Step 2: Import the Module
+
+Create another file named `main.py`.
+
+```python
+import greetings
+
+greetings.welcome("Python")
+greetings.goodbye("Python")
+```
+
+**Output:**
+
+```text
+Welcome, Python!
+Goodbye, Python!
+```
+
+### Folder Structure
+
+```text
+MyProject/
+│
+├── main.py
+└── greetings.py
+```
+
+**Explanation:**
+
+- `greetings.py` contains reusable functions.
+- `main.py` imports and executes those functions.
+- Both files are stored in the same directory.
+
+---
+
+# 4. Importing Modules in Python
+
+The `import` statement allows you to access the functionality of another module.
+
+Python provides different ways to import modules.
+
+## 4.1 Import the Entire Module
+
+Syntax:
+
+```python
+import module_name
+```
+
+Example:
+
+```python
+import math
+
+print(math.sqrt(64))
+print(math.pi)
+```
+
+Output:
+
+```text
+8.0
+3.141592653589793
+```
+
+You access module members using the dot (`.`) operator.
+
+## 4.2 Import Specific Members
+
+You can import only the functions or variables you need.
+
+Syntax:
+
+```python
+from module_name import member_name
+```
+
+Example:
+
+```python
+from math import sqrt, pi
+
+print(sqrt(64))
+print(pi)
+```
+
+You do not need to write `math.` before the imported members.
+
+## 4.3 Import with an Alias
+
+An alias gives a module or imported member a shorter or different name.
+
+Syntax:
+
+```python
+import module_name as alias
+```
+
+Example:
+
+```python
+import math as m
+
+print(m.sqrt(100))
+print(m.pi)
+```
+
+You can also assign aliases to specific members:
+
+```python
+from math import factorial as fact
+
+print(fact(5))
+```
+
+## 4.4 Import All Members
+
+You can import all public members from a module using `*`.
+
+Syntax:
+
+```python
+from module_name import *
+```
+
+Example:
+
+```python
+from math import *
+
+print(sqrt(25))
+print(factorial(5))
+```
+
+**Note:** Wildcard imports are generally discouraged in larger projects because they can create naming conflicts and make it difficult to identify where a name came from.
+
+## Comparison of Import Methods
+
+| Method | Example |
+|:---|:---|
+| Entire module | `import math` |
+| Specific member | `from math import sqrt` |
+| Module alias | `import math as m` |
+| Member alias | `from math import sqrt as s` |
+| All public members | `from math import *` |
+
+---
+
+# 5. Introduction to PIP
+
+**PIP (Package Installer for Python)** is the standard package-management tool used to install and manage Python packages from package repositories such as PyPI.
+
+PyPI stands for **Python Package Index**. It is an online repository where developers publish Python packages.
+
+Official website: https://pypi.org/
+
+PIP helps you:
+
+- Install external packages.
+- Uninstall packages.
+- Upgrade existing packages.
+- Check installed packages.
+- Manage project dependencies.
+
+### Check PIP Installation
+
+Open your terminal or command prompt.
+
+```bash
+pip --version
+```
+
+You may also use:
+
+```bash
+python -m pip --version
+```
+
+Example output:
+
+```text
+pip 25.x from ... (python 3.x)
+```
+
+The exact version and path depend on your installation.
+
+---
+
+# 6. Installing External Packages
+
+You can install external Python packages using PIP.
+
+Syntax:
+
+```bash
+pip install package_name
+```
+
+### Example: Installing NumPy
+
+```bash
+pip install numpy
+```
+
+PIP downloads and installs the package and its required dependencies.
+
+### Install Multiple Packages
+
+```bash
+pip install numpy pandas matplotlib
+```
+
+### Install a Specific Version
+
+```bash
+pip install numpy==2.3.0
+```
+
+Here, `==` specifies the exact package version.
+
+### Install a Minimum Version
+
+```bash
+pip install "numpy>=2.0"
+```
+
+This requests NumPy version 2.0 or newer, subject to available compatible releases.
+
+### Import the Installed Package
+
+```python
+import numpy as np
+
+numbers = np.array([10, 20, 30, 40])
+
+print(numbers)
+print(numbers.mean())
+```
+
+Output:
+
+```text
+[10 20 30 40]
+25.0
+```
+
+**Important:** The installation name and import name are not always identical. For example, you install `scikit-learn` but import it using `sklearn`.
+
+---
+
+# 7. Uninstalling Packages
+
+PIP allows you to remove packages that are no longer required.
+
+Syntax:
+
+```bash
+pip uninstall package_name
+```
+
+Example:
+
+```bash
+pip uninstall numpy
+```
+
+PIP asks for confirmation before uninstalling the package.
+
+You can use `-y` to automatically confirm:
+
+```bash
+pip uninstall numpy -y
+```
+
+---
+
+# 8. Updating Packages
+
+You can upgrade an installed package to a newer compatible release.
+
+Syntax:
+
+```bash
+pip install --upgrade package_name
+```
+
+Example:
+
+```bash
+pip install --upgrade numpy
+```
+
+You can also use the shorter option:
+
+```bash
+pip install -U numpy
+```
+
+To update PIP itself:
+
+```bash
+python -m pip install --upgrade pip
+```
+
+---
+
+# 9. Listing Installed Packages
+
+PIP provides commands to inspect the packages installed in your Python environment.
+
+### List All Installed Packages
+
+```bash
+pip list
+```
+
+Example output:
+
+```text
+Package        Version
+-------------- -------
+numpy          2.x
+pandas         2.x
+requests       2.x
+```
+
+The versions shown above are illustrative.
+
+### Display Package Information
+
+```bash
+pip show numpy
+```
+
+This displays information such as:
+
+- Package name
+- Version
+- Summary
+- Installation location
+- Dependencies
+
+### Check Outdated Packages
+
+```bash
+pip list --outdated
+```
+
+This lists packages for which newer versions are available.
+
+### Check Dependency Compatibility
+
+```bash
+pip check
+```
+
+This checks whether installed packages have compatible dependencies.
+
+---
+
+# 10. Requirements.txt
+
+`requirements.txt` is a text file used to record the dependencies required by a Python project.
+
+It helps other developers install the same project dependencies without manually installing each package.
+
+### Step 1: Create requirements.txt
+
+Example:
+
+```text
+numpy
+pandas
+matplotlib
+requests
+```
+
+You can also specify versions:
+
+```text
+numpy==2.3.0
+pandas>=2.0
+requests>=2.30
+```
+
+### Step 2: Install All Dependencies
+
+Run the following command in the terminal:
+
+```bash
+pip install -r requirements.txt
+```
+
+PIP reads the file and installs the listed packages.
+
+### Step 3: Generate requirements.txt Automatically
+
+You can generate a list of installed packages using:
+
+```bash
+pip freeze > requirements.txt
+```
+
+This records the installed package versions in the current Python environment.
+
+To display the contents:
+
+```bash
+pip freeze
+```
+
+**Difference:**
+
+| Command | Purpose |
+|:---|:---|
+| `pip list` | Displays installed packages in a readable format. |
+| `pip freeze` | Displays installed packages in requirements-file format. |
+| `pip freeze > requirements.txt` | Saves package versions into a file. |
+| `pip install -r requirements.txt` | Installs dependencies from the file. |
+
+---
+
+
+
+---
+
+# 12. Module vs Package vs Library
+
+These three terms are related but have different meanings.
+
+| Term | Meaning | Example |
+|:---|:---|:---|
+| Module | A Python file containing reusable code. | `math.py`, `calculator.py` |
+| Package | A way of organizing related Python modules into a directory structure. | `email`, `numpy` |
+| Library | A broader collection of reusable code and functionality. | NumPy, Pandas, Matplotlib |
+
+
+
+# Chapter Summary
+
+- Modules allow you to organize and reuse Python code.
+- Python supports built-in, user-defined, and external modules.
+- The `import` statement allows you to access module functionality.
+- PIP installs and manages external Python packages.
+- PyPI is the online repository for Python packages.
+- `requirements.txt` records project dependencies.
+- Virtual environments isolate dependencies between projects.
+- Packages organize related modules into directories.
+- `__name__` and `sys.path` help control and understand module execution and importing.
+
+Having problem in import the module and packages, don't worry we will learn twice in volume 3, where we discuss more about python modules.
+
+It is a simple explaination for module.
+
+You can also copy the code and try it in terminal of vs code.
+
+Open the vs code terminal by ctrl + shift + ~ 
+
+
+---
+
+# Practice Questions
+
+Test your understanding of Python Modules and PIP.
+
+## Part 1: Multiple Choice Questions (MCQs)
+
+**Q1. What is a Python module?**
+
+- A) A Python compiler
+- B) A Python file containing reusable code
+- C) A database
+- D) A programming language
+
+**Q2. Which statement is used to import a module?**
+
+- A) `include`
+- B) `using`
+- C) `import`
+- D) `require`
+
+**Q3. Which of the following is a Python standard library module?**
+
+- A) NumPy
+- B) Pandas
+- C) Requests
+- D) Math
+
+**Q4. Which command is used to install an external package?**
+
+- A) `python install numpy`
+- B) `python -m pip install numpy`
+- C) `python get numpy`
+- D) `python import numpy`
+
+**Q5. What is the purpose of PIP?**
+
+- A) To execute Python programs
+- B) To create Python variables
+- C) To install and manage Python packages
+- D) To debug Python code
+
+**Q6. Which command displays installed packages?**
+
+- A) `python -m pip show`
+- B) `python -m pip list`
+- C) `python -m pip remove`
+- D) `python -m pip update`
+
+**Q7. What does `requirements.txt` contain?**
+
+- A) Python source code
+- B) Project dependencies
+- C) Only comments
+- D) Images and files
+
+**Q8. Which command creates a virtual environment?**
+
+- A) `python -m venv myenv`
+- B) `python -m pip myenv`
+- C) `python create myenv`
+- D) `python -m environment`
+
+**Q9. What is the purpose of `__name__ == "__main__"`?**
+
+- A) To install a module
+- B) To delete a module
+- C) To check whether a file is running directly
+- D) To create a package
+
+**Q10. Which statement imports only the `sqrt` function from the math module?**
+
+- A) `import math.sqrt`
+- B) `from math import sqrt`
+- C) `include sqrt`
+- D) `math import sqrt`
+
+---
+
+## Part 2: Practical Task — Create Your Own Python Module
+
+Now let's perform a small practical task to understand how modules work in real programming.
+
+<badge color="success">Beginner Level</badge>
+
+### Task: Create a Simple Calculator Module
+
+**Objective:** Create your own Python module, import it into another Python file, use its functions, and finally delete the custom module.
+
+### Step 1: Create a Project Folder
+
+Create a folder named:
+
+`Module_Practice`
+
+Open this folder in VS Code.
+
+### Step 2: Create a Custom Module
+
+Inside the folder, create a Python file named:
+
+`calculator.py`
+
+Your module should contain three functions:
+
+1. `add(a, b)` — Add two numbers.
+2. `subtract(a, b)` — Subtract two numbers.
+3. `multiply(a, b)` — Multiply two numbers.
+
+**Your Task:** Write the code for all three functions.
+
+### Step 3: Create the Main Python File
+
+Create another file named:
+
+`main.py`
+
+Import your `calculator` module and call all three functions.
+
+Use the following values:
+
+- First number = 20
+- Second number = 10
+
+Display the results using `print()`.
+
+### Step 4: Run Your Program
+
+Open the VS Code terminal and execute:
+
+```bash
+python main.py
+```
+
+Your output should look like this:
+
+```text
+Addition: 30
+Subtraction: 10
+Multiplication: 200
+```
+
+### Step 5: Delete Your Custom Module
+
+After successfully running your program:
+
+1. Close the running Python program.
+2. Open the `Module_Practice` folder.
+3. Delete the `calculator.py` file.
+4. Keep `main.py` in the folder.
+
+**Question:** Will `main.py` work if you execute it again after deleting `calculator.py`?
+
+Think about the answer before checking the solution.
+
+---
+
+## Part 3: Solutions
+
+Try to complete the questions and practical task yourself before checking the solutions.
+
+### MCQ Answer Key
+
+| Question | Correct Option | Answer |
+|:---:|:---:|:---|
+| Q1 | B | A Python file containing reusable code |
+| Q2 | C | `import` |
+| Q3 | D | Math |
+| Q4 | B | `python -m pip install numpy` |
+| Q5 | C | Install and manage Python packages |
+| Q6 | B | `python -m pip list` |
+| Q7 | B | Project dependencies |
+| Q8 | A | `python -m venv myenv` |
+| Q9 | C | Check whether a file is running directly |
+| Q10 | B | `from math import sqrt` |
+
+### Practical Task Solution
+
+**Step 1: calculator.py**
+
+Create the following code in `calculator.py`:
+
+```python
+# Addition
+def add(a, b):
+    return a + b
+
+# Subtraction
+def subtract(a, b):
+    return a - b
+
+# Multiplication
+def multiply(a, b):
+    return a * b
+```
+
+**Step 2: main.py**
+
+Import the custom module and use its functions.
+
+```python
+# Import custom module
+import calculator
+
+# Define numbers
+num1 = 20
+num2 = 10
+
+# Perform calculations
+print("Addition:", calculator.add(num1, num2))
+
+print("Subtraction:", calculator.subtract(num1, num2))
+
+print("Multiplication:", calculator.multiply(num1, num2))
+```
+
+**Step 3: Output**
+
+```text
+Addition: 30
+Subtraction: 10
+Multiplication: 200
+```
+
+**Step 4: Delete calculator.py**
+
+Delete `calculator.py` from the project folder.
+
+Your folder will now look like this:
+
+```text
+Module_Practice/
+│
+└── main.py
+```
+
+**Step 5: What Happens After Deleting the Module?**
+
+If you execute `main.py` again, Python will generate a `ModuleNotFoundError` because the `calculator` module can no longer be found.
+
+This happens because `main.py` still contains:
+
+```python
+import calculator
+```
+
+Python needs the module file to import it.
+
+**Important:** Deleting a `.py` module file does not automatically remove its previously imported functionality from a Python process that is already running. The import failure occurs when a fresh execution tries to import the deleted module.
+
+You can also remove the generated `__pycache__` folder if one exists, but it is not necessary for this task.
+
+---
+
+::: {.callout-tip}
+## What You Learned
+
+- How to create a custom Python module.
+- How to define reusable functions inside a module.
+- How to import a custom module into another Python file.
+- How to access module functions using the dot (`.`) operator.
+- How deleting a module affects programs that depend on it.
+:::
+
+**Congratulations!** You have created, imported, used and deleted your first custom Python module.
+
+
+
+::: {.callout-tip}
+**Next Chapter:** First programme of your python journey
+:::

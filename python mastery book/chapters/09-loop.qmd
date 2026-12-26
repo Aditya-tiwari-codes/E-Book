@@ -1,0 +1,602 @@
+---
+title: "Python Loops"
+subtitle: "For Loop, While Loop and Do-While Concept"
+
+---
+
+# Introduction to Loops
+
+Sometimes a programmer wants to execute a group of statements a certain number of times. Writing the same statements repeatedly is time-consuming. This problem can be solved using **Loops**.
+
+A **Loop** is a control flow statement that executes a block of code repeatedly until a specified condition is satisfied or the sequence is completed.
+
+## Why do we use loops?
+
+- To execute a statement multiple times.
+- To reduce repetitive code.
+- To iterate over sequences such as strings, lists, tuples, sets, and dictionaries.
+- To automate repetitive tasks.
+
+## Types of Loops in Python
+
+| Loop | Description |
+|:--|:--|
+| `for` loop | Iterates over the items of an iterable object. |
+| `while` loop | Executes statements while a condition is `True`. |
+| Do-while loop | Not directly available in Python. Similar behaviour can be implemented using `while`. |
+
+# 1. For Loop
+
+A **for loop** can iterate over a sequence or iterable object in Python.
+
+Iterating over a sequence means accessing its elements one by one.
+
+Examples of iterable objects:
+
+- String
+- List
+- Tuple
+- Set
+- Dictionary
+- Range
+
+## Syntax of For Loop
+
+```python
+for variable in iterable:
+    # Code to execute
+```
+
+**Working:**
+
+1. The loop takes an item from the iterable.
+2. The item is assigned to the loop variable.
+3. The statements inside the loop are executed.
+4. The process continues until all items have been visited.
+
+## Example 1: Iterating over a String
+
+```python
+for character in "Python":
+    print(character)
+```
+
+**Terminal Output:**
+
+```text
+P
+y
+t
+h
+o
+n
+```
+
+## Example 2: Iterating over a List
+
+```python
+fruits = ["Apple", "Mango", "Banana"]
+
+for fruit in fruits:
+    print(fruit)
+```
+
+**Terminal Output:**
+
+```text
+Apple
+Mango
+Banana
+```
+
+## Methods of For Loop
+
+| Method | Description | Syntax |
+|:--|:--|:--|
+| Direct iteration | Accesses each item of an iterable. | `for item in iterable:` |
+| Using `range(stop)` | Generates numbers from 0 to stop - 1. | `range(5)` |
+| Using `range(start, stop)` | Generates numbers from start to stop - 1. | `range(2, 6)` |
+| Using `range(start, stop, step)` | Generates numbers with a specified step. | `range(1, 10, 2)` |
+| Using `enumerate()` | Provides both index and item. | `enumerate(iterable)` |
+| Nested for loop | A for loop inside another for loop. | `for x in data:` |
+
+# 2. Range Function
+
+The **`range()`** function generates a sequence of integers. It is commonly used with a `for` loop to execute statements a specific number of times.
+
+**Important:** The last value, called the `stop` value, is excluded from the generated sequence.
+
+For example, `range(5)` generates numbers from 0 to 4, not 0 to 5.
+
+## Methods of Range Function
+
+| Method | Description | Example | Output |
+|:--|:--|:--|:--|
+| `range(X)` | Starts from 0 and ends before X. | `range(5)` | `0, 1, 2, 3, 4` |
+| `range(X, Y)` | Starts from X and ends before Y. | `range(2, 6)` | `2, 3, 4, 5` |
+| `range(X, Y, Z)` | Starts from X and increases by Z until Y is reached or passed. | `range(1, 10, 2)` | `1, 3, 5, 7, 9` |
+
+## Method 1: range(X)
+
+```python
+for number in range(5):
+    print(number)
+```
+
+**Terminal Output:**
+
+```text
+0
+1
+2
+3
+4
+```
+
+## Method 2: range(X, Y)
+
+```python
+for number in range(2, 6):
+    print(number)
+```
+
+**Terminal Output:**
+
+```text
+2
+3
+4
+5
+```
+
+## Method 3: range(X, Y, Z)
+
+```python
+for number in range(1, 10, 2):
+    print(number)
+```
+
+**Terminal Output:**
+
+```text
+1
+3
+5
+7
+9
+```
+
+## Method 4: Decreasing Range
+
+A negative step can be used to generate numbers in decreasing order.
+
+```python
+for number in range(5, 0, -1):
+    print(number)
+```
+
+**Terminal Output:**
+
+```text
+5
+4
+3
+2
+1
+```
+
+**Remember:** If you want to include a particular final number in a range with a step of 1, use a stop value one greater than that number.
+
+# 3. While Loop
+
+A **while loop** executes a block of statements as long as the given condition is `True`.
+
+As soon as the condition becomes `False`, the interpreter comes out of the while loop.
+
+## Syntax of While Loop
+
+```python
+while condition:
+    # Code to execute
+```
+
+## Example 1: Increasing Loop
+
+The `<` operator can be used to execute an increasing loop.
+
+```python
+number = 1
+
+while number < 5:
+    print(number)
+    number += 1
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+4
+```
+
+## Example 2: Decreasing Loop
+
+The `>` operator can be used to execute a decreasing loop.
+
+```python
+number = 5
+
+while number > 0:
+    print(number)
+    number -= 1
+```
+
+**Terminal Output:**
+
+```text
+5
+4
+3
+2
+1
+```
+
+## Methods and Common Patterns of While Loop
+
+| Method | Description | Example Condition |
+|:--|:--|:--|
+| Increasing loop | Increases a variable until the condition becomes false. | `number < 5` |
+| Decreasing loop | Decreases a variable until the condition becomes false. | `number > 0` |
+| Condition-based loop | Runs while a particular condition is true. | `choice != "exit"` |
+| Sentinel-controlled loop | Stops when a special value is entered. | `value != "stop"` |
+| Nested while loop | A while loop inside another while loop. | Inner and outer conditions |
+
+## Example 3: Sentinel-Controlled Loop
+
+```python
+command = ""
+
+while command != "exit":
+    command = input("Enter a command: ")
+    print("You entered:", command)
+```
+
+**Sample Terminal Output:**
+
+```text
+Enter a command: hello
+You entered: hello
+Enter a command: python
+You entered: python
+Enter a command: exit
+You entered: exit
+```
+
+**Important:** Always update the variable used in a while loop condition when necessary. Otherwise, the loop may become an infinite loop.
+
+# 4. Else with While Loop
+
+Python allows the use of an **else statement** with a while loop.
+
+When the while loop terminates normally because its condition becomes `False`, the else block executes.
+
+However, if the loop terminates using the `break` statement, the else block does not execute.
+
+## Syntax
+
+```python
+while condition:
+    # Code to execute
+else:
+    # Code to execute after normal loop completion
+```
+
+## Example 1: Else with While Loop
+
+```python
+number = 1
+
+while number <= 3:
+    print(number)
+    number += 1
+else:
+    print("Loop completed")
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+Loop completed
+```
+
+## Example 2: Else with Break
+
+```python
+number = 1
+
+while number <= 5:
+    if number == 3:
+        break
+
+    print(number)
+    number += 1
+else:
+    print("Loop completed")
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+```
+
+**Important:** The else block is skipped because the loop was terminated using `break`.
+
+# 5. Do-While Loop in Python
+
+A **Do-While loop** does not exist as a built-in loop in Python. It is available in some other programming languages, such as C.
+
+A do-while loop executes its block of code **at least once before checking the termination condition**.
+
+## Structure of Do-While Loop in C
+
+```c
+do {
+    // Loop body
+} while (condition);
+```
+
+## Simulating Do-While Loop in Python
+
+We can simulate do-while behaviour using `while True` and the `break` statement.
+
+```python
+while True:
+    number = int(input("Enter a number: "))
+
+    print("You entered:", number)
+
+    if number == 0:
+        break
+```
+
+**Sample Terminal Output:**
+
+```text
+Enter a number: 5
+You entered: 5
+Enter a number: 8
+You entered: 8
+Enter a number: 0
+You entered: 0
+```
+
+**Explanation:**
+
+- `while True` starts the loop.
+- The statements inside the loop execute first.
+- The condition is checked using `if`.
+- If the entered number is 0, `break` terminates the loop.
+
+# 6. Important Loop Control Statements
+
+Python provides special statements to control the execution of loops.
+
+| Statement | Description |
+|:--|:--|
+| `break` | Terminates the nearest loop immediately. |
+| `continue` | Skips the remaining statements of the current iteration. |
+| `pass` | Does nothing and works as a placeholder. |
+
+## Method 1: Break Statement
+
+The **`break`** statement immediately terminates the loop.
+
+```python
+for number in range(1, 6):
+    if number == 4:
+        break
+
+    print(number)
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+3
+```
+
+## Method 2: Continue Statement
+
+The **`continue`** statement skips the current iteration and moves to the next iteration.
+
+```python
+for number in range(1, 6):
+    if number == 3:
+        continue
+
+    print(number)
+```
+
+**Terminal Output:**
+
+```text
+1
+2
+4
+5
+```
+
+## Method 3: Pass Statement
+
+The **`pass`** statement does nothing. It is generally used as a placeholder when a statement is required syntactically but the code is not written yet.
+
+```python
+for number in range(1, 4):
+    pass
+
+print("Loop finished")
+```
+
+**Terminal Output:**
+
+```text
+Loop finished
+```
+
+# 7. Summary
+
+- A **loop** is used to execute a group of statements repeatedly.
+- Python provides two main loops: **for loop** and **while loop**.
+- A **for loop** iterates over iterable objects such as strings, lists, tuples, sets, and dictionaries.
+- The **range()** function generates a sequence of integers.
+- `range(X)` starts from 0 and stops before X.
+- `range(X, Y)` starts from X and stops before Y.
+- `range(X, Y, Z)` uses Z as the step value.
+- A **while loop** executes as long as its condition is `True`.
+- The `<` operator is commonly used in increasing loops, while `>` is commonly used in decreasing loops.
+- The **else block** of a while loop executes after normal completion.
+- Python does not have a built-in **do-while loop**.
+- Do-while behaviour can be simulated using `while True` and `break`.
+- The **break** statement terminates a loop.
+- The **continue** statement skips the current iteration.
+- The **pass** statement acts as a placeholder.
+
+# 8. Multiple Choice Questions (MCQs)
+
+Choose the correct option.
+
+**Q1. Which loop is commonly used to iterate over a string?**
+
+A. `if`  
+B. `for`  
+C. `class`  
+D. `def`
+
+**Q2. What does `range(5)` generate?**
+
+A. `1, 2, 3, 4, 5`  
+B. `0, 1, 2, 3, 4`  
+C. `0, 1, 2, 3, 4, 5`  
+D. `5, 4, 3, 2, 1`
+
+**Q3. Which value is excluded in `range(2, 7)`?**
+
+A. 2  
+B. 3  
+C. 6  
+D. 7
+
+**Q4. Which loop executes while its condition is True?**
+
+A. `while`  
+B. `if`  
+C. `match`  
+D. `try`
+
+**Q5. Which statement immediately terminates a loop?**
+
+A. `skip`  
+B. `pass`  
+C. `break`  
+D. `continue`
+
+**Q6. Which statement skips the current iteration?**
+
+A. `break`  
+B. `continue`  
+C. `stop`  
+D. `exit`
+
+**Q7. Does Python have a built-in do-while loop?**
+
+A. Yes  
+B. No  
+C. Only in functions  
+D. Only in classes
+
+**Q8. When does the else block of a while loop execute?**
+
+A. When break runs  
+B. When the loop condition becomes False through normal completion  
+C. Before the loop starts  
+D. After every iteration
+
+**Q9. What is the output of the following code?**
+
+```python
+for x in range(1, 4):
+    print(x)
+```
+
+A. 0, 1, 2, 3  
+B. 1, 2, 3  
+C. 1, 2, 3, 4  
+D. 0, 1, 2
+
+**Q10. Which keyword is used as a placeholder that performs no operation?**
+
+A. `empty`  
+B. `skip`  
+C. `pass`  
+D. `null`
+
+## MCQ Answers
+
+| Question | Correct Option | Answer |
+|:--|:--:|:--|
+| Q1 | B | `for` |
+| Q2 | B | `0, 1, 2, 3, 4` |
+| Q3 | D | 7 |
+| Q4 | A | `while` |
+| Q5 | C | `break` |
+| Q6 | B | `continue` |
+| Q7 | B | No |
+| Q8 | B | Normal completion when condition becomes False |
+| Q9 | B | `1, 2, 3` |
+| Q10 | C | `pass` |
+
+# 9. Practice Questions — Strings and Loops
+
+Solve the following questions using Python loops. Try to write the code yourself before checking any solution.
+
+## Beginner Level
+
+1. Take a string from the user and print each character on a separate line using a for loop.
+2. Count the total number of characters in a string without using `len()`.
+3. Count the number of vowels (`a`, `e`, `i`, `o`, `u`) in a string.
+4. Print a string in reverse order using a loop.
+5. Count how many times the letter `a` appears in a string.
+6. Print only the uppercase letters from a string.
+7. Print only the digits present in a string.
+
+## Intermediate Level
+
+8. Count uppercase letters, lowercase letters, digits, and spaces in a string.
+9. Create a new string containing only the vowels from the original string.
+10. Create a new string after removing all spaces from the original string.
+11. Check whether a string is a palindrome using a loop.
+12. Find the frequency of a particular character in a string.
+13. Print the index and character of every character using `enumerate()`.
+14. Replace every vowel in a string with `*` by building a new string.
+
+## Advanced Level
+
+15. Find the first character in a string that does not repeat.
+16. Find the character that occurs most frequently in a string.
+17. Remove duplicate characters while keeping their original order.
+18. Check whether two strings are anagrams using loops.
+19. Find all positions where a given substring starts in a string.
+20. Build a character-frequency dictionary without using `collections.Counter`.
+
+---
+
+**End of Chapter — Python Loops**

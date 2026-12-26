@@ -1,0 +1,724 @@
+---
+title: "Conditional Statements in Python"
+subtitle: "If, If-Else, If-Elif-Else and Nested Conditions — Basic to Advanced"
+
+---
+
+# Conditional Statements in Python
+
+## What are Conditional Statements?
+
+Sometimes programmers need to check whether a particular expression or condition evaluates to **True or False**.
+
+Based on the result:
+
+- If the expression is **True**, one block of code is executed.
+- If the expression is **False**, another block of code may be executed.
+
+**Conditional statements** allow a program to make decisions based on specific conditions.
+
+### Example
+
+```python
+age = 18
+
+if age >= 18:
+    print("You are eligible.")
+else:
+    print("You are not eligible.")
+```
+
+**Output (Terminal):**
+
+```text
+You are eligible.
+```
+
+## Types of Conditional Statements
+
+Based on their functionality, conditional statements are classified into the following types:
+
+1. **if statement**
+2. **if-else statement**
+3. **if-elif-else statement**
+4. **Nested if-else statement**
+
+## Indentation in Python
+
+**Indentation** refers to the spaces at the beginning of a code line.
+
+In Python, indentation is used to define a block of code under conditional statements, loops, functions, etc.
+
+Indentation can be performed using:
+
+- **Tab button:** Inserts a tab indentation.
+- **Four spaces:** The recommended standard in Python.
+
+**Important:** Python uses indentation to identify which statements belong to a particular block. Incorrect indentation can cause an `IndentationError`.
+
+### Example
+
+```python
+age = 20
+
+if age >= 18:
+    print("Adult")
+    print("Eligible")
+```
+
+**Output (Terminal):**
+
+```text
+Adult
+Eligible
+```
+
+# 1. If Statement
+
+## What is an If Statement?
+
+The **if statement** executes a block of code only when the given condition evaluates to **True**.
+
+If the condition is False, the code inside the if block is skipped.
+
+### Syntax
+
+```python
+if condition:
+    code
+```
+
+### Example
+
+```python
+number = 10
+
+if number > 5:
+    print("Number is greater than 5")
+```
+
+**Output (Terminal):**
+
+```text
+Number is greater than 5
+```
+
+### Example 2: False Condition
+
+```python
+number = 3
+
+if number > 5:
+    print("Number is greater than 5")
+
+print("Program Ended")
+```
+
+**Output (Terminal):**
+
+```text
+Program Ended
+```
+
+**Important Points:**
+
+- The `if` keyword is used to check a condition.
+- The condition must evaluate to True or False.
+- A colon (`:`) is compulsory after the condition.
+- The code inside the if statement must be indented.
+- If the condition is False, the if block does not execute.
+
+# 2. If-Else Statement
+
+## What is an If-Else Statement?
+
+The **if-else statement** is used when a programmer wants to execute one block of code if the condition is True and another block if the condition is False.
+
+- If the condition is **True**, the if block executes.
+- If the condition is **False**, the else block executes.
+
+### Syntax
+
+```python
+if condition:
+    code
+else:
+    code
+```
+
+### Example
+
+```python
+number = 7
+
+if number % 2 == 0:
+    print("Even Number")
+else:
+    print("Odd Number")
+```
+
+**Output (Terminal):**
+
+```text
+Odd Number
+```
+
+### Example 2: Checking Age
+
+```python
+age = 16
+
+if age >= 18:
+    print("You are an adult.")
+else:
+    print("You are a minor.")
+```
+
+**Output (Terminal):**
+
+```text
+You are a minor.
+```
+
+**Important Points:**
+
+- The `else` statement does not have a condition.
+- The else block executes when the if condition is False.
+- Only one of the two blocks executes.
+- The colon (`:`) and proper indentation are compulsory.
+
+# 3. If-Elif-Else Statement
+
+## What is an If-Elif-Else Statement?
+
+The **if-elif-else statement** is used when a programmer needs to check multiple conditions.
+
+- First, Python checks the `if` condition.
+- If it is False, Python checks the `elif` condition.
+- This process continues until a condition becomes True.
+- If all conditions are False, the `else` block executes.
+
+**Note:** `elif` stands for Else If.
+
+### Syntax
+
+```python
+if condition:
+    code
+
+elif condition:
+    code
+
+else:
+    code
+```
+
+### Example 1: Checking Marks
+
+```python
+marks = 85
+
+if marks >= 90:
+    print("Grade A+")
+
+elif marks >= 80:
+    print("Grade A")
+
+elif marks >= 70:
+    print("Grade B")
+
+elif marks >= 60:
+    print("Grade C")
+
+else:
+    print("Grade D")
+```
+
+**Output (Terminal):**
+
+```text
+Grade A
+```
+
+### Example 2: Checking Positive, Negative or Zero
+
+```python
+number = -5
+
+if number > 0:
+    print("Positive Number")
+
+elif number < 0:
+    print("Negative Number")
+
+else:
+    print("Zero")
+```
+
+**Output (Terminal):**
+
+```text
+Negative Number
+```
+
+**Important Points:**
+
+- `elif` is used to check additional conditions.
+- You can use multiple `elif` statements.
+- The `else` statement is optional.
+- Python executes only the first matching condition's block.
+- Conditions are checked from top to bottom.
+
+# 4. Nested If-Else Statement
+
+## What is a Nested If-Else Statement?
+
+A **Nested If-Else Statement** is a conditional statement in which an `if`, `elif`, or `else` statement is placed inside another conditional block.
+
+It is used when a programmer needs to check additional conditions inside an existing condition.
+
+### Syntax
+
+```python
+if condition:
+    if condition:
+        code
+    else:
+        code
+
+else:
+    code
+```
+
+### Example 1: Checking Age and Permission
+
+```python
+age = 20
+has_permission = True
+
+if age >= 18:
+
+    if has_permission:
+        print("Entry Allowed")
+
+    else:
+        print("Permission Required")
+
+else:
+    print("Entry Not Allowed")
+```
+
+**Output (Terminal):**
+
+```text
+Entry Allowed
+```
+
+### Example 2: Checking Login Details
+
+```python
+username = "admin"
+password = "1234"
+
+if username == "admin":
+
+    if password == "1234":
+        print("Login Successful")
+
+    else:
+        print("Incorrect Password")
+
+else:
+    print("Incorrect Username")
+```
+
+**Output (Terminal):**
+
+```text
+Login Successful
+```
+
+**Important Points:**
+
+- One conditional statement can be placed inside another conditional statement.
+- Nested conditions require proper indentation.
+- The inner condition is checked only when the outer block executes.
+- Nested if-else statements are useful for checking multiple dependent conditions.
+
+# Operators Used in Conditional Statements
+
+Operators are symbols or keywords used to perform operations on values and expressions.
+
+In Python, conditional statements commonly use **comparison operators** and **logical operators**.
+
+## 1. Comparison Operators
+
+Comparison operators compare two values and return either **True or False**.
+
+| Operator | Purpose | Example |
+|:---:|---|---|
+| `>` | Greater than | `a > b` |
+| `<` | Less than | `a < b` |
+| `>=` | Greater than or equal to | `a >= b` |
+| `<=` | Less than or equal to | `a <= b` |
+| `==` | Equal to | `a == b` |
+| `!=` | Not equal to | `a != b` |
+
+### Example
+
+```python
+a = 10
+b = 5
+
+print(a > b)
+print(a < b)
+print(a >= b)
+print(a <= b)
+print(a == b)
+print(a != b)
+```
+
+**Output (Terminal):**
+
+```text
+True
+False
+True
+False
+False
+True
+```
+
+## 2. Logical Operators
+
+Logical operators are used to combine or reverse conditional expressions.
+
+Python provides three logical operators:
+
+| Operator | Purpose | Example |
+|---|---|---|
+| `and` | Returns True if both conditions are True. | `a > 5 and b < 10` |
+| `or` | Returns True if at least one condition is True. | `a > 5 or b < 10` |
+| `not` | Reverses the Boolean result. | `not(a > 5)` |
+
+### A. AND Operator
+
+The `and` operator returns True only when both conditions are True.
+
+| Condition 1 | Condition 2 | Result |
+|---|---|---|
+| True | True | True |
+| True | False | False |
+| False | True | False |
+| False | False | False |
+
+**Example:**
+
+```python
+age = 20
+
+if age >= 18 and age <= 60:
+    print("Eligible")
+
+else:
+    print("Not Eligible")
+```
+
+**Output (Terminal):**
+
+```text
+Eligible
+```
+
+### B. OR Operator
+
+The `or` operator returns True if at least one condition is True.
+
+| Condition 1 | Condition 2 | Result |
+|---|---|---|
+| True | True | True |
+| True | False | True |
+| False | True | True |
+| False | False | False |
+
+**Example:**
+
+```python
+day = "Sunday"
+
+if day == "Saturday" or day == "Sunday":
+    print("Weekend")
+
+else:
+    print("Working Day")
+```
+
+**Output (Terminal):**
+
+```text
+Weekend
+```
+
+### C. NOT Operator
+
+The `not` operator reverses the Boolean result.
+
+- True becomes False.
+- False becomes True.
+
+| Condition | Result |
+|---|---|
+| True | False |
+| False | True |
+
+**Example:**
+
+```python
+is_raining = False
+
+if not is_raining:
+    print("You can go outside")
+
+else:
+    print("Stay inside")
+```
+
+**Output (Terminal):**
+
+```text
+You can go outside
+```
+
+# Summary
+
+## Quick Revision
+
+| Topic | Description |
+|---|---|
+| Conditional Statement | Executes code based on a condition. |
+| `if` | Executes code when the condition is True. |
+| `else` | Executes code when the if condition is False. |
+| `elif` | Checks additional conditions. |
+| Nested If-Else | Places conditional statements inside another conditional block. |
+| Indentation | Defines a block of code using spaces. |
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `and` | Both conditions must be True. |
+| `or` | At least one condition must be True. |
+| `not` | Reverses the Boolean result. |
+
+**Important Points to Remember:**
+
+1. Conditional statements help programs make decisions.
+2. Conditions generally return Boolean values: `True` or `False`.
+3. Python uses a colon (`:`) after conditional statements.
+4. Indentation is compulsory in Python.
+5. `elif` is used to check multiple conditions.
+6. `else` does not require a condition.
+7. Nested conditions are used for dependent checks.
+8. Comparison operators compare values.
+9. Logical operators combine or reverse conditions.
+
+# Multiple Choice Questions (MCQs)
+
+**Choose the correct option for each question.**
+
+### Q1. Which keyword is used to check a condition in Python?
+
+A. `for`
+
+B. `if`
+
+C. `def`
+
+D. `print`
+
+### Q2. What is the purpose of the `else` statement?
+
+A. To repeat code
+
+B. To define a function
+
+C. To execute code when the if condition is False
+
+D. To declare a variable
+
+### Q3. Which operator is used to check equality?
+
+A. `=`
+
+B. `==`
+
+C. `!=`
+
+D. `>=`
+
+### Q4. What does the `elif` keyword mean?
+
+A. Else Loop
+
+B. End If
+
+C. Else If
+
+D. Execute If
+
+### Q5. Which operator returns True only when both conditions are True?
+
+A. `or`
+
+B. `not`
+
+C. `and`
+
+D. `==`
+
+### Q6. What is indentation in Python?
+
+A. Removing variables
+
+B. Spaces at the beginning of a code line
+
+C. Writing comments
+
+D. Printing output
+
+### Q7. Which statement is used to reverse a Boolean result?
+
+A. `and`
+
+B. `or`
+
+C. `not`
+
+D. `if`
+
+### Q8. What will be the output?
+
+```python
+x = 10
+
+if x > 5:
+    print("A")
+
+else:
+    print("B")
+```
+
+A. A
+
+B. B
+
+C. True
+
+D. Error
+
+### Q9. Which operator means Not Equal To?
+
+A. `==`
+
+B. `=`
+
+C. `!=`
+
+D. `<=`
+
+### Q10. What is a Nested If Statement?
+
+A. An if statement inside another conditional block
+
+B. An if statement without a condition
+
+C. A loop inside a function
+
+D. A variable inside a list
+
+### Q11. What will be the output?
+
+```python
+x = 5
+
+if x > 10:
+    print("A")
+
+elif x > 3:
+    print("B")
+
+else:
+    print("C")
+```
+
+A. A
+
+B. B
+
+C. C
+
+D. Error
+
+### Q12. How many `elif` statements can be used in an if-elif-else structure?
+
+A. Only one
+
+B. Only two
+
+C. Multiple
+
+D. None
+
+# MCQ Answers
+
+| Question | Correct Answer |
+|---|---|
+| Q1 | B. `if` |
+| Q2 | C. Execute code when if is False |
+| Q3 | B. `==` |
+| Q4 | C. Else If |
+| Q5 | C. `and` |
+| Q6 | B. Spaces at the beginning of a code line |
+| Q7 | C. `not` |
+| Q8 | A. A |
+| Q9 | C. `!=` |
+| Q10 | A. An if statement inside another conditional block |
+| Q11 | B. B |
+| Q12 | C. Multiple |
+
+# Practice Questions
+
+**Practice these questions to improve your understanding of Python Conditional Statements.**
+
+## Beginner Level
+
+1. Write a Python program to check whether a number is positive or negative using an if-else statement.
+2. Write a program to check whether a number is even or odd.
+3. Write a program to check whether a person is eligible to vote based on age.
+4. Write a program to find the greater of two numbers.
+5. Write a program to check whether a number is equal to zero.
+
+## Intermediate Level
+
+6. Write a program to find the greatest among three numbers using if-elif-else.
+7. Write a program to check whether a year is a leap year.
+8. Write a program to calculate grades based on marks.
+9. Write a program to check whether a number is divisible by both 3 and 5.
+10. Write a simple calculator using if-elif-else that performs addition, subtraction, multiplication and division.
+
+## Advanced Level
+
+11. Write a program to check whether a number is a three-digit number using conditional statements.
+12. Write a program to create a login system using nested if-else statements.
+13. Write a program to check whether a character is an uppercase letter, lowercase letter, digit or special character.
+14. Write a program to check whether three sides can form a valid triangle.
+15. Create a simple ATM menu using nested if-else statements and conditional operators.
+
+**Challenge:** Try solving all 15 questions without looking at solutions. Focus on understanding the conditions and logical operators.
+
+---
+
+**End of Chapter — Conditional Statements in Python**
+
+*Falcon Vision | Python Mastery Book*

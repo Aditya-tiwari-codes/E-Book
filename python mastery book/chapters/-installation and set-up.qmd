@@ -1,0 +1,127 @@
+---
+title: "Installing Python & VS Code"
+subtitle: "Step-by-step setup for Windows, macOS & Linux"
+format:
+  html:
+    toc: true
+---
+
+# Installing Python & VS Code
+
+Always download the **latest stable version** from the official websites.
+
+
+
+## 1. Install Python
+
+### Windows
+
+**Step 1:** Open the official website
+
+![Open python.org/downloads](../images/1.png)
+
+**Step 2:** Click the big yellow Download button for the latest Python version
+
+![Download latest Python](../images/2.png)
+
+**Step 3:** Run the installer and **check** the box “Add python.exe to PATH”
+
+![Check Add to PATH](../images/3.png)
+
+**Step 4:** Click Install Now and wait for it to finish
+
+![Installation complete](../images/4.png)
+
+### macOS
+
+**step 1:** Download the Installer
+
+**step 2:** Open your web browser and go to the official Python Downloads for macOS page.
+
+**step 3:** Click the button for the latest Python 3 release (it will automatically download a .pkg installer file).
+
+**step 4:** Run the Installer
+
+**step 5:** Open your Downloads folder and double-click the downloaded python-3.x.x-macos11.pkg file.
+
+**step 6:** Click Continue through the Introduction, Read Me, and License screens, then click Agree.
+
+**step 7:** Click Install (enter your Mac password or use Touch ID when prompted).
+
+**step 8:** Once finished, click Close and move the installer to the Trash.
+
+**step 9:** Verify the Installation
+
+**step 10:** Press Command + Space, type Terminal, and press Enter.
+
+**step 11:** Type the following command and press Enter:bash
+
+python3 --version
+
+Use code with caution.
+
+If it prints a version number (like Python 3.13.x), Python is ready to use.
+
+
+
+
+### Linux
+
+**Step 1:** Open Terminal and run the update + install command
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv
+```
+
+
+
+## 2. Install Visual Studio Code (Windows)
+
+**Step 1:** Go to code.visualstudio.com and download for Windows
+
+![VS Code download page](../images/8.png)
+
+**Step 2:** Run the installer and finish setup
+
+![VS Code installer](../images/9.png)
+![Install VS Code](../images/10.png)
+
+**Step 3:** Open VS Code → Extensions → search “Python” → Install the Microsoft extension
+
+For extension, press ctrl + shift + x on window.Then search "Python extension by Microsoft" extension and download it.
+
+![Install python extension](../images/11.png)
+
+## 3. Verify Installation
+
+**Step 4:** Open a new Terminal and check versions
+
+To open terminal, press ctrl + shift + ~ on window or create a file with extension ".py" and click on run button on top right side and terminal open.
+
+```bash
+python --version
+pip --version
+code --version
+```
+
+
+
+**Step 5:** Quick test
+
+Run the below command on py file and then see the output in terminal.
+```python
+print("Python is ready!")
+```
+
+![Successful print test](../images/12.png)
+![Successful print test](../images/13.png)
+
+---
+
+**Tip:** Restart your terminal after installation. Always use the latest version from the official site.
+
+
+Create a file name python with extension ".py", your python file look like "python.py" and write and run the code with me in entire book.
+
+You’re ready to start coding!
